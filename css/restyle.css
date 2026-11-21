@@ -211,8 +211,8 @@ body.page-home .hero2-top .hero2-langpill { margin-inline: auto; }
 .svc-form-btn { justify-self: start; }
 .svc-form-note { color: var(--svc-muted); font-size: .92rem; margin: 0; } .svc-form-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .proj-viewer { padding: 16px; background: rgba(11, 17, 29, .96); backdrop-filter: blur(6px); }
-.pv-box { max-width: none; width: 100%; height: 100%; border-radius: 0; display: grid; grid-template-columns: 1.6fr 1fr; }
-.pv-box img { max-height: none; height: 100%; object-fit: contain; }
+.pv-box { max-width: none; width: 100%; height: 100%; border-radius: 0; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: minmax(0, 1fr); }
+.pv-box img { max-height: none; height: 100%; min-height: 0; object-fit: contain; }
 .pv-cap { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
 .pv-cap h3 { font-size: 2.25rem; }
 .pv-link { display: inline-block; margin-top: 1rem; padding: .8rem 1.6rem; border-radius: 999px; background: linear-gradient(135deg, #FFB300, #FF7A00); color: #fff; font-weight: 800; text-decoration: none; width: fit-content; }
