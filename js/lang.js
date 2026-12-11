@@ -10,7 +10,7 @@ const i18nData = {
     // Home Page (index.html)
     "hero.tag": "GRAPHIC DESIGN · BRANDING · WEB",
     "hero.title": "Look bigger than you are.",
-    "hero.text": "Hubcreate designs event flyers, brand identities and websites for businesses and organizers who want to stand out.",
+    "hero.text": "Hubcreate designs event flyers, brand identities and websites for businesses and organizations who want to stand out.",
     "hero.btn1": "See my work",
     "hero.btn2": "Start a project",
     "services.tag": "SERVICES",
@@ -61,7 +61,7 @@ const i18nData = {
     // Services Page (service.html)
     "servicesPage.tag": "SERVICES",
     "servicesPage.title": "Creative & Web Services",
-    "servicesPage.subtitle": "Design and modern web development for businesses, brands, and event organizers.",
+    "servicesPage.subtitle": "Design and modern web development for businesses and organizations.",
     "servicesPage.s1.text": "Event flyers, posters and social media visuals designed in Photoshop and Illustrator.",
     "servicesPage.s2.text": "Logos, color palettes and typography systems that make your brand unmistakable.",
     "servicesPage.s3.title": "UI/UX design",
@@ -113,7 +113,7 @@ const i18nData = {
     "about.subtitle": "Graphic designer and web developer with a business education.",
     "about.hello": "HELLO",
     "about.greeting": "Hi, I'm Hubert",
-    "about.bio1": "I design flyers, logos and websites for businesses and event organizers through my creative studio, Hubcreate. I'm bilingual, so I can work seamlessly with clients in both English and French.",
+    "about.bio1": "I design flyers, logos and websites for businesses and organizations through my creative studio, Hubcreate. I'm bilingual, so I can work seamlessly with clients in both English and French.",
     "about.bio2": "I recently earned a Bachelor of Commerce, which means I approach every project strategically  focusing on your business goals, your audience, and premium visual execution.",
     "about.btn": "Work with me",
     "about.educationTitle": "Education",
@@ -250,7 +250,7 @@ const i18nData = {
     // Page d'accueil (index.html)
     "hero.tag": "GRAPHISME · BRANDING · WEB",
     "hero.title": "Ayez l'air plus grand que vous n'êtes.",
-    "hero.text": "Hubcreate conçoit des flyers d'événements, des identités de marque et des sites web pour les entreprises et organisateurs qui souhaitent se démarquer.",
+    "hero.text": "Hubcreate conçoit des flyers d'événements, des identités de marque et des sites web pour les entreprises et les organisations qui souhaitent se démarquer.",
     "hero.btn1": "Voir mes réalisations",
     "hero.btn2": "Lancer un projet",
     "services.tag": "SERVICES",
@@ -301,7 +301,7 @@ const i18nData = {
     // Page Services (service.html)
     "servicesPage.tag": "SERVICES",
     "servicesPage.title": "Services Créatifs & Web",
-    "servicesPage.subtitle": "Design et développement web moderne pour entreprises, marques et organisateurs d'événements.",
+    "servicesPage.subtitle": "Design et développement web moderne pour entreprises et organisations.",
     "servicesPage.s1.text": "Flyers événementiels, affiches et visuels pour réseaux sociaux conçus sur Photoshop et Illustrator.",
     "servicesPage.s2.text": "Logos, palettes de couleurs et systèmes typographiques qui rendent votre marque unique.",
     "servicesPage.s3.title": "Design UI/UX",
@@ -353,7 +353,7 @@ const i18nData = {
     "about.subtitle": "Graphiste et développeur web diplômé en commerce.",
     "about.hello": "BONJOUR",
     "about.greeting": "Bonjour, je suis Hubert",
-    "about.bio1": "Je conçois des flyers, logos et sites web pour les entreprises et organisateurs d'événements au sein de mon studio créatif, Hubcreate. Je suis bilingue et travaille aisément en français comme en anglais.",
+    "about.bio1": "Je conçois des flyers, logos et sites web pour les entreprises et les organisations au sein de mon studio créatif, Hubcreate. Je suis bilingue et travaille aisément en français comme en anglais.",
     "about.bio2": "Récemment diplômé d'un Bachelor of Commerce, j'aborde chaque projet de manière stratégique  en me focalisant sur vos objectifs commerciaux, votre audience et une exécution visuelle haut de gamme.",
     "about.btn": "Travailler avec moi",
     "about.educationTitle": "Éducation",
