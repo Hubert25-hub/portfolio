@@ -20,25 +20,51 @@
 (function(){try{if(!sessionStorage.getItem("hc-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");}}catch(e){}})();
 </script>
 <style>
-/* Ouverture · Variante C « Mascotte » : la mascotte 3D entre en douceur, le logo complet dessous. */
+/* Ouverture · Variante B « Lettres qui montent » : HUBCREATE monte lettre par lettre, ligne orange dessous. */
 #hcIntro{position:fixed;inset:0;z-index:99999;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:transform .65s cubic-bezier(.7,0,.2,1)}
 html.intro-on #hcIntro{display:flex}
 html.intro-on{overflow:hidden}
 html.intro-done #hcIntro{transform:translateY(-101%)}
-#hcIntro .intro-mascot{height:min(44vh,360px);width:auto;max-width:80vw;object-fit:contain;display:block;opacity:0;animation:introMascotIn .85s cubic-bezier(.16,.84,.3,1) .1s forwards}
-@keyframes introMascotIn{from{opacity:0;transform:scale(.93) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
-#hcIntro .intro-lockup{display:block;width:min(300px,64vw);height:auto;margin-top:28px;opacity:0;animation:introLogoIn .7s ease-out .45s forwards}
-@keyframes introLogoIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){#hcIntro .intro-mascot{height:min(36vh,270px)}}
+#hcIntro .intro-word{font-weight:800;color:#fff;font-size:clamp(40px,10.5vw,148px);line-height:1;letter-spacing:.005em;text-align:center;padding:0 16px;white-space:nowrap}
+#hcIntro .intro-l{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .55s ease-out,transform .55s cubic-bezier(.16,.84,.3,1)}
+#hcIntro.intro-play .intro-l{opacity:1;transform:translateY(0)}
+#hcIntro .intro-line{display:block;height:3px;background:#FF7A00;width:0;margin:28px auto 0;transition:width .55s cubic-bezier(.16,.84,.3,1)}
+#hcIntro.intro-lined .intro-line{width:100%}
 @media (prefers-reduced-motion: reduce){#hcIntro{display:none!important}}
 </style>
 </head>
 <body class="page-home">
 
 <div id="hcIntro" aria-hidden="true">
-  <img class="intro-mascot" src="IMAGES/hubcreate-mascot-3d.png" alt="">
-  <img class="intro-lockup" src="image/hubcreate_whitehorizontale.svg" alt="">
+  <div class="intro-wrap">
+    <div class="intro-word">HUBCREATE</div>
+    <span class="intro-line"></span>
+  </div>
 </div>
+<script>
+/* Ouverture · Variante B : montée des lettres (même rythme que js/cta-fx.js), puis la ligne orange. */
+(function(){
+  var intro = document.getElementById("hcIntro");
+  var word = intro && intro.querySelector(".intro-word");
+  if(!word) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var STAGGER = 24, DURATION = 550;
+  var original = word.textContent, letters = original.split("");
+  var spans = letters.map(function(ch, idx){
+    var s = document.createElement("span");
+    s.className = "intro-l"; s.textContent = ch;
+    s.style.transitionDelay = (idx * STAGGER) + "ms";
+    word.appendChild(s); return s;
+  });
+  if(word.firstChild && word.firstChild.nodeType === 3) word.removeChild(word.firstChild);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      intro.classList.add("intro-play");
+      setTimeout(function(){ intro.classList.add("intro-lined"); }, letters.length * STAGGER + DURATION - 150);
+    });
+  });
+})();
+</script>
 
 <header class="topbar">
   <a class="brand logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="brand-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
