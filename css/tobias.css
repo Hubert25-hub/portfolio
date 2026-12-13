@@ -214,20 +214,12 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .how-step h4{margin:12px 0 6px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .how-step p{margin:0;color:var(--grey);font-size:14px;line-height:1.6}
 
-/* ---------- ABOUT ---------- */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+/* ---------- ABOUT (styles shared with the About page block) ---------- */
 .about-big{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0}
 .about-big .o{color:var(--orange)}
 .about-copy{color:var(--grey);line-height:1.7;font-size:16px}
 .about-copy p{margin:0 0 16px}
 .about-copy strong{color:#fff}
-.facts{margin-top:28px;border-top:1px solid var(--line)}
-.fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-.fact span{color:var(--grey);font-weight:600}
-.fact b{font-weight:800;text-align:right}
-.about-more{display:inline-block;margin-top:22px;font-weight:800;font-size:15px}
-.about-more:hover{color:var(--orange)}
 
 /* ---------- FOOTER CTA ---------- */
 .cta-block{padding:96px 0 80px}
@@ -243,6 +235,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px}
 .foot a:hover{color:var(--orange)}
 .foot-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 .footer-logo{height:26px;width:auto;display:block}
+.foot-contact{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-contact-label{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
 
 /* ---------- CONTACT DOCK (WhatsApp + AI chat, as on the live site) ---------- */
 .hub-dock{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:10px;background:#ffffff;padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(13,27,42,.28)}

@@ -90,22 +90,11 @@
     "tb.how.3.p": "Design, code, adjustments. You follow the progress and comment on the real version, not on promises.",
     "tb.how.4.t": "I deliver",
     "tb.how.4.p": "Verified launch, files handed over, and follow-up after launch. Your domain stays in your name, on your account.",
-    "tb.ab.label": "03 · About",
-    "tb.fact.1.l": "Education",
-    "tb.fact.1.v": "B.Commerce, UCW, Vancouver",
-    "tb.fact.2.l": "Also",
-    "tb.fact.2.v": "HRM, University of Togo · ICT, Pacific Link College",
-    "tb.fact.3.l": "Languages",
-    "tb.fact.3.v": "French (native) · English (fluent)",
-    "tb.fact.4.l": "Tools",
-    "tb.fact.4.v": "Figma · Photoshop · Illustrator · Affinity · DaVinci",
-    "tb.fact.5.l": "Code",
-    "tb.fact.5.v": "HTML · CSS · JavaScript",
-    "tb.ab.more": "Read my full story →",
-    "tb.cta.label": "04 · Contact",
+    "tb.cta.label": "03 · Contact",
     "tb.cta.sub": "One message is enough. Tell me what you want to build; I'll reply with an honest opinion and a clear quote, in French or in English, as you prefer.",
     "tb.cta.wa": "WhatsApp",
-    "tb.cta.form": "The project form"
+    "tb.cta.form": "The project form",
+    "tb.foot.contact": "Contact"
   };
 
   var fr = {
@@ -189,22 +178,11 @@
     "tb.how.3.p": "Design, code, ajustements. Tu suis l'avancement et tu commentes la version réelle, pas des promesses.",
     "tb.how.4.t": "Je livre",
     "tb.how.4.p": "Mise en ligne vérifiée, fichiers remis, et un suivi après le lancement. Ton domaine reste à ton nom, sur ton compte.",
-    "tb.ab.label": "03 · À propos",
-    "tb.fact.1.l": "Formation",
-    "tb.fact.1.v": "B.Commerce, UCW, Vancouver",
-    "tb.fact.2.l": "Aussi",
-    "tb.fact.2.v": "GRH, Université du Togo · ICT, Pacific Link College",
-    "tb.fact.3.l": "Langues",
-    "tb.fact.3.v": "Français (natif) · English (fluent)",
-    "tb.fact.4.l": "Outils",
-    "tb.fact.4.v": "Figma · Photoshop · Illustrator · Affinity · DaVinci",
-    "tb.fact.5.l": "Code",
-    "tb.fact.5.v": "HTML · CSS · JavaScript",
-    "tb.ab.more": "Lire mon histoire complète →",
-    "tb.cta.label": "04 · Contact",
+    "tb.cta.label": "03 · Contact",
     "tb.cta.sub": "Un message suffit. Dis-moi ce que tu veux construire, je te réponds avec un avis franc et un devis clair, en français ou en anglais, comme tu préfères.",
     "tb.cta.wa": "WhatsApp",
-    "tb.cta.form": "Le formulaire de projet"
+    "tb.cta.form": "Le formulaire de projet",
+    "tb.foot.contact": "Coordonnées"
   };
 
   var tbHtml = {
