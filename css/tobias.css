@@ -229,6 +229,20 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 }
 .cta-huge a:hover{color:var(--orange)}
 .cta-sub{color:var(--grey);max-width:560px;line-height:1.65;font-size:16px;margin:0 0 32px}
+/* Contact headline: letters rise in one by one, arrow nudges (js/cta-fx.js).
+   Letters start hidden/shifted only once JS has split them; without JS the
+   plain headline shows. After the rise, JS restores the original markup and
+   keeps only the arrow wrapped for its loop. */
+.cta-huge .fx-word{display:inline-block;white-space:nowrap}
+.cta-huge .fx-l{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .55s ease-out,transform .55s cubic-bezier(.16,.84,.3,1)}
+.cta-huge.fx-play .fx-l{opacity:1;transform:translateY(0)}
+.cta-huge .fx-arrow{display:inline-block}
+.cta-huge .fx-arrow.fx-nudge{animation:ctaArrowNudge 1.6s ease-in-out infinite alternate}
+@keyframes ctaArrowNudge{from{transform:translate(0,0)}to{transform:translate(.06em,-.06em)}}
+@media (prefers-reduced-motion: reduce){
+  .cta-huge .fx-l{opacity:1;transform:none;transition:none}
+  .cta-huge .fx-arrow.fx-nudge{animation:none}
+}
 footer{border-top:1px solid var(--line);padding:28px 0 36px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--grey);font-size:13px}
 .foot a{font-weight:700;color:#fff;padding:8px 0;display:inline-block;min-height:36px}
