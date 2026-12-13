@@ -1,7 +1,9 @@
-/* Hubcreate "Tobias" homepage · Titre décodage (manifeste seulement).
+/* Hubcreate "Tobias" · Titre décodage (hero titles).
    Adapted from the pre-restyle hero decode (js/effects.js, section 05):
-   the manifesto lines churn through random letters/digits, then lock
+   the hero title churns through random letters/digits, then locks
    into the real text, left to right, once, after the opening screen.
+   Targets, whichever the page has: the homepage manifesto lines
+   (tb.m1/m2/m3) or the About page H1 spans (about.titleA/titleB).
    - Runs after js/lang.js has applied the current language, and reads
      whatever text is on screen at start (EN or FR).
    - If the visitor toggles FR/EN mid-animation, lang.js rewrites the
@@ -15,7 +17,9 @@
     var targets = [
       document.querySelector('[data-i18n="tb.m1"]'),
       document.querySelector('[data-i18n="tb.m2"]'),
-      document.querySelector('[data-i18n="tb.m3"]')
+      document.querySelector('[data-i18n="tb.m3"]'),
+      document.querySelector('[data-i18n="about.titleA"]'),
+      document.querySelector('[data-i18n="about.titleB"]')
     ].filter(function (el) { return el && el.textContent.trim(); });
     if (!targets.length) return;
 
