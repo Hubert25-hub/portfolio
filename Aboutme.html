@@ -9,41 +9,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="css/blog.css" rel="stylesheet">
-<link href="css/lang-switcher.css" rel="stylesheet">
-<link href="css/theme.css" rel="stylesheet">
-<link href="css/restyle.css" rel="stylesheet">
-<link href="css/effects.css" rel="stylesheet">
-<style>
-/* Match the home header: hide the theme button. The theme still follows the stored preference. */
-#themeToggle,
-.nav ul li:has(> #themeToggle) { display: none !important; }
-</style>
-<script src="js/theme.js"></script>
+<link href="css/tobias.css" rel="stylesheet">
+<link href="css/tobias-pages.css" rel="stylesheet">
+<link href="css/chat.css" rel="stylesheet">
 <script src="js/lang.js" defer></script>
 <script src="js/restyle-lang.js" defer></script>
-<script src="js/effects.js" defer></script>
+<script src="js/tobias-lang.js" defer></script>
 </head>
-<body>
+<body class="page-about">
 
-<header class="nav">
-  <a href="index.html" class="logo-link"><img src="image/hubcreate_horizontal_yellow.svg" data-logo-dark="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
-  <nav>
-    <ul>
-      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-      <li><a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a></li>
-      <li><a href="Aboutme.html" aria-current="page" data-i18n="nav.about">About me</a></li>
-    </ul>
+<header class="topbar">
+  <a class="brand logo-link" href="index.html" aria-label="Hubcreate — Home"><img class="brand-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" aria-current="page" data-i18n="nav.about">About me</a>
   </nav>
+  <div class="topbar-right">
+    <div class="lang-pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="cta" href="Portfolio.html#projectForm" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
 </header>
 
 <main class="about2">
   <div class="about2-inner">
+    <div class="sec-label" data-i18n="tb.pg.ab.label">Hubcreate — About</div>
     <h1 class="about2-title"><span data-i18n="about.titleA">About</span> <span class="about2-title-accent" data-i18n="about.titleB">me</span></h1>
     <div class="about2-title-bar" aria-hidden="true"></div>
 
     <div class="about2-hero">
-      <section class="about2-card" aria-label="Hubert Djobokou">
+<section class="about2-card" aria-label="Hubert Djobokou">
         <div class="about2-photo">
           <img src="IMAGES/profile.jpeg" alt="Portrait of Hubert">
         </div>
@@ -67,13 +65,13 @@
         </div>
       </section>
 
-      <div class="about2-presentation">
+<div class="about2-presentation">
         <p class="about2-bio" data-i18n="about.cardBio">I'm Hubert Djobokou, founder of Hubcreate, a graphic and web designer helping businesses and organizations look bigger than they are.</p>
         <p class="about2-bio" data-i18n="about.bio2">From flyers that fill a room to full brand identities and websites, I design the pieces a business needs to be taken seriously, and I build them with the owner, not just for them.</p>
       </div>
     </div>
 
-    <div class="about2-grid">
+<div class="about2-grid">
       <section class="about2-edu">
         <h2 class="about2-dot" data-i18n="about.educationTitle">Education</h2>
         <ul>
@@ -90,9 +88,9 @@
         </ul>
       </section>
     </div>
-    <p class="about2-bilingual"><strong data-i18n="about.bilingualLead">Bilingual French-English:</strong> <span data-i18n="about.bilingualLine">an asset for working with every client in their own language, in Canada and across Africa.</span></p>
+<p class="about2-bilingual"><strong data-i18n="about.bilingualLead">Bilingual French-English:</strong> <span data-i18n="about.bilingualLine">an asset for working with every client in their own language, in Canada and across Africa.</span></p>
 
-    <section class="about2-tools">
+<section class="about2-tools">
       <h2 class="about2-dot" data-i18n="about.toolsTitle">Tools &amp; Skills</h2>
       <div class="tools-marquee">
         <div class="tools-track">
@@ -120,12 +118,12 @@
       </div>
     </section>
 
-    <div class="about2-actions">
+<div class="about2-actions">
       <a class="about2-start" href="#start-project"><span aria-hidden="true">↓ </span><span data-i18n="about.startProject">Start a project</span></a>
       <a class="about2-tiktok" href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>@hubcreate3</span></a>
     </div>
 
-    <section class="about2-form" id="start-project">
+<section class="about2-form" id="start-project">
       <h2 class="about2-form-title"><span data-i18n="about.formTitleA">LET'S WORK</span> <span class="about2-title-accent" data-i18n="about.formTitleB">TOGETHER</span></h2>
       <p class="about2-form-sub" data-i18n="about.formSub">Tell me about your project. I'll get back to you promptly.</p>
       <form id="aboutForm">
@@ -154,10 +152,15 @@
 </main>
 
 <footer>
-  <div class="footer-inner">
+  <div class="wrap foot">
     <img class="footer-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo">
     <span data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</span>
-    <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    <div class="foot-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+      <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+      <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    </div>
   </div>
 </footer>
 
@@ -194,7 +197,35 @@
   }
 })();
 </script>
-
+  <div class="hub-dock" id="hubDock">
+  <a class="whatsapp-float" href="https://wa.me/17789521823" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-55.7-5.7-9.8 5.7-9.1 16.3-30.4 3-6.1 1.5-11.4-1.4-14.2-2.8-2.8-12.5-30.1-17-40.9-4.5-10.8-9-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
+</div>
+<script src="js/chat.js" defer></script>
+<script>
+// Porte discrète vers le suivi de projets: trois touchers rapides sur le
+// logo ouvrent le dashboard (protégé par son code PIN). Un toucher simple
+// garde le comportement normal du logo (retour à l'accueil).
+(function(){
+  var link = document.querySelector('.logo-link');
+  if(!link) return;
+  var taps = 0, lastTap = 0, timer = null;
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    var now = Date.now();
+    taps = (now - lastTap < 700) ? taps + 1 : 1;
+    lastTap = now;
+    if(taps >= 3){
+      taps = 0;
+      window.location.href = 'suivi-projets.html';
+      return;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      if(taps > 0){ taps = 0; window.location.href = link.getAttribute('href'); }
+    }, 700);
+  });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68e6baea63b941b48ab3369f305f2371"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

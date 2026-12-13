@@ -9,91 +9,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="css/portfolio.css" rel="stylesheet">
-<link href="css/lang-switcher.css" rel="stylesheet">
-<link href="css/theme.css" rel="stylesheet">
-<link href="css/restyle.css" rel="stylesheet">
-<link href="css/effects.css" rel="stylesheet">
-<style>
-/* Match the home header: hide the theme button. The theme still follows the stored preference. */
-#themeToggle,
-.nav ul li:has(> #themeToggle) { display: none !important; }
-/* Project card click: quick horizontal mirror flip on the card image (transform-only). */
-.proj-card img { transform-origin: center center; }
-.proj-card.proj-mirror img { animation: projMirrorFlip 0.35s ease-in-out; }
-@keyframes projMirrorFlip {
-  0% { transform: scaleX(1); }
-  50% { transform: scaleX(-1); }
-  100% { transform: scaleX(1); }
-}
-/* Projects 3D cylinder (2026-10-24): replaces the scrolling rail. Cards keep
-   their .proj-card look; the ring positions them in 3D. */
-.cyl-stage { perspective: 1400px; height: 430px; position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.cyl-stage:active { cursor: grabbing; }
-.cyl-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.cyl-ring .proj-card { position: absolute; left: 0; top: 0; width: 240px; min-width: 0; max-width: none; scroll-snap-align: none; will-change: transform; }
-@media (max-width: 520px) {
-  .cyl-stage { height: 360px; }
-  .cyl-ring .proj-card { width: 180px; }
-}
-</style>
-<script src="js/theme.js"></script>
+<link href="css/tobias.css" rel="stylesheet">
+<link href="css/tobias-pages.css" rel="stylesheet">
+<link href="css/chat.css" rel="stylesheet">
 <script src="js/lang.js" defer></script>
 <script src="js/restyle-lang.js" defer></script>
-<script src="js/effects.js" defer></script>
-<style>
-/* Giant-list Prices: full-width rows in huge type, tap to expand. */
-.svc2-pricelist { border-top: 1px solid var(--gray-200); }
-.svc2-row { border-bottom: 1px solid var(--gray-200); }
-.svc2-rowhead { width: 100%; display: flex; align-items: center; gap: 16px; padding: 28px 8px; background: none; border: 0; cursor: pointer; text-align: left; font-family: inherit; }
-.svc2-rowname { font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(2rem, 7vw, 4rem); line-height: 1; letter-spacing: -0.02em; color: var(--ink); flex: 1 1 auto; min-width: 0; }
-.svc2-rowbadge { background: #FF7A00; color: #fff; font-size: .8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
-.svc2-rowprice { font-weight: 800; font-size: clamp(1.25rem, 4vw, 2rem); color: #FF7A00; white-space: nowrap; }
-.svc2-rowchev { font-size: 2rem; line-height: 1; color: var(--ink); transition: transform .3s ease; }
-.svc2-row.open .svc2-rowchev { transform: rotate(45deg); }
-.svc2-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
-.svc2-panel > div { overflow: hidden; }
-.svc2-row.open .svc2-panel { grid-template-rows: 1fr; }
-.svc2-panel ul { list-style: none; margin: 0 0 20px; padding: 0 0 4px; display: grid; gap: 10px; }
-.svc2-panel li { font-size: 1.05rem; }
-.svc2-panel li::before { content: "\2713"; color: #FF7A00; font-weight: 800; margin-right: 10px; }
-.svc2-panel .svc2-btn { margin-bottom: 28px; }
-@media (max-width: 520px) {
-  .svc2-rowhead { flex-wrap: wrap; padding: 22px 4px; }
-  .svc2-rowprice { flex-basis: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc2-panel, .svc2-rowchev { transition: none; }
-}
-</style>
+<script src="js/tobias-lang.js" defer></script>
 </head>
-<body>
+<body class="page-projects">
 
-<header class="nav">
-  <a href="index.html" class="logo-link"><img src="image/hubcreate_horizontal_yellow.svg" data-logo-dark="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
-  <nav>
-    <ul>
-      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-      <li><a href="Portfolio.html" aria-current="page" data-i18n="nav.portfolio">Projects</a></li>
-      <li><a href="Aboutme.html" data-i18n="nav.about">About me</a></li>
-    </ul>
+<header class="topbar">
+  <a class="brand logo-link" href="index.html" aria-label="Hubcreate — Home"><img class="brand-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" aria-current="page" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
   </nav>
+  <div class="topbar-right">
+    <div class="lang-pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="cta" href="Portfolio.html#projectForm" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
 </header>
 
 <main class="svc2">
-  <div class="svc2-inner">
-    <p class="svc2-intro"><span data-i18n="svc.intro1">Think of your brand like a beautiful flower: when it looks this good, the bees show up on their own, and they stay for the honey. Give us your idea, and we'll turn it into something sweet, smooth, and hard to resist.</span> <strong data-i18n="svc.introBold">You're in the right place.</strong> <span data-i18n="svc.intro2">Scroll down to taste the proof, or message us on WhatsApp and let's make yours just as sweet.</span></p>
+  <div class="wrap">
+    <div class="page-hero">
+      <div class="sec-label" data-i18n="tb.pg.hero.label">Hubcreate — Projects &amp; services</div>
+      <h1 class="page-title" data-i18n="projects.giant">Projects</h1>
+      <p class="svc2-intro"><span data-i18n="svc.intro1">Think of your brand like a beautiful flower: when it looks this good, the bees show up on their own, and they stay for the honey. Give us your idea, and we'll turn it into something sweet, smooth, and hard to resist.</span> <strong data-i18n="svc.introBold">You're in the right place.</strong> <span data-i18n="svc.intro2">Scroll down to taste the proof, or message us on WhatsApp and let's make yours just as sweet.</span></p>
+    </div>
+  </div>
 
-    <section class="svc-projects" id="projects">
-      <h2 class="svc-title" data-i18n="svc.projectsTitle">Our previous work</h2>
-      <p class="svc-lede" data-i18n="svc.projectsLede">Websites, logos, flyers and branding, designed and delivered by Hubcreate.</p>
+  <section class="psec" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.pg.work.label">01 — Selected work</div>
+          <h2 class="sec-title" data-i18n="svc.projectsTitle">Our previous work</h2>
+        </div>
+        <p class="sec-note" data-i18n="svc.projectsLede">Websites, logos, flyers and branding, designed and delivered by Hubcreate.</p>
+      </div>
       <p class="svc-notice"><span aria-hidden="true">&#10532;</span> <span data-i18n="svc.tapNotice">Tap a project to see it in full size</span></p>
       <div class="ptabs" role="tablist" aria-label="Project categories">
-  <button class="ptab is-active" type="button" data-filter="all" data-i18n="proj.tabAll">All</button>
-  <button class="ptab" type="button" data-filter="sites" data-i18n="proj.tabWeb">Websites</button>
-  <button class="ptab" type="button" data-filter="logos" data-i18n="proj.tabLogo">Logos &amp; branding</button>
-  <button class="ptab" type="button" data-filter="flyers" data-i18n="proj.tabFlyer">Flyers &amp; visuals</button>
-</div>
+        <button class="ptab is-active" type="button" data-filter="all" data-i18n="proj.tabAll">All</button>
+        <button class="ptab" type="button" data-filter="sites" data-i18n="proj.tabWeb">Websites</button>
+        <button class="ptab" type="button" data-filter="logos" data-i18n="proj.tabLogo">Logos &amp; branding</button>
+        <button class="ptab" type="button" data-filter="flyers" data-i18n="proj.tabFlyer">Flyers &amp; visuals</button>
+      </div>
 <div class="pgrid" id="projGrid">
 <article class="proj-card" data-cat="sites" data-viewer data-pos="1" data-full="IMAGES/lux_picssage.png" data-title="Lux Picssage Massage" data-type-key="proj.typeWebsite" data-desc-key="case.lux.subtitle" data-link="work-lux-picssage.html" data-link-key="pv.linkCase" tabindex="0">
   <span class="proj-media"><img src="IMAGES/lux_picssage.png" alt="Lux Picssage Massage website" loading="lazy" data-i18n-alt="work.w1.alt"></span>
@@ -229,10 +194,18 @@
     <p class="proj-type" data-i18n="work.w18.meta">Website: design &amp; build</p>
   </div>
 </article>
-</div></section>
+</div>
+    </div>
+  </section>
 
-    <section class="svc-services" aria-label="Services">
-      <h2 class="svc-title" data-i18n="svc.servicesTitle">Our services</h2>
+  <section class="psec" aria-label="Services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.pg.svc.label">02 — Services</div>
+          <h2 class="sec-title" data-i18n="svc.servicesTitle">Our services</h2>
+        </div>
+      </div>
 <section class="svc2-cards" aria-label="Services">
       <article class="svc2-card">
         <span class="svc2-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v3l14 4V7L3 11Z"/><path d="M7 14v4a2 2 0 0 0 4 0v-3"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span>
@@ -267,10 +240,12 @@
         </div>
       </article>
     </section>
-    </section>
+    </div>
+  </section>
 
+  <div class="wrap">
 <section class="how" id="howItWorks">
-      <h2 class="svc-title" data-i18n="how.title">How it works</h2>
+      <div class="sec-head"><div><div class="sec-label" data-i18n="tb.pg.how.label">03 — How it works</div><h2 class="sec-title" data-i18n="how.title">How it works</h2></div></div>
       <svg class="how-line" viewBox="0 0 1000 90" aria-hidden="true">
         <line x1="80" y1="45" x2="920" y2="45" stroke="#FFB300" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 14"/>
         <path d="M282 33 L298 45 L282 57" fill="none" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -304,11 +279,16 @@
 
 <div class="svc2-marquee" role="note" aria-label="Promotions"><div class="svc2-marquee-track"><span class="mq-group"><span data-i18n="promo.item1">🔥 10% off all projects for new clients</span><span aria-hidden="true">✦</span><span data-i18n="promo.item2">💥 20% off the full package: logo + branding + website + domain name</span><span aria-hidden="true">✦</span></span><span class="mq-group" aria-hidden="true"><span data-i18n="promo.item1">🔥 10% off all projects for new clients</span><span aria-hidden="true">✦</span><span data-i18n="promo.item2">💥 20% off the full package: logo + branding + website + domain name</span><span aria-hidden="true">✦</span></span></div></div>
 
-  <div class="svc2-inner">
-<section class="svc2-packages">
-      <h2 class="svc-title" data-i18n="pricing.title">Simple, clear packages</h2>
-      <p class="svc2-note" data-i18n="pricing.note">Launch pricing : new client? Get an extra 10% off. Prices in Canadian dollars.</p>
-      <div class="svc2-pricelist">
+  <section class="psec svc2-packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.pg.pr.label">04 — Pricing</div>
+          <h2 class="sec-title" data-i18n="pricing.title">Simple, clear packages</h2>
+        </div>
+        <p class="sec-note" data-i18n="pricing.note">Launch pricing: new client? Get an extra 10% off. Prices in Canadian dollars.</p>
+      </div>
+<div class="svc2-pricelist">
       <article class="svc2-row">
         <button type="button" class="svc2-rowhead" aria-expanded="false" aria-controls="price-panel-s1">
           <span class="svc2-rowname" data-i18n="pricing.s1.name">Starter</span>
@@ -365,29 +345,12 @@
         </div>
       </article>
       </div>
-    </section>
-<script>
-(function () {
-  var rows = document.querySelectorAll('.svc2-row');
-  rows.forEach(function (row) {
-    var head = row.querySelector('.svc2-rowhead');
-    head.addEventListener('click', function () {
-      var wasOpen = row.classList.contains('open');
-      rows.forEach(function (r) {
-        r.classList.remove('open');
-        r.querySelector('.svc2-rowhead').setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        row.classList.add('open');
-        head.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-})();
-</script>
+    </div>
+  </section>
 
-    <section class="svc-form" id="projectForm">
-      <h2 class="svc-title" data-i18n="svc.formTitle">Tell me about your project</h2>
+  <div class="wrap">
+<section class="svc-form" id="projectForm">
+      <div class="sec-head"><div><div class="sec-label" data-i18n="tb.pg.ct.label">05 — Contact</div><h2 class="sec-title" data-i18n="svc.formTitle">Tell me about your project</h2></div></div>
       <p class="svc-lede" data-i18n="contact.subtitle">Fill in the short form below and I'll get back to you promptly.</p>
       <form id="svcForm">
         <label class="svc-field"><span data-i18n="about.formName">Name</span><input type="text" name="name" required data-i18n-ph="about.formNamePh" placeholder="Your name"></label>
@@ -411,7 +374,7 @@
         <label class="svc-field"><span data-i18n="about.formMessage">Message</span><textarea name="message" required rows="4" data-i18n-ph="about.formMessagePh" placeholder="Tell me about your project"></textarea></label>
         <div class="svc-form-actions">
           <button class="svc2-btn svc-form-btn" type="submit" data-i18n="svc.formSubmit">Send via WhatsApp</button>
-          <button class="svc2-btn svc-form-btn" type="button" id="svcEmailBtn" data-i18n="svc.formEmail">Send via email</button>
+          <button class="svc2-btn svc-form-btn ghost" type="button" id="svcEmailBtn" data-i18n="svc.formEmail">Send via email</button>
         </div>
         <p class="svc-form-note" data-i18n="svc.formNote">Send it via WhatsApp or email. Either way, your message is prefilled.</p>
       </form>
@@ -420,10 +383,15 @@
 </main>
 
 <footer>
-  <div class="footer-inner">
+  <div class="wrap foot">
     <img class="footer-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo">
     <span data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</span>
-    <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    <div class="foot-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+      <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+      <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    </div>
   </div>
 </footer>
 
@@ -706,39 +674,54 @@
 })();
 </script>
 <script>
-/* Keep the Projects label in both languages after lang.js runs. */
-document.addEventListener('DOMContentLoaded', function () {
-  var link = document.querySelector('.nav a[data-i18n="nav.portfolio"]');
-  if (!link) return;
-  var lang = 'en';
-  try {
-    lang = localStorage.getItem('preferred_lang') || document.documentElement.lang || 'en';
-  } catch (e) {
-    lang = document.documentElement.lang || 'en';
-  }
-  link.textContent = lang.slice(0, 2) === 'fr' ? 'Projets' : 'Projects';
-});
+(function () {
+  var rows = document.querySelectorAll('.svc2-row');
+  rows.forEach(function (row) {
+    var head = row.querySelector('.svc2-rowhead');
+    head.addEventListener('click', function () {
+      var wasOpen = row.classList.contains('open');
+      rows.forEach(function (r) {
+        r.classList.remove('open');
+        r.querySelector('.svc2-rowhead').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        row.classList.add('open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+  <div class="hub-dock" id="hubDock">
+  <a class="whatsapp-float" href="https://wa.me/17789521823" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-55.7-5.7-9.8 5.7-9.1 16.3-30.4 3-6.1 1.5-11.4-1.4-14.2-2.8-2.8-12.5-30.1-17-40.9-4.5-10.8-9-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
+</div>
+<script src="js/chat.js" defer></script>
+<script>
+// Porte discrète vers le suivi de projets: trois touchers rapides sur le
+// logo ouvrent le dashboard (protégé par son code PIN). Un toucher simple
+// garde le comportement normal du logo (retour à l'accueil).
+(function(){
+  var link = document.querySelector('.logo-link');
+  if(!link) return;
+  var taps = 0, lastTap = 0, timer = null;
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    var now = Date.now();
+    taps = (now - lastTap < 700) ? taps + 1 : 1;
+    lastTap = now;
+    if(taps >= 3){
+      taps = 0;
+      window.location.href = 'suivi-projets.html';
+      return;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      if(taps > 0){ taps = 0; window.location.href = link.getAttribute('href'); }
+    }, 700);
+  });
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68e6baea63b941b48ab3369f305f2371"}'></script><!-- End Cloudflare Web Analytics -->
-<style>
-.ptabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px auto 30px;padding:0 16px}
-.ptab{font:inherit;font-weight:700;font-size:15px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--gray-200,#e3e0d8);background:var(--white);color:var(--ink);cursor:pointer;transition:all .25s ease}
-.ptab:hover{border-color:#FF7A00;color:#FF7A00}
-.ptab.is-active{background:linear-gradient(135deg,#FFB300,#FF7A00);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(255,122,0,.35)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;max-width:1180px;margin:0 auto;padding:0 20px 10px}
-.pgrid .proj-card{position:relative!important;transform:none!important;width:auto!important;height:auto!important;opacity:0;translate:0 12px;transition:opacity .45s ease,translate .45s ease,box-shadow .35s ease,border-color .35s ease;cursor:pointer}
-.pgrid .proj-card.in{opacity:1;translate:0 0}
-.pgrid .proj-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.pgrid .proj-media{display:block;overflow:hidden}
-.pgrid .proj-media img{transition:transform .6s cubic-bezier(.2,.6,.2,1)}
-@media (hover:hover){
-.pgrid .proj-card:hover{translate:0 -6px;box-shadow:0 18px 40px rgba(3,8,20,.28);border-color:rgba(255,122,0,.55)}
-.pgrid .proj-card:hover .proj-media img{transform:scale(1.07)}
-.pgrid .proj-card:hover h3{color:#FF7A00}
-}
-.pgrid .proj-card:active{translate:0 -2px}
-@media (prefers-reduced-motion: reduce){.pgrid .proj-card{transition:none}.pgrid .proj-media img{transition:none}}
-</style>
 <script>
 (function(){
   var tabs=document.querySelectorAll('.ptab');

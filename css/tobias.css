@@ -1,8 +1,11 @@
 /* ============================================================
    Hubcreate homepage — "Tobias" direction (2026-12)
    Full black, giant first-person manifesto, Hubert's name in front.
-   Replaces the old homepage styles for index.html only.
-   Other pages (Portfolio, Aboutme) keep their own stylesheets.
+   Shared base for all three pages (index, Portfolio, Aboutme):
+   header, footer, language pill, dock, section scaffolding.
+   Page-specific components for Portfolio/Aboutme live in
+   css/tobias-pages.css. Header carries the real logo image
+   (image/hubcreate_whitehorizontale.svg) on every page.
    ============================================================ */
 :root{
   --black:#000000;
@@ -38,9 +41,14 @@ button{font-family:inherit;min-height:44px}
   border-bottom:1px solid var(--line);
 }
 .brand{
-  font-weight:800;letter-spacing:-.03em;font-size:20px;line-height:1;
+  display:inline-flex;align-items:center;line-height:0;flex:none;
 }
-.brand span{color:var(--orange)}
+.brand-logo{
+  height:36px;width:auto;display:block;
+}
+@media(max-width:760px){
+  .brand-logo{height:30px}
+}
 .topnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .topnav a{
   font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
