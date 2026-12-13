@@ -94,7 +94,14 @@
     "tb.cta.sub": "One message is enough. Tell me what you want to build; I'll reply with an honest opinion and a clear quote, in French or in English, as you prefer.",
     "tb.cta.wa": "WhatsApp",
     "tb.cta.form": "The project form",
-    "tb.foot.contact": "Contact"
+    "tb.foot.contact": "Contact",
+    "tb.brand.mascot": "The mascot · Hubcreate",
+    "tb.brand.label": "Brand charter · Hubcreate",
+    "tb.brand.ink": "Ink",
+    "tb.brand.orange": "Orange",
+    "tb.brand.yellow": "Yellow",
+    "tb.brand.paper": "Paper",
+    "tb.brand.typeNote": "ExtraBold for headings · Regular for text"
   };
 
   var fr = {
@@ -182,7 +189,14 @@
     "tb.cta.sub": "Un message suffit. Dis-moi ce que tu veux construire, je te réponds avec un avis franc et un devis clair, en français ou en anglais, comme tu préfères.",
     "tb.cta.wa": "WhatsApp",
     "tb.cta.form": "Le formulaire de projet",
-    "tb.foot.contact": "Coordonnées"
+    "tb.foot.contact": "Coordonnées",
+    "tb.brand.mascot": "La mascotte · Hubcreate",
+    "tb.brand.label": "Charte de marque · Hubcreate",
+    "tb.brand.ink": "Encre",
+    "tb.brand.orange": "Orange",
+    "tb.brand.yellow": "Jaune",
+    "tb.brand.paper": "Papier",
+    "tb.brand.typeNote": "ExtraBold pour les titres · Regular pour le texte"
   };
 
   var tbHtml = {
