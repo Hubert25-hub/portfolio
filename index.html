@@ -9,15 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="css/index.css" rel="stylesheet">
-<link href="css/theme.css" rel="stylesheet">
+<link href="css/tobias.css" rel="stylesheet">
 <link href="css/chat.css" rel="stylesheet">
-<link href="css/restyle.css" rel="stylesheet">
-<link href="css/effects.css" rel="stylesheet">
-<script src="js/theme.js"></script>
 <script src="js/lang.js" defer></script>
-<script src="js/restyle-lang.js" defer></script>
-<script src="js/effects.js" defer></script>
+<script src="js/tobias-lang.js" defer></script>
 <script>
 /* Écran d'ouverture Hubcreate : affiché une fois par session. */
 (function(){try{if(!sessionStorage.getItem("hc-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");}}catch(e){}})();
@@ -46,71 +41,370 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
   <div class="intro-bar"><i></i></div>
 </div>
 
-<header class="nav">
-  <a href="index.html" class="logo-link"><img src="image/hubcreate_horizontal_yellow.svg" data-logo-dark="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
-  <nav>
-    <ul>
-      <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
-      <li><a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a></li>
-      <li><a href="Aboutme.html" data-i18n="nav.about">About me</a></li>
-    </ul>
+<header class="topbar">
+  <a class="brand logo-link" href="index.html">hub<span>create</span></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
   </nav>
+  <div class="topbar-right">
+    <div class="lang-pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="cta" href="Portfolio.html#projectForm" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
 </header>
 
-<main>
-  <section class="hero2">
-    <div class="hero2-inner">
-      <div class="hero2-top">
-        <div class="hero2-langpill" role="radiogroup" aria-label="Language selector">
-          <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div><span class="dot"></span><b>Hubert Djobokou</b> &nbsp;—&nbsp; <span data-i18n="tb.hero.role">Designer &amp; web developer</span></div>
+        <div>Vancouver, Canada → Lomé, Togo</div>
+        <div data-i18n="tb.hero.avail">Available for new projects</div>
+      </div>
+
+      <h1 class="manifesto" id="manifesto" aria-label="I create, therefore I am">
+        <span class="line" data-i18n="tb.m1">I create;</span>
+        <span class="line outline" data-i18n="tb.m2">Therefore</span>
+        <span class="line"><span data-i18n="tb.m3">I am</span><span class="orange">.</span></span>
+      </h1>
+
+      <div class="hero-grid">
+        <p class="hero-lead" data-i18n-html="tb.hero.lead">I'm Hubert. I don't sell “services”. I build brands and websites people <em>remember</em> — for businesses and organizations that want to be taken seriously.</p>
+        <div class="hero-side">
+          <p data-i18n-html="tb.hero.side1"><strong>Hubcreate is me.</strong> Not an anonymous agency, not an invisible subcontractor. When you work with Hubcreate, you talk directly to the person who designs, codes and delivers.</p>
+          <p data-i18n-html="tb.hero.side2">Based in Vancouver, I work remotely with clients in Canada and Africa — most of our exchanges happen on WhatsApp, simply and directly.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#work" data-i18n="tb.hero.btn1">See what I've built ↓</a>
+            <a class="btn btn-ghost" href="#prix" data-i18n="tb.hero.btn2">My prices, no detours</a>
+          </div>
         </div>
       </div>
-      <h1 class="hero2-word">HUBCREATE<button class="hero2-ring" type="button" id="heroRing"><span class="sr-only" data-i18n="hero.ringLabel">Toggle light and dark theme</span><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><defs><linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB300"/><stop offset="1" stop-color="#FF7A00"/></linearGradient></defs><path class="ring-arc" d="M 89.7 30.3 A 42 42 0 1 0 89.7 89.7" fill="none" stroke="url(#heroRingGrad)" stroke-width="15" stroke-linecap="round"/><circle cx="89.7" cy="30.3" r="10" fill="#FFFFFF"/><circle cx="89.7" cy="30.3" r="4.5" fill="#FF7A00"/><circle cx="89.7" cy="89.7" r="10" fill="#FFFFFF"/><circle cx="89.7" cy="89.7" r="4.5" fill="#FF7A00"/></svg></button></h1>
-      <p class="hero2-hint" id="heroRingHint"><span data-i18n="hero.ringHint">Tap the ring · light ↔ dark</span> <span class="arrow" aria-hidden="true">↑</span></p>
-      <p class="hero2-slogan" data-i18n="hero.title">Look bigger than you are.</p>
-      <p class="hero2-sub" data-i18n="hero.text">Hubcreate designs event flyers, brand identities and websites for businesses and organizations who want to stand out.</p>
-      <a class="hero2-cta" href="https://wa.me/17789521823" target="_blank" rel="noopener" data-i18n="hero.cta">A project?</a>
-      <a class="hero2-cta hero2-cta-secondary" href="Portfolio.html" data-i18n="hero.cta2">See the work</a>
+
+      <div class="hero-stats" aria-label="In numbers">
+        <div class="stat"><b>18</b><span data-i18n-html="tb.stat.1">Projects delivered<br>Websites · Logos · Visuals</span></div>
+        <div class="stat"><b>2</b><span data-i18n-html="tb.stat.2">Languages<br>French · English</span></div>
+        <div class="stat"><b>100%</b><span data-i18n-html="tb.stat.3">Remote<br>Vancouver → the world</span></div>
+        <div class="stat"><b>1</b><span data-i18n-html="tb.stat.4">Person to talk to<br>Me, from start to finish</span></div>
+      </div>
     </div>
-    <div class="hero2-marquee"><div class="hero2-marquee-track"><span class="mq-group"><span data-i18n="hero.marquee">Design • Branding • Websites • Flyers • Logos</span></span><span class="mq-group" aria-hidden="true"><span data-i18n="hero.marquee">Design • Branding • Websites • Flyers • Logos</span></span></div></div>
+  </div>
+
+  <!-- PROMO (as on the current live homepage) -->
+  <section class="home-promo" aria-label="Hubcreate promo" style="padding:0">
+    <img src="IMAGES/split.png" alt="Do you need a pro graphic designer? You are at the right place: hubcreate.dev. Stop struggling, start shining." loading="lazy">
   </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.work.label">01 — Selected work</div>
+          <h2 class="sec-title" data-i18n-html="tb.work.title">What I've<br>built</h2>
+        </div>
+        <p class="sec-note" data-i18n="tb.work.note">I tell each project the way I lived it: a real problem, a design decision, a result that's live. No decorative portfolio.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" data-filter="all" aria-pressed="true" data-i18n="tb.f.all">All</button>
+        <button class="filter" data-filter="web" aria-pressed="false" data-i18n="tb.f.web">Websites</button>
+        <button class="filter" data-filter="branding" aria-pressed="false" data-i18n="tb.f.branding">Logos &amp; branding</button>
+        <button class="filter" data-filter="flyers" aria-pressed="false" data-i18n="tb.f.flyers">Flyers &amp; visuals</button>
+      </div>
+
+      <div class="work-list" id="workList">
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 01</div>
+          <div>
+            <h3><a href="Portfolio.html">Lux Picssage</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.web">Website</span><span class="tag" data-i18n="tb.tag.alberta">St. Albert, Alberta</span><span class="tag live" data-i18n="tb.tag.live">Live</span></div>
+            <p data-i18n-html="tb.w1">I built the website of Nkechi, a massage therapist, so her clients book without calling her: <strong>integrated Jane App booking, her real photos, her business card as the logo</strong>. She takes care of her clients; the site takes care of the rest.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 02</div>
+          <div>
+            <h3><a href="Portfolio.html">AFALA Immigration</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.web">Website</span><span class="tag" data-i18n="tb.tag.immigration">Immigration · Canada</span><span class="tag live" data-i18n="tb.tag.live">Live</span></div>
+            <p data-i18n-html="tb.w2">An immigration firm needs one thing: <strong>trust, from the first second</strong>. I delivered a clear, institutional website, worthy of an accredited consultant.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 03</div>
+          <div>
+            <h3><a href="Portfolio.html">Verbal Link Institute</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.web">Website</span><span class="tag" data-i18n="tb.tag.language">Language training</span><span class="tag live" data-i18n="tb.tag.live">Live</span></div>
+            <p data-i18n-html="tb.w3">I rebuilt the website of my brother-in-law's institute from the ground up: <strong>a clear offer, a simple enrolment path</strong>, and an image that makes you want to learn.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 04</div>
+          <div>
+            <h3><a href="Portfolio.html">ACTUEL</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.web">Website</span><span class="tag" data-i18n="tb.tag.media">Media</span><span class="tag progress" data-i18n="tb.tag.progress">In progress</span></div>
+            <p data-i18n-html="tb.w4">My brother's project. I'm building ACTUEL's web presence while he prepares the content — <strong>structure first, the rest follows</strong>. That's how I work: we move forward, we don't stall.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 05</div>
+          <div>
+            <h3><a href="Portfolio.html">Sealinks</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.bilingual">Bilingual website</span><span class="tag" data-i18n="tb.tag.logistics">Logistics</span><span class="tag progress" data-i18n="tb.tag.progress">In progress</span></div>
+            <p data-i18n-html="tb.w5">A <strong>bilingual FR/EN website, four pages and an FAQ</strong>, in a “night radar” direction I proposed and the client chose. Logistics, presented as a precision trade.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="web">
+          <div class="work-num">/ 06</div>
+          <div>
+            <h3><a href="Portfolio.html">hubcreate.dev</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.web">Website</span><span class="tag" data-i18n="tb.tag.studio">My own studio</span><span class="tag live" data-i18n="tb.tag.live">Live</span></div>
+            <p data-i18n-html="tb.w6">I treat my own site like my first client: <strong>I redesign it when a better idea comes</strong>, I test, and I only push to production once it's validated. What you see here is my quality bar.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="branding">
+          <div class="work-num">/ 07</div>
+          <div>
+            <h3><a href="Portfolio.html">ayePREP</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.logo">Logo &amp; branding</span><span class="tag live" data-i18n="tb.tag.delivered">Delivered</span></div>
+            <p data-i18n-html="tb.w7">An approved logo, a <strong>complete export package</strong> sent to the client, and a case-study page telling the story behind the mark. A logo is only worth what it lets you build next.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="branding">
+          <div class="work-num">/ 08</div>
+          <div>
+            <h3><a href="Portfolio.html">Cyn'cy Store · Xtravent · AYEGROUPE</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.logos">Logos &amp; branding</span><span class="tag live" data-i18n="tb.tag.deliveredPl">Delivered</span></div>
+            <p data-i18n-html="tb.w8">Three identities, three different characters. <strong>I don't recycle a house style</strong>: every brand starts from its market, its audience, its ambition.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+
+        <article class="work-item" data-cat="flyers">
+          <div class="work-num">/ 09</div>
+          <div>
+            <h3><a href="Portfolio.html" data-i18n="tb.f.flyers">Flyers &amp; visuals</a></h3>
+            <div class="work-meta"><span class="tag" data-i18n="tb.tag.print">Print &amp; social</span><span class="tag" data-i18n="tb.tag.events">Events · Promos</span><span class="tag live" data-i18n="tb.tag.deliveredPl">Delivered</span></div>
+            <p data-i18n-html="tb.w9">Visuals designed to be read in two seconds on a phone: <strong>one message, one hierarchy, one call to action</strong>. The rest is decoration — and I skip it.</p>
+          </div>
+          <div class="work-arrow" aria-hidden="true">↗</div>
+        </article>
+      </div>
+
+      <div class="work-more">
+        <a href="Portfolio.html" data-i18n="tb.work.more">See all 18 projects →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.svc.label">02 — Services</div>
+          <h2 class="sec-title" data-i18n-html="tb.svc.title">What<br>I do</h2>
+        </div>
+        <p class="sec-note" data-i18n="tb.svc.note">Three crafts, one person. I design the identity, I build the site, I produce the visuals — consistency is guaranteed, because it never changes hands.</p>
+      </div>
+
+      <div class="do-list">
+        <div class="do-cell">
+          <div class="n">A.</div>
+          <h3 data-i18n="tb.svc.a.t">Websites</h3>
+          <p data-i18n="tb.svc.a.p">Fast websites, bilingual when needed, designed phone-first — because that's where your clients see you.</p>
+          <ul>
+            <li data-i18n="tb.svc.a.1">Custom showcase website</li>
+            <li data-i18n="tb.svc.a.2">HTML · CSS · JavaScript</li>
+            <li data-i18n="tb.svc.a.3">Booking &amp; forms</li>
+            <li data-i18n="tb.svc.a.4">FR / EN</li>
+          </ul>
+        </div>
+        <div class="do-cell">
+          <div class="n">B.</div>
+          <h3 data-i18n="tb.svc.b.t">Logos &amp; branding</h3>
+          <p data-i18n="tb.svc.b.p">An identity that works in a favicon as well as on a storefront sign, with the rules to use it without distorting it.</p>
+          <ul>
+            <li data-i18n="tb.svc.b.1">Logo &amp; variations</li>
+            <li data-i18n="tb.svc.b.2">Colors &amp; typography</li>
+            <li data-i18n="tb.svc.b.3">Brand guidelines</li>
+            <li data-i18n="tb.svc.b.4">Mockups &amp; ready-to-use exports</li>
+          </ul>
+        </div>
+        <div class="do-cell">
+          <div class="n">C.</div>
+          <h3 data-i18n="tb.svc.c.t">Flyers &amp; visuals</h3>
+          <p data-i18n="tb.svc.c.p">Print and social media, in the same visual language as your site and your logo. One brand, the same everywhere.</p>
+          <ul>
+            <li data-i18n="tb.svc.c.1">Flyers &amp; posters</li>
+            <li data-i18n="tb.svc.c.2">TikTok &amp; Instagram visuals</li>
+            <li data-i18n="tb.svc.c.3">Video editing · DaVinci Resolve</li>
+            <li data-i18n="tb.svc.c.4">Photoshop · Illustrator · Figma · Affinity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="how">
+        <div class="how-step"><b>01</b><h4 data-i18n="tb.how.1.t">We talk</h4><p data-i18n="tb.how.1.p">One WhatsApp message is enough. You explain your project; I tell you honestly what it needs — and what it doesn't.</p></div>
+        <div class="how-step"><b>02</b><h4 data-i18n="tb.how.2.t">I propose</h4><p data-i18n="tb.how.2.p">You get a clear quote and a real preview before any production commitment. Nothing goes live without your approval.</p></div>
+        <div class="how-step"><b>03</b><h4 data-i18n="tb.how.3.t">I build</h4><p data-i18n="tb.how.3.p">Design, code, adjustments. You follow the progress and comment on the real version, not on promises.</p></div>
+        <div class="how-step"><b>04</b><h4 data-i18n="tb.how.4.t">I deliver</h4><p data-i18n="tb.how.4.p">Verified launch, files handed over, and follow-up after launch. Your domain stays in your name, on your account.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="prix">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.pr.label">03 — Pricing</div>
+          <h2 class="sec-title" data-i18n="tb.pr.title">My prices</h2>
+        </div>
+        <p class="sec-note" data-i18n="tb.pr.note">Displayed, owned, in Canadian dollars. I'd rather lose a client over a clear price than win one over a misunderstanding.</p>
+      </div>
+
+      <p class="price-intro" data-i18n-html="tb.pr.intro">You know what it costs <em>before</em> you write to me. That's deliberate.</p>
+
+      <div class="prices">
+        <div class="price">
+          <div class="p-name" data-i18n="tb.pr.1.name">Starter</div>
+          <div class="p-amount" data-i18n-html="tb.pr.1.amount"><small>from</small> $129.99</div>
+          <p class="p-sub" data-i18n="tb.pr.1.sub">To exist online, properly, starting now.</p>
+          <ul>
+            <li data-i18n="tb.pr.1.1">1-page showcase website</li>
+            <li data-i18n="tb.pr.1.2">Custom design, mobile first</li>
+            <li data-i18n="tb.pr.1.3">WhatsApp &amp; email contact</li>
+            <li data-i18n="tb.pr.1.4">Launch included</li>
+          </ul>
+          <a class="btn btn-ghost" href="Portfolio.html#projectForm" data-i18n="tb.pr.1.cta">Start with Starter</a>
+        </div>
+        <div class="price featured">
+          <div class="p-name" data-i18n="tb.pr.2.name">Pro — most chosen</div>
+          <div class="p-amount" data-i18n-html="tb.pr.2.amount"><small>from</small> $499</div>
+          <p class="p-sub" data-i18n="tb.pr.2.sub">The complete website for a business that wants to grow.</p>
+          <ul>
+            <li data-i18n="tb.pr.2.1">Custom multi-page website</li>
+            <li data-i18n="tb.pr.2.2">Logo or identity refresh</li>
+            <li data-i18n="tb.pr.2.3">Project gallery / portfolio</li>
+            <li data-i18n="tb.pr.2.4">Bilingual FR / EN version</li>
+            <li data-i18n="tb.pr.2.5">Post-launch follow-up</li>
+          </ul>
+          <a class="btn" href="Portfolio.html#projectForm" data-i18n="tb.pr.2.cta">Start with Pro</a>
+        </div>
+        <div class="price">
+          <div class="p-name" data-i18n="tb.pr.3.name">Premium</div>
+          <div class="p-amount" data-i18n-html="tb.pr.3.amount"><small>from</small> $1,499.99</div>
+          <p class="p-sub" data-i18n="tb.pr.3.sub">The complete presence: brand, website and visuals, from one hand.</p>
+          <ul>
+            <li data-i18n="tb.pr.3.1">Everything in Pro</li>
+            <li data-i18n="tb.pr.3.2">Complete brand guidelines</li>
+            <li data-i18n="tb.pr.3.3">Launch flyers &amp; visuals</li>
+            <li data-i18n="tb.pr.3.4">Priority support</li>
+          </ul>
+          <a class="btn btn-ghost" href="Portfolio.html#projectForm" data-i18n="tb.pr.3.cta">Start with Premium</a>
+        </div>
+      </div>
+      <p class="price-note" data-i18n="tb.pr.note2">Prices in Canadian dollars (CAD). Clients based in Lomé are quoted separately, in their market — ask me for your quote.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="apropos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.ab.label">04 — About</div>
+          <h2 class="sec-title" data-i18n-html="tb.ab.title">The man<br>behind the name</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <p class="about-big" data-i18n-html="tb.ab.big">My name is <span class="o">Hubert Djobokou</span>. Togolese, based in Vancouver, a designer by obsession and a business graduate by training.</p>
+        <div class="about-copy">
+          <p data-i18n-html="tb.ab.p1">I learned design as a trade of impact: <strong>good visuals sell, bad ones create doubt</strong>. My Bachelor of Commerce (University Canada West) taught me to think in results; my years in the field taught me to think in real clients.</p>
+          <p data-i18n-html="tb.ab.p2">Hubcreate was born from a simple observation: the businesses and organizations I serve deserve the same visual quality as the big brands — <strong>without a big agency's prices or timelines</strong>.</p>
+          <p data-i18n-html="tb.ab.p3">My mascot carries the same name as the studio: <strong>Hubcreate</strong>. One brand, one person behind it. That's my signature.</p>
+          <div class="facts">
+            <div class="fact"><span data-i18n="tb.fact.1.l">Education</span><b data-i18n="tb.fact.1.v">B.Commerce — UCW, Vancouver</b></div>
+            <div class="fact"><span data-i18n="tb.fact.2.l">Also</span><b data-i18n="tb.fact.2.v">HRM — University of Togo · ICT — Pacific Link College</b></div>
+            <div class="fact"><span data-i18n="tb.fact.3.l">Languages</span><b data-i18n="tb.fact.3.v">French (native) · English (fluent)</b></div>
+            <div class="fact"><span data-i18n="tb.fact.4.l">Tools</span><b data-i18n="tb.fact.4.v">Figma · Photoshop · Illustrator · Affinity · DaVinci</b></div>
+            <div class="fact"><span data-i18n="tb.fact.5.l">Code</span><b data-i18n="tb.fact.5.v">HTML · CSS · JavaScript</b></div>
+          </div>
+          <a class="about-more" href="Aboutme.html" data-i18n="tb.ab.more">Read my full story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASCOT (small, image only — as on the current live homepage) -->
+  <section class="home-mascot" style="padding-top:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)">
+    <img src="IMAGES/hubcreate-mascot-3d.png" alt="Hubcreate mascot">
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block" id="contact">
+    <div class="wrap">
+      <span class="sec-label" data-i18n="tb.cta.label">05 — Contact</span>
+      <h2 class="cta-huge"><a href="Portfolio.html#projectForm" data-i18n-html="tb.cta.huge">Let's talk about<br>your project ↗</a></h2>
+      <p class="cta-sub" data-i18n="tb.cta.sub">One message is enough. Tell me what you want to build; I'll reply with an honest opinion and a clear quote — in French or in English, as you prefer.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="https://wa.me/17789521823" target="_blank" rel="noopener" data-i18n="tb.cta.wa">WhatsApp</a>
+        <a class="btn btn-ghost" href="Portfolio.html#projectForm" data-i18n="tb.cta.form">The project form</a>
+      </div>
+    </div>
+  </div>
+
 </main>
 
-<section class="home-promo" aria-label="Hubcreate promo">
-  <img src="IMAGES/split.png" alt="Do you need a pro graphic designer? You are at the right place: hubcreate.dev. Stop struggling, start shining." loading="lazy">
-</section>
-<section class="home-mascot">
-  <img src="IMAGES/hubcreate-mascot-3d.png" alt="Hubcreate mascot">
-</section>
-
 <footer>
-  <div class="footer-inner">
+  <div class="wrap foot">
     <img class="footer-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo">
     <span data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</span>
+    <div class="foot-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+      <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+      <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    </div>
   </div>
 </footer>
 
 <script src="js/chat.js" defer></script>
-<script src="js/hero-motion.js" defer></script>
 <script>
-(function () {
-  var ring = document.getElementById("heroRing");
-  var hint = document.getElementById("heroRingHint");
-  if (!ring) return;
-  ring.addEventListener("click", function () {
-    var toggle = document.getElementById("themeToggle");
-    if (toggle) {
-      toggle.click();
-    } else {
-      var root = document.documentElement;
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { localStorage.setItem("preferred_theme", next); } catch (e) { /* ignore */ }
-      root.setAttribute("data-theme", next);
-    }
-    var arc = ring.querySelector(".ring-arc");
-    if (arc) { arc.style.animation = "none"; void arc.getBoundingClientRect(); arc.style.animation = ""; }
-    if (hint) hint.classList.add("is-faded");
+/* Work filter (from the approved preview). */
+(function(){
+  var buttons = document.querySelectorAll('.filter');
+  var items = document.querySelectorAll('.work-item');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      items.forEach(function(it){
+        var show = (f === 'all' || it.getAttribute('data-cat') === f);
+        it.hidden = !show;
+      });
+    });
   });
 })();
 </script>
