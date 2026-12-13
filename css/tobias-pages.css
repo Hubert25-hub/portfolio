@@ -330,3 +330,63 @@ main.svc2 .how{display:block;margin:0;padding:72px 0;border-top:1px solid var(--
 /* About page: homepage About block ported into the presentation column */
 .about2-presentation .sec-title{margin:0 0 26px;font-size:clamp(34px,5.2vw,64px);letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
 .about2-presentation .about-big{margin-bottom:24px}
+
+/* ============================================================
+   LIGHT THEME — Projects and About components.
+   Scoped to html[data-theme="light"], like the block at the end
+   of css/tobias.css: the brand variables (--black, --white,
+   --grey, --grey2, --line) already flip there, so only the
+   hardcoded near-black surfaces and white texts in this file
+   need explicit overrides. Dark rules above stay untouched.
+   ============================================================ */
+/* Projects: hero + tabs + grid */
+html[data-theme="light"] .svc2-intro strong{color:#101828}
+html[data-theme="light"] .ptab:hover{color:#101828;border-color:#98A2B3}
+html[data-theme="light"] .ptab.is-active{background:#101828;color:#fff;border-color:#101828}
+html[data-theme="light"] .pgrid .proj-card{background:#fff}
+html[data-theme="light"] .proj-body h3{color:#101828}
+/* Projects: fullscreen viewer (Paper surface, Ink text and controls) */
+html[data-theme="light"] .proj-viewer{background:rgba(250,250,247,.97)}
+html[data-theme="light"] .pv-box{background:#fff}
+html[data-theme="light"] .pv-box img{background:#fff}
+html[data-theme="light"] .pv-cap p{color:#344054}
+html[data-theme="light"] .pv-link:hover{background:#101828;color:#fff}
+html[data-theme="light"] .pv-close:hover,html[data-theme="light"] .pv-prev:hover,html[data-theme="light"] .pv-next:hover{background:#101828;color:#fff}
+/* Projects: how it works */
+html[data-theme="light"] .how-node circle.bg{fill:#fff}
+html[data-theme="light"] .how-node text{fill:#101828}
+html[data-theme="light"] .how-card{background:#fff}
+/* Projects: promo marquee — same hairline band as dark, on Paper */
+html[data-theme="light"] .svc2-marquee{background:#FAFAF7;color:#101828}
+/* Projects: prices */
+html[data-theme="light"] .svc2-rowhead{color:#101828}
+html[data-theme="light"] .svc2-rowchev{color:#101828}
+html[data-theme="light"] .svc2-panel li{color:#344054}
+html[data-theme="light"] .svc2-btn{background:#101828;color:#fff;border-color:#101828}
+html[data-theme="light"] .svc2-btn.ghost{background:transparent;color:#101828}
+/* Projects: form (white inputs, Ink text, orange focus) */
+html[data-theme="light"] .svc-form{background:#fff}
+html[data-theme="light"] .svc-field input,html[data-theme="light"] .svc-field select,html[data-theme="light"] .svc-field textarea{background:#fff;color:#101828}
+html[data-theme="light"] .svc-field select option{background:#fff;color:#101828}
+/* About: photo card, bio, panels */
+html[data-theme="light"] .about2-card{background:#fff}
+html[data-theme="light"] .about2-name{color:#101828}
+html[data-theme="light"] .about2-icons a{color:#101828}
+html[data-theme="light"] .about2-bio{color:#344054}
+html[data-theme="light"] .about2-edu,html[data-theme="light"] .about2-lang{background:#fff}
+html[data-theme="light"] .about2 h2{color:#101828}
+html[data-theme="light"] .about2-edu li strong{color:#101828}
+html[data-theme="light"] .about2-lang li strong{color:#101828}
+html[data-theme="light"] .about2-bilingual strong{color:#101828}
+/* About: tools marquee + actions */
+html[data-theme="light"] .tools-marquee{background:#fff}
+html[data-theme="light"] .tool-pill{color:#101828}
+html[data-theme="light"] .about2-start{background:#101828;color:#fff;border-color:#101828}
+html[data-theme="light"] .about2-tiktok{border-color:#101828;color:#101828}
+/* About: form */
+html[data-theme="light"] .about2-form{background:#fff}
+html[data-theme="light"] .about2-form-title{color:#101828}
+html[data-theme="light"] .about2-form input,html[data-theme="light"] .about2-form select,html[data-theme="light"] .about2-form textarea{background:#fff;color:#101828}
+html[data-theme="light"] .about2-form select option{background:#fff;color:#101828}
+html[data-theme="light"] .about2-email-btn{border-color:#101828;color:#101828}
+html[data-theme="light"] .about2-submit:hover{background:#101828;color:#fff}

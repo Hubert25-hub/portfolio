@@ -79,6 +79,22 @@ button{font-family:inherit;min-height:44px}
 .lang-btn.active{background:#fff;color:#000}
 .lang-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
+/* Light/dark toggle (js/tobias-theme.js) — sits beside the EN/FR pill.
+   Moon shows in dark mode (tap for light), sun in light mode. */
+.theme-toggle{
+  appearance:none;border:1px solid var(--line);background:#111;color:var(--grey);
+  width:44px;height:44px;border-radius:999px;cursor:pointer;flex:none;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.theme-toggle:hover{color:var(--orange);border-color:var(--orange)}
+.theme-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.theme-toggle svg{width:19px;height:19px;display:block}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle{background:#fff}
+html[data-theme="light"] .theme-toggle .icon-sun{display:block}
+html[data-theme="light"] .theme-toggle .icon-moon{display:none}
+
 @media(max-width:760px){
   .topbar{padding:12px 16px;gap:10px}
   .topnav{order:3;width:100%}
@@ -291,3 +307,59 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px}
   .brand-swatches{grid-template-columns:repeat(2,1fr)}
   .brand-aa{font-size:60px}
 }
+
+/* ============================================================
+   LIGHT THEME — the visitor's choice via the header toggle.
+   Dark stays the default: every rule below is scoped to
+   html[data-theme="light"] (set pre-paint by the head script,
+   flipped by js/tobias-theme.js). Palette is the brand charter:
+   Paper #FAFAF7 page, white raised surfaces, Ink #101828 text,
+   muted ink greys for secondary text, Orange #FF7A00 and
+   Yellow #FFB300 accents untouched. The opening screen is not
+   themed: it stays black in both modes.
+   ============================================================ */
+html[data-theme="light"]{
+  --black:#FAFAF7;
+  --white:#101828;
+  --grey:#475467;
+  --grey2:#667085;
+  --line:#E4E4DC;
+}
+html[data-theme="light"] .topbar{background:rgba(250,250,247,.9)}
+html[data-theme="light"] .topnav a:hover{color:#101828}
+html[data-theme="light"] .topnav a[aria-current="page"]{color:#101828}
+html[data-theme="light"] .topbar .cta{border-color:#101828;color:#101828}
+html[data-theme="light"] .topbar .cta:hover{background:var(--orange);border-color:var(--orange);color:#101828}
+html[data-theme="light"] .lang-pill{background:#fff}
+html[data-theme="light"] .lang-btn:hover{color:#101828}
+html[data-theme="light"] .lang-btn.active{background:#101828;color:#fff}
+/* Real dark lockup in light mode (never a filter invert): this swaps
+   it in with the theme attribute, js/theme.js swaps the src as well. */
+html[data-theme="light"] .brand-logo,
+html[data-theme="light"] .footer-logo,
+html[data-theme="light"] .brand-card-logo{content:url("../image/hubcreate_horizontal_yellow.svg")}
+html[data-theme="light"] .hero-top b{color:#101828}
+html[data-theme="light"] h1.manifesto .outline{-webkit-text-stroke:2px #101828}
+@media(max-width:640px){
+  html[data-theme="light"] h1.manifesto .outline{-webkit-text-stroke:1.3px #101828}
+}
+html[data-theme="light"] .hero-side strong{color:#101828}
+html[data-theme="light"] .btn{border-color:#101828}
+html[data-theme="light"] .btn-solid{background:#101828;color:#fff;border-color:#101828}
+html[data-theme="light"] .btn-solid:hover{background:var(--orange);border-color:var(--orange);color:#101828}
+html[data-theme="light"] .btn-ghost{color:#101828}
+html[data-theme="light"] .mq-name{color:#101828}
+html[data-theme="light"] .do-cell li{color:#344054}
+html[data-theme="light"] .how-step b{-webkit-text-stroke:1.2px #B9C0CC}
+html[data-theme="light"] .about-copy strong{color:#101828}
+/* The contact headline is Ink at rest; its orange is the hover. Pure
+   #FF7A00 on Paper is only ≈2.4:1, so the light hover deepens to
+   #D96400 (≈3.3:1) — this headline only, accents elsewhere stay
+   pure brand orange. */
+html[data-theme="light"] .cta-huge a:hover{color:#D96400}
+html[data-theme="light"] .foot a{color:#101828}
+html[data-theme="light"] .brand-card{background:#fff;border-color:#101828}
+html[data-theme="light"] .brand-aa{color:#101828}
+html[data-theme="light"] .brand-type-meta p{color:#344054}
+html[data-theme="light"] .swatch-chip{border-color:#D8D8CE}
+html[data-theme="light"] .brand-swatches .swatch:nth-child(4) .swatch-chip{border-color:#101828}
