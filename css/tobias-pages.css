@@ -322,3 +322,7 @@ main.svc2 .how{display:block;margin:0;padding:72px 0;border-top:1px solid var(--
   .pgrid .proj-card{transition:none}
   .pgrid .proj-media img{transition:none}
 }
+
+/* Pricing statement on the Projects page (moved from the homepage) */
+.pg-price-intro{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:820px;margin:0 0 40px}
+.pg-price-intro em{font-style:normal;color:var(--orange)}

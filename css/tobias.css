@@ -214,31 +214,6 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .how-step h4{margin:12px 0 6px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .how-step p{margin:0;color:var(--grey);font-size:14px;line-height:1.6}
 
-/* ---------- PRICING ---------- */
-.price-intro{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:820px;margin:0 0 40px}
-.price-intro em{font-style:normal;color:var(--orange)}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
-@media(max-width:860px){.prices{grid-template-columns:1fr}}
-.price{padding:32px 28px 36px;border-left:1px solid var(--line);display:flex;flex-direction:column}
-.price:first-child{border-left:none}
-@media(max-width:860px){.price{border-left:none;border-top:1px solid var(--line)}.price:first-child{border-top:none}}
-.price.featured{background:#fff;color:#000}
-.price .p-name{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
-.price.featured .p-name{color:#000}
-.price .p-amount{font-size:clamp(38px,4.5vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:16px 0 4px}
-.price .p-amount small{font-size:14px;font-weight:700;letter-spacing:0;color:var(--grey)}
-.price.featured .p-amount small{color:#555}
-.price .p-sub{color:var(--grey);font-size:14px;line-height:1.55;margin:0 0 20px}
-.price.featured .p-sub{color:#444}
-.price ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
-.price li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.45}
-.price.featured li{border-top-color:#ddd}
-.price li::before{content:"·  ";color:var(--orange);font-weight:800}
-.price .btn{width:100%}
-.price.featured .btn{background:#000;color:#fff;border-color:#000}
-.price.featured .btn:hover{background:var(--orange);border-color:var(--orange);color:#000}
-.price-note{margin-top:16px;color:var(--grey);font-size:13px;line-height:1.6}
-
 /* ---------- ABOUT ---------- */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
