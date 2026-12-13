@@ -194,7 +194,9 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .work-more a:hover{color:var(--orange)}
 
 /* ---------- WHAT I DO ---------- */
-.do-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.do-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line)}
+.do-cell:nth-child(odd){border-left:none}
+.do-cell:nth-child(n+3){border-top:1px solid var(--line)}
 @media(max-width:860px){.do-list{grid-template-columns:1fr}}
 .do-cell{padding:32px 28px 36px;border-left:1px solid var(--line)}
 .do-cell:first-child{border-left:none}
@@ -231,7 +233,7 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .price ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
 .price li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;line-height:1.45}
 .price.featured li{border-top-color:#ddd}
-.price li::before{content:"—  ";color:var(--orange);font-weight:800}
+.price li::before{content:"·  ";color:var(--orange);font-weight:800}
 .price .btn{width:100%}
 .price.featured .btn{background:#000;color:#fff;border-color:#000}
 .price.featured .btn:hover{background:var(--orange);border-color:var(--orange);color:#000}
