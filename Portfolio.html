@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="css/tobias.css" rel="stylesheet">
 <link href="css/tobias-pages.css" rel="stylesheet">
+<link href="css/face2.css" rel="stylesheet">
+<link href="css/face2-pages.css" rel="stylesheet">
 <link href="css/chat.css" rel="stylesheet">
 <script src="js/lang.js" defer></script>
 <script src="js/restyle-lang.js" defer></script>
@@ -18,6 +20,13 @@
 <script src="js/cta-fx.js" defer></script>
 <script src="js/tobias-theme.js" defer></script>
 <script src="js/nav-glide.js" defer></script>
+<script src="js/face2-pages.js" defer></script>
+<script>
+/* Visage du site : Face 2 si le visiteur l'a choisie sur n'importe
+   quelle page (localStorage "hubcreate_face"), appliqué avant le
+   premier rendu. Face 1 (noir Tobias) est le défaut. */
+(function(){try{if(localStorage.getItem("hubcreate_face")==="face2"){document.documentElement.setAttribute("data-face","face2");}}catch(e){}})();
+</script>
 <script>
 /* Thème clair/sombre : sombre par défaut. Choix du visiteur mémorisé
    (localStorage), sinon préférence système au premier passage. Appliqué
@@ -27,6 +36,7 @@
 </head>
 <body class="page-projects">
 
+<div id="face1">
 <header class="topbar">
   <a class="brand logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="brand-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
   <nav class="topnav" aria-label="Main navigation">
@@ -35,6 +45,7 @@
     <a href="Aboutme.html" data-i18n="nav.about">About me</a>
   </nav>
   <div class="topbar-right">
+    <button type="button" class="face-pill face-switch" aria-label="Switch to Face 2" title="Face 1 / Face 2"><span class="on">Face 1</span><span class="off">Face 2</span></button>
     <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Toggle light and dark theme" title="Light / dark">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -430,6 +441,407 @@
     <button class="pv-next" type="button" id="pvNext"><span aria-hidden="true">›</span><span class="sr-only" data-i18n="viewer.next">Next project</span></button>
   </div>
 </div>
+</div><!-- /#face1 -->
+
+<!-- ============================================================
+     FACE 2 · "The board" — the Projects page's second face.
+     Same board language as the homepage's Face 2 (css/face2.css),
+     page components in css/face2-pages.css, behaviour in
+     js/face2-pages.js. Shown when html[data-face="face2"];
+     Face 1 above stays pixel-unchanged.
+     ============================================================ -->
+<div id="face2" class="f2p f2p-projects">
+
+<header class="pad">
+  <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+  <nav class="main" aria-label="Main navigation" data-glide-gap="8">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" aria-current="page" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+  </nav>
+  <div class="head-right">
+    <button type="button" class="pill face-switch" aria-label="Switch to Face 1" title="Face 1 / Face 2"><span class="off">Face 1</span><span class="on">Face 2</span></button>
+    <div class="pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="btn" href="#f2-contact" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
+</header>
+
+<div class="meta">
+  <div><b>Hubert Djobokou</b> <span class="dim">· <span data-i18n="tb.hero.role">Designer &amp; web developer</span></span></div>
+  <div>Vancouver, Canada <span class="dim">→ Lomé, Togo</span></div>
+  <div><span class="dot"></span> <span data-i18n="tb.hero.avail">Available for new projects</span></div>
+</div>
+
+<div class="f2-hero">
+  <span class="label"><b>Face 2</b> · <span data-i18n="f2.faceSub">The board side of Hubcreate</span></span>
+  <h1 class="f2-ptitle" data-i18n="f2.pg.projects">Projects</h1>
+  <div class="hero-rule"></div>
+  <p class="f2-lead"><span data-i18n="svc.intro1">Think of your brand like a beautiful flower: when it looks this good, the bees show up on their own, and they stay for the honey. Give us your idea, and we'll turn it into something sweet, smooth, and hard to resist.</span> <strong data-i18n="svc.introBold">You're in the right place.</strong> <span data-i18n="svc.intro2">Scroll down to taste the proof, or message us on WhatsApp and let's make yours just as sweet.</span></p>
+</div>
+
+<section id="f2-work">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><span data-i18n="tb.pg.work.label">01 · Selected work</span></span>
+      <h2 data-i18n="svc.projectsTitle">Our previous work</h2>
+    </div>
+    <div class="r"><p data-i18n="svc.projectsLede">Websites, logos, flyers and branding, designed and delivered by Hubcreate.</p></div>
+  </div>
+  <div class="f2-workbar">
+    <p class="f2-notice"><span aria-hidden="true">&#10532;</span> <span data-i18n="svc.tapNotice">Tap a project to see it in full size</span></p>
+    <div class="f2tabs" role="tablist" aria-label="Project categories">
+      <button class="f2tab is-active" type="button" data-filter="all" data-i18n="proj.tabAll">All</button>
+      <button class="f2tab" type="button" data-filter="sites" data-i18n="proj.tabWeb">Websites</button>
+      <button class="f2tab" type="button" data-filter="logos" data-i18n="proj.tabLogo">Logos &amp; branding</button>
+      <button class="f2tab" type="button" data-filter="flyers" data-i18n="proj.tabFlyer">Flyers &amp; visuals</button>
+    </div>
+  </div>
+  <div class="f2-proj-grid" id="f2ProjGrid">
+<article class="f2-proj-card" data-cat="sites" data-f2v data-pos="1" data-full="IMAGES/lux_picssage.png" data-title="Lux Picssage Massage" data-type-key="proj.typeWebsite" data-desc-key="case.lux.subtitle" data-link="work-lux-picssage.html" data-link-key="pv.linkCase" tabindex="0">
+  <div class="f2-proj-top"><span class="idx">01</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/lux_picssage.png" alt="Lux Picssage Massage website" loading="lazy" data-i18n-alt="work.w1.alt"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="work.w1.title">Lux Picssage Massage</h3>
+    <p class="f2-proj-type" data-i18n="work.w1.meta">Website: design &amp; build</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="2" data-full="IMAGES/ayeprep-splash-mockup.png" data-title="ayePREP" data-type-key="proj.typeWebsite" data-desc-key="case.ayeprep.subtitle" data-link="work-ayeprep.html" data-link-key="pv.linkCase" tabindex="0">
+  <div class="f2-proj-top"><span class="idx">02</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/ayeprep-splash-mockup.png" alt="ayePREP logo" loading="lazy" data-i18n-alt="work.w2.alt"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="work.w2.title">ayePREP</h3>
+    <p class="f2-proj-type" data-i18n="work.w2.meta">Logo &amp; branding</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="sites" data-f2v data-pos="3" data-full="IMAGES/actuel_ss.png" data-title="ACTUEL" data-type-key="proj.typeWebsite" data-desc-key="case.actuel.subtitle" data-link="work-actuel.html" data-link-key="pv.linkCase" tabindex="0">
+  <div class="f2-proj-top"><span class="idx">03</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/actuel_ss.png" alt="ACTUEL news website" loading="lazy" data-i18n-alt="work.w3.alt"></span>
+  <div class="f2-proj-body">
+    <h3><span data-i18n="work.w3.title">ACTUEL</span> <em class="f2-proj-badge" data-i18n="work.w3.badge">In progress</em></h3>
+    <p class="f2-proj-type" data-i18n="work.w3.meta">News website</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="sites" data-f2v data-pos="4" data-full="IMAGES/hubcreate.png" data-title="Hubcreate.dev" data-type-key="proj.typeWebsite" data-desc-key="proj.hubDesc" data-link="https://hubcreate.dev/" data-link-key="pv.linkSite" tabindex="0">
+  <div class="f2-proj-top"><span class="idx">04</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/hubcreate.png" alt="Hubcreate.dev website" loading="lazy"></span>
+  <div class="f2-proj-body">
+    <h3>Hubcreate.dev</h3>
+    <p class="f2-proj-type" data-i18n="work.w1.meta">Website: design &amp; build</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="5" data-full="IMAGES/Cyn%27cy%20store.jpg" data-title="Cyn'cy Store" data-type="Logo" data-desc-key="portfolio.item11Desc">
+  <div class="f2-proj-top"><span class="idx">05</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/Cyn%27cy%20store.jpg" alt="Cyn'cy Store logo" loading="lazy" data-i18n-alt="alt.img11"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="portfolio.item11Title">Cyn'cy Store</h3>
+    <p class="f2-proj-type">Logo</p>
+    <p class="f2-proj-desc" data-i18n="portfolio.item11Desc">Logo and brand identity for Cyn'cy Store: a bold yellow square mark with custom black lettering.</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="6" data-full="IMAGES/XTRAVENT.jpg" data-title="Xtravent" data-type="Logo" data-desc-key="portfolio.item12Desc">
+  <div class="f2-proj-top"><span class="idx">06</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/XTRAVENT.jpg" alt="Xtravent logo system" loading="lazy" data-i18n-alt="alt.img12"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="portfolio.item12Title">Xtravent</h3>
+    <p class="f2-proj-type">Logo</p>
+    <p class="f2-proj-desc" data-i18n="portfolio.item12Desc">Complete logo system for Xtravent: ticket-stub emblem, gradient wordmark and app icon.</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="flyers" data-f2v data-pos="7" data-full="IMAGES/16-19.jpg" data-title="Restaurant flyer I" data-type-key="proj.typeFlyer" data-desc-key="portfolio.item13Desc">
+  <div class="f2-proj-top"><span class="idx">07</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/16-19.jpg" alt="Restaurant promotional visual" loading="lazy" data-i18n-alt="alt.img13"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="portfolio.item13Title">Restaurant flyer I</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeFlyer">Event flyer</p>
+    <p class="f2-proj-desc" data-i18n="portfolio.item13Desc">Promotional visual designed for a restaurant.</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="flyers" data-f2v data-pos="8" data-full="IMAGES/23-25.jpg" data-title="Restaurant flyer II" data-type-key="proj.typeFlyer" data-desc-key="portfolio.item14Desc">
+  <div class="f2-proj-top"><span class="idx">08</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/23-25.jpg" alt="Restaurant promotional visual" loading="lazy" data-i18n-alt="alt.img14"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="portfolio.item14Title">Restaurant flyer II</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeFlyer">Event flyer</p>
+    <p class="f2-proj-desc" data-i18n="portfolio.item14Desc">Promotional visual designed for a restaurant.</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="flyers" data-f2v data-pos="9" data-full="IMAGES/img4.png" data-title="Savage Mood" data-type-key="proj.typeFlyer">
+  <div class="f2-proj-top"><span class="idx">09</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/img4.png" alt="Savage Mood event flyer" loading="lazy"></span>
+  <div class="f2-proj-body">
+    <h3>Savage Mood</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeFlyer">Event flyer</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="flyers" data-f2v data-pos="10" data-full="IMAGES/img5.png" data-title="Ole Ready" data-type-key="proj.typeFlyer">
+  <div class="f2-proj-top"><span class="idx">10</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/img5.png" alt="Ole Ready event flyer" loading="lazy"></span>
+  <div class="f2-proj-body">
+    <h3>Ole Ready</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeFlyer">Event flyer</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="flyers" data-f2v data-pos="11" data-full="IMAGES/img6.png" data-title="Nightlife flyer" data-type-key="proj.typeFlyer">
+  <div class="f2-proj-top"><span class="idx">11</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/img6.png" alt="Nightlife flyer" loading="lazy"></span>
+  <div class="f2-proj-body">
+    <h3>Nightlife flyer</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeFlyer">Event flyer</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="12" data-full="IMAGES/Primary_svg.svg" data-title="AYEGROUPE logo" data-type="Logo" data-desc-key="alt.img7">
+  <div class="f2-proj-top"><span class="idx">12</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/Primary_svg.svg" alt="AYEGROUPE logo" loading="lazy" data-i18n-alt="alt.img7"></span>
+  <div class="f2-proj-body">
+    <h3>AYEGROUPE logo</h3>
+    <p class="f2-proj-type">Logo</p>
+    <p class="f2-proj-desc" data-i18n="alt.img7">AYEGROUPE logo</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="13" data-full="IMAGES/hucreate_svg.logoyellow.svg" data-title="Hubcreate emblem" data-type="Logo" data-desc-key="alt.img8">
+  <div class="f2-proj-top"><span class="idx">13</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/hucreate_svg.logoyellow.svg" alt="Hubcreate emblem" loading="lazy" data-i18n-alt="alt.img8"></span>
+  <div class="f2-proj-body">
+    <h3>Hubcreate emblem</h3>
+    <p class="f2-proj-type">Logo</p>
+    <p class="f2-proj-desc" data-i18n="alt.img8">Hubcreate emblem on an orange gradient icon</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="14" data-full="IMAGES/ayemokup.png" data-title="AYEGROUPE mockup" data-type-key="proj.typeMockup" data-desc-key="alt.img9">
+  <div class="f2-proj-top"><span class="idx">14</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/ayemokup.png" alt="AYEGROUPE brand mockup" loading="lazy" data-i18n-alt="alt.img9"></span>
+  <div class="f2-proj-body">
+    <h3>AYEGROUPE mockup</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeMockup">Mockup</p>
+    <p class="f2-proj-desc" data-i18n="alt.img9">AYEGROUPE brand mockup</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="logos" data-f2v data-pos="15" data-full="IMAGES/hubcreate_mockup.png" data-title="Hubcreate mockup" data-type-key="proj.typeMockup" data-desc-key="alt.img10">
+  <div class="f2-proj-top"><span class="idx">15</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/hubcreate_mockup.png" alt="Hubcreate brand mockup" loading="lazy" data-i18n-alt="alt.img10"></span>
+  <div class="f2-proj-body">
+    <h3>Hubcreate mockup</h3>
+    <p class="f2-proj-type" data-i18n="proj.typeMockup">Mockup</p>
+    <p class="f2-proj-desc" data-i18n="alt.img10">Hubcreate brand mockup</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-cat="sites" data-f2v data-pos="16" data-full="IMAGES/verballink_ss.png" data-title="Verbal Link Institute" data-type-key="proj.typeWebsite" data-desc-key="case.verballink.subtitle" data-link="work-verballink.html" data-link-key="pv.linkCase" tabindex="0">
+  <div class="f2-proj-top"><span class="idx">16</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/verballink_ss.png" alt="Verbal Link Institute website" loading="lazy" data-i18n-alt="work.w16.alt"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="work.w16.title">Verbal Link Institute</h3>
+    <p class="f2-proj-type" data-i18n="work.w16.meta">Website: design &amp; build</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-f2v data-pos="17" data-full="IMAGES/afala_ss.jpg" data-title="AFALA Immigration" data-type-key="proj.typeWebsite" data-desc-key="case.afala.subtitle" data-link="work-afala.html" data-link-key="pv.linkCase" tabindex="0" data-cat="sites">
+  <div class="f2-proj-top"><span class="idx">17</span><span class="mx"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/afala_ss.jpg" alt="AFALA Immigration website" loading="lazy" data-i18n-alt="work.w17.alt"></span>
+  <div class="f2-proj-body">
+    <h3 data-i18n="work.w17.title">AFALA Immigration</h3>
+    <p class="f2-proj-type" data-i18n="work.w17.meta">Website</p>
+  </div>
+</article>
+<article class="f2-proj-card" data-f2v data-pos="18" data-full="IMAGES/sealinks_ss.png" data-title="Sealinks" data-type-key="proj.typeWebsite" data-desc-key="case.sealinks.subtitle" data-link="https://hubert25-hub.github.io/sealinks-/" data-link-key="pv.linkSite" tabindex="0" data-cat="sites">
+  <div class="f2-proj-top"><span class="idx">18</span><span class="mo"></span></div>
+  <span class="f2-proj-media"><img src="IMAGES/sealinks_ss.png" alt="Sealinks website" loading="lazy" data-i18n-alt="work.w18.alt"></span>
+  <div class="f2-proj-body">
+    <h3><span data-i18n="work.w18.title">Sealinks</span> <em class="f2-proj-badge" data-i18n="work.w18.badge">In progress</em></h3>
+    <p class="f2-proj-type" data-i18n="work.w18.meta">Website: design &amp; build</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><span data-i18n="tb.pg.svc.label">02 · Services</span></span>
+      <h2 data-i18n="svc.servicesTitle">Our services</h2>
+    </div>
+  </div>
+  <div class="services">
+    <article class="svc">
+      <div class="top"><span class="mx"></span><span class="letter">A</span></div>
+      <h3 data-i18n="svc.s1.title">Flyers &amp; event visuals</h3>
+      <p data-i18n="services.s1.text">Event flyers, social media posts and posters that get attention and fill the room.</p>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mo"></span><span class="letter">B</span></div>
+      <h3 data-i18n="svc.s2.title">Logos &amp; brand identity</h3>
+      <p data-i18n="services.s2.text">Logos, colors and lettering that make your brand easy to recognize.</p>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mx"></span><span class="letter">C</span></div>
+      <h3 data-i18n="svc.s3.title">Websites</h3>
+      <p data-i18n="services.s3.text">Responsive sites designed in Figma and built with HTML, CSS and JavaScript.</p>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mo"></span><span class="letter">D</span></div>
+      <h3 data-i18n="svc.s4.title">Maintenance &amp; hosting</h3>
+      <p data-i18n="services.s4.text">Updates, backups and small changes handled for you, so your site stays fast and secure.</p>
+    </article>
+  </div>
+
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><span data-i18n="tb.pg.how.label">03 · How it works</span></span>
+      <h2 data-i18n="how.title">How it works</h2>
+    </div>
+  </div>
+  <div class="how f2-how3">
+    <div class="step"><div class="n">01</div><h3 data-i18n="how.s1.title">Tell me about your project</h3><p data-i18n="how.s1.text">Message me on WhatsApp and tell me about your project. I get back to you promptly with questions and a clear quote.</p></div>
+    <div class="step"><div class="n">02</div><h3 data-i18n="how.s2.title">We design it together</h3><p data-i18n="how.s2.text">I build your visuals or site with you, not just for you. You see the work as it takes shape and we refine it together.</p></div>
+    <div class="step"><div class="n">03</div><h3 data-i18n="how.s3.title">You launch</h3><p data-i18n="how.s3.text">You receive files ready to print, post or publish, and I stay available for updates, hosting and what comes next.</p></div>
+  </div>
+</section>
+
+<div class="f2-marquee" role="note" aria-label="Promotions"><div class="f2-marquee-track"><span class="mq-group"><span data-i18n="promo.item1">🔥 10% off all projects for new clients</span><span aria-hidden="true">✦</span><span data-i18n="promo.item2">💥 20% off the full package: logo + branding + website + domain name</span><span aria-hidden="true">✦</span></span><span class="mq-group" aria-hidden="true"><span data-i18n="promo.item1">🔥 10% off all projects for new clients</span><span aria-hidden="true">✦</span><span data-i18n="promo.item2">💥 20% off the full package: logo + branding + website + domain name</span><span aria-hidden="true">✦</span></span></div></div>
+
+<section id="prix">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><span data-i18n="tb.pg.pr.label">04 · Pricing</span></span>
+      <h2 data-i18n="pricing.title">Simple, clear packages</h2>
+    </div>
+    <div class="r"><p data-i18n="pricing.note">Launch pricing: new client? Get an extra 10% off. Prices in Canadian dollars.</p></div>
+  </div>
+  <p class="f2-price-intro" data-i18n-html="tb.pg.pr.intro">You know what it costs <em>before</em> you write to me. That's deliberate.</p>
+  <div class="f2-pricelist">
+    <article class="f2-price-row">
+      <button type="button" class="f2-price-head" aria-expanded="false" aria-controls="f2-price-panel-s1">
+        <span class="f2-price-name" data-i18n="pricing.s1.name">Starter</span>
+        <span class="f2-price-price" data-i18n="pricing.s1.price">From $129.99</span>
+        <span class="f2-price-chev" aria-hidden="true">+</span>
+      </button>
+      <div class="f2-price-panel" id="f2-price-panel-s1" role="region">
+        <div class="f2-price-panel-in">
+          <ul>
+            <li data-i18n="pricing.s1.f1">1 flyer or poster</li>
+            <li data-i18n="pricing.s1.f2">2 revisions included</li>
+            <li data-i18n="pricing.s1.f3">HD delivery (print + social)</li>
+            <li data-i18n="pricing.s1.f4">48-hour turnaround</li>
+          </ul>
+          <a class="btn" href="https://wa.me/17789521823?text=Bonjour%20%21%20Je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20forfait%20Starter." target="_blank" rel="noopener" data-i18n="pricing.cta">Choose</a>
+        </div>
+      </div>
+    </article>
+    <article class="f2-price-row open">
+      <button type="button" class="f2-price-head" aria-expanded="true" aria-controls="f2-price-panel-s2">
+        <span class="f2-price-name" data-i18n="pricing.s2.name">Pro</span>
+        <span class="f2-price-badge" data-i18n="pricing.badge">Popular</span>
+        <span class="f2-price-price" data-i18n="pricing.s2.price">From $499</span>
+        <span class="f2-price-chev" aria-hidden="true">+</span>
+      </button>
+      <div class="f2-price-panel" id="f2-price-panel-s2" role="region">
+        <div class="f2-price-panel-in">
+          <ul>
+            <li data-i18n="pricing.s2.f1">Professional logo</li>
+            <li data-i18n="pricing.s2.f2">Color palette + typography</li>
+            <li data-i18n="pricing.s2.f3">Mini brand guide</li>
+            <li data-i18n="pricing.s2.f4">3 revisions + source files</li>
+          </ul>
+          <a class="btn" href="https://wa.me/17789521823?text=Bonjour%20%21%20Je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20forfait%20Pro." target="_blank" rel="noopener" data-i18n="pricing.cta">Choose</a>
+        </div>
+      </div>
+    </article>
+    <article class="f2-price-row">
+      <button type="button" class="f2-price-head" aria-expanded="false" aria-controls="f2-price-panel-s3">
+        <span class="f2-price-name" data-i18n="pricing.s3.name">Premium</span>
+        <span class="f2-price-price" data-i18n="pricing.s3.price">From $1,499.99</span>
+        <span class="f2-price-chev" aria-hidden="true">+</span>
+      </button>
+      <div class="f2-price-panel" id="f2-price-panel-s3" role="region">
+        <div class="f2-price-panel-in">
+          <ul>
+            <li data-i18n="pricing.s3.f1">Custom website</li>
+            <li data-i18n="pricing.s3.f2">Responsive mobile + desktop</li>
+            <li data-i18n="pricing.s3.f3">Contact form</li>
+            <li data-i18n="pricing.s3.f4">Domain name (1st year) + launch</li>
+          </ul>
+          <a class="btn" href="https://wa.me/17789521823?text=Bonjour%20%21%20Je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20forfait%20Premium." target="_blank" rel="noopener" data-i18n="pricing.cta">Choose</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="f2-contact">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><span data-i18n="tb.pg.ct.label">05 · Contact</span></span>
+      <h2 data-i18n="svc.formTitle">Tell me about your project</h2>
+    </div>
+    <div class="r"><p data-i18n="contact.subtitle">Fill in the short form below and I'll get back to you promptly.</p></div>
+  </div>
+  <div class="f2-form-wrap">
+    <form id="f2SvcForm" class="f2-form">
+      <label class="f2-field"><span data-i18n="about.formName">Name</span><input type="text" name="name" required data-i18n-ph="about.formNamePh" placeholder="Your name"></label>
+      <label class="f2-field"><span data-i18n="svc.formNeed">Service or package</span><select name="need" id="f2SvcNeed">
+        <option data-i18n="svc.s1.title">Flyers &amp; event visuals</option>
+        <option data-i18n="svc.s2.title">Logos &amp; brand identity</option>
+        <option data-i18n="svc.s3.title">Websites</option>
+        <option data-i18n="svc.s4.title">Maintenance &amp; hosting</option>
+        <option data-i18n="pricing.s1.name">Starter</option>
+        <option data-i18n="pricing.s2.name">Pro</option>
+        <option data-i18n="pricing.s3.name">Premium</option>
+        <option data-i18n="svc.needOther">Something else</option>
+      </select></label>
+      <label class="f2-field"><span data-i18n="about.formBudget">Budget</span><select name="budget" id="f2SvcBudget">
+        <option value="" data-i18n="about.formBudgetPh">Select…</option>
+        <option data-i18n="about.budget1">Under $100</option>
+        <option data-i18n="about.budget2">$100 to $300</option>
+        <option data-i18n="about.budget3">$300 to $1000</option>
+        <option data-i18n="about.budget4">Over $1000</option>
+      </select></label>
+      <label class="f2-field f2-field-wide"><span data-i18n="about.formMessage">Message</span><textarea name="message" required rows="4" data-i18n-ph="about.formMessagePh" placeholder="Tell me about your project"></textarea></label>
+      <div class="f2-form-actions">
+        <button class="btn" type="submit" data-i18n="svc.formSubmit">Send via WhatsApp</button>
+        <button class="btn ghost" type="button" id="f2SvcEmailBtn" data-i18n="svc.formEmail">Send via email</button>
+      </div>
+      <p class="f2-form-note" data-i18n="svc.formNote">Send it via WhatsApp or email. Either way, your message is prefilled.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+    <div class="copy" data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</div>
+  </div>
+  <nav>
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" aria-current="page" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+    <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    <a href="#f2-contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="coords">
+    <a href="https://wa.me/17789521823" target="_blank" rel="noopener">+1 778 952 1823</a><br>
+    <a href="mailto:hubertdjobokou3@gmail.com">hubertdjobokou3@gmail.com</a><br>
+    <span class="dim">Vancouver, Canada</span>
+  </div>
+</footer>
+
+<div class="f2-viewer" id="f2ProjViewer" role="dialog" aria-modal="true" aria-label="Project preview">
+  <div class="f2-pv-box">
+    <img id="f2PvImg" src="" alt="">
+    <div class="f2-pv-cap">
+      <h3 id="f2PvTitle"></h3>
+      <p class="f2-pv-type" id="f2PvType"></p>
+      <p id="f2PvDesc"></p>
+      <p class="f2-pv-count" id="f2PvCount"></p>
+      <a class="btn f2-pv-link" id="f2PvLink" href="#" target="_blank" rel="noopener" style="display:none"></a>
+    </div>
+    <button class="f2-pv-btn f2-pv-close" type="button" id="f2PvClose"><span aria-hidden="true">×</span><span class="sr-only" data-i18n="viewer.close">Close</span></button>
+    <button class="f2-pv-btn f2-pv-prev" type="button" id="f2PvPrev"><span aria-hidden="true">‹</span><span class="sr-only" data-i18n="viewer.prev">Previous project</span></button>
+    <button class="f2-pv-btn f2-pv-next" type="button" id="f2PvNext"><span aria-hidden="true">›</span><span class="sr-only" data-i18n="viewer.next">Next project</span></button>
+  </div>
+</div>
+
+</div><!-- /#face2 -->
 
 <script>
 (function () {

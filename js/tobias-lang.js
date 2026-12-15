@@ -120,7 +120,8 @@
     "f2.work.all": "See all 18 projects",
     "f2.svc.sel": "Services",
     "f2.svc.title": "What I do",
-    "f2.cta.title": "Let's talk about your project"
+    "f2.cta.title": "Let's talk about your project",
+    "f2.pg.projects": "Projects"
   };
 
   var fr = {
@@ -234,7 +235,8 @@
     "f2.work.all": "Voir les 18 projets",
     "f2.svc.sel": "Services",
     "f2.svc.title": "Ce que je fais",
-    "f2.cta.title": "Parlons de ton projet"
+    "f2.cta.title": "Parlons de ton projet",
+    "f2.pg.projects": "Projets"
   };
 
   var tbHtml = {

@@ -1,0 +1,197 @@
+/* ============================================================
+   Hubcreate — Face 2 · subpages (2026-12).
+   The board face for Portfolio.html and Aboutme.html, in the
+   same language as the homepage's Face 2 (css/face2.css holds
+   the shared pieces: header, pills, labels, section heads,
+   services, steps, buttons, footer). This file adds only the
+   page components: page hero, project grid + viewer, prices
+   accordion, forms, the About photo card / panels / tools.
+   Every rule is scoped under #face2; Face 1 stays untouched.
+   ============================================================ */
+
+/* Scroll lock while the Face 2 project viewer is open. */
+html.f2-pv-lock{overflow:hidden}
+
+#face2 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- page hero ---------- */
+#face2 .f2-hero{padding:clamp(52px,6vw,88px) var(--gut) clamp(46px,5vw,70px);border-bottom:var(--mid)}
+#face2 .f2-ptitle{font-size:clamp(46px,6.4vw,88px);font-weight:800;letter-spacing:-.03em;line-height:1.0;text-transform:none;margin-top:26px}
+#face2 .f2-ptitle .per{color:var(--orange)}
+#face2 .f2-lead{margin-top:28px;font-size:18px;line-height:1.65;font-weight:500;color:var(--body);max-width:730px}
+#face2 .f2-lead strong{color:var(--ink)}
+
+/* ---------- projects: filter bar + grid + viewer ---------- */
+#face2 .f2-workbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px var(--gut);border-top:var(--hair)}
+#face2 .f2-notice{font-weight:600;font-size:14.5px;color:var(--grey)}
+#face2 .f2tabs{display:inline-flex;border:var(--hair);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55)}
+#face2 .f2tab{appearance:none;background:none;border:none;padding:10px 20px;font-size:13px;font-weight:700;color:var(--grey);cursor:pointer;white-space:nowrap;min-height:0;transition:background .25s var(--ease),color .25s var(--ease)}
+#face2 .f2tab.is-active{background:var(--ink);color:var(--paper)}
+
+#face2 .f2-proj-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--hair)}
+#face2 .f2-proj-card{padding:26px clamp(24px,2.6vw,40px) 32px;border-bottom:var(--hair);position:relative;display:flex;flex-direction:column;cursor:pointer;transition:background .3s var(--ease)}
+#face2 .f2-proj-card:nth-child(even){background:rgba(255,179,0,.04)}
+#face2 .f2-proj-card:not(:nth-child(3n)){border-right:var(--hair)}
+#face2 .f2-proj-card:hover{background:#FFFFFF}
+#face2 .f2-proj-card.in{animation:f2fade .45s var(--ease) both}
+@keyframes f2fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#face2 .f2-proj-top{display:flex;justify-content:space-between;align-items:center}
+#face2 .f2-proj-card .idx{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--faint);font-variant-numeric:tabular-nums}
+#face2 .f2-proj-card .mx::before, #face2 .f2-proj-card .mx::after{background:#C3C8D1}
+#face2 .f2-proj-card .mo{border-color:#C9CED7}
+#face2 .f2-proj-card:hover .mx::before, #face2 .f2-proj-card:hover .mx::after{background:var(--orange)}
+#face2 .f2-proj-card:hover .mo{border-color:var(--orange)}
+#face2 .f2-proj-media{display:block;margin-top:20px;border:var(--hair-soft);border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:4/3}
+#face2 .f2-proj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+#face2 .f2-proj-card:hover .f2-proj-media img{transform:scale(1.03)}
+#face2 .f2-proj-body h3{font-size:21px;font-weight:700;letter-spacing:-.015em;margin-top:20px;line-height:1.25}
+#face2 .f2-proj-type{color:var(--grey);font-weight:500;font-size:14.5px;margin-top:6px}
+#face2 .f2-proj-desc{color:var(--body);font-weight:500;font-size:14.5px;line-height:1.6;margin-top:9px}
+#face2 .f2-proj-badge{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:3px 9px;border-radius:999px;vertical-align:3px;margin-left:6px;white-space:nowrap}
+
+/* fullscreen viewer */
+#face2 .f2-viewer{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(16,24,40,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:22px}
+#face2 .f2-viewer.open{display:flex}
+#face2 .f2-pv-box{background:var(--paper);border-radius:26px;box-shadow:var(--shadow-card);max-width:880px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:22px}
+#face2 .f2-pv-box > img{width:100%;max-height:56vh;object-fit:contain;display:block;border-radius:16px;background:#fff;border:var(--hair-soft)}
+#face2 .f2-pv-cap{padding:20px 6px 8px}
+#face2 .f2-pv-cap h3{font-size:25px;font-weight:800;letter-spacing:-.02em}
+#face2 .f2-pv-type{color:var(--orange);font-weight:700;font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;margin-top:7px}
+#face2 .f2-pv-cap #f2PvDesc{color:var(--body);font-weight:500;font-size:15.5px;line-height:1.65;margin-top:11px}
+#face2 .f2-pv-count{color:var(--faint);font-weight:600;font-size:13px;margin-top:13px;font-variant-numeric:tabular-nums}
+#face2 .f2-pv-link{margin-top:17px;padding:11px 22px;font-size:14px}
+#face2 .f2-pv-btn{position:absolute;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:23px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:0;box-shadow:var(--shadow-btn);transition:background .25s var(--ease)}
+#face2 .f2-pv-btn:hover{background:var(--orange)}
+#face2 .f2-pv-close{top:14px;right:14px}
+#face2 .f2-pv-prev{left:14px;top:50%;transform:translateY(-50%)}
+#face2 .f2-pv-next{right:14px;top:50%;transform:translateY(-50%)}
+
+/* ---------- how it works: 3 steps variant ---------- */
+#face2 .how.f2-how3{grid-template-columns:repeat(3,1fr)}
+
+/* ---------- promo marquee ---------- */
+#face2 .f2-marquee{border-bottom:var(--mid);overflow:hidden;padding:16px 0;background:rgba(255,179,0,.05)}
+#face2 .f2-marquee-track{display:flex;width:max-content;animation:f2mq 24s linear infinite}
+#face2 .f2-marquee:hover .f2-marquee-track{animation-play-state:paused}
+#face2 .f2-marquee .mq-group{display:inline-flex;align-items:center;gap:34px;padding-right:34px;font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink)}
+@keyframes f2mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){
+  #face2 .f2-marquee-track{animation:none}
+  #face2 .f2-proj-card.in{animation:none}
+}
+
+/* ---------- prices accordion ---------- */
+#face2 .f2-price-intro{padding:28px var(--gut) 4px;font-size:19px;line-height:1.55;font-weight:600;color:var(--ink)}
+#face2 .f2-price-intro em{color:var(--orange);font-style:normal}
+#face2 .f2-pricelist{padding:16px var(--gut) clamp(52px,5.5vw,76px)}
+#face2 .f2-price-row{border:var(--hair);border-radius:20px;background:rgba(255,255,255,.55);margin-top:14px;overflow:hidden}
+#face2 .f2-price-head{width:100%;display:flex;align-items:center;gap:16px;padding:22px 26px;background:none;border:none;cursor:pointer;text-align:left;min-height:0;font-family:inherit}
+#face2 .f2-price-name{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#face2 .f2-price-badge{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:4px 10px;border-radius:999px;white-space:nowrap}
+#face2 .f2-price-price{margin-left:auto;font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+#face2 .f2-price-chev{font-size:27px;font-weight:500;line-height:1;color:var(--orange);transition:transform .3s var(--ease)}
+#face2 .f2-price-row.open .f2-price-chev{transform:rotate(45deg)}
+#face2 .f2-price-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
+#face2 .f2-price-row.open .f2-price-panel{grid-template-rows:1fr}
+#face2 .f2-price-panel-in{overflow:hidden;min-height:0}
+#face2 .f2-price-panel ul{list-style:none;margin:2px 26px 6px;border-top:var(--hair-soft);padding-top:10px}
+#face2 .f2-price-panel li{padding:9px 0;border-bottom:var(--hair-soft);font-weight:600;font-size:15.5px;color:var(--body);display:flex;align-items:center;gap:11px}
+#face2 .f2-price-panel li:last-child{border-bottom:none}
+#face2 .f2-price-panel li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--orange);flex:none}
+#face2 .f2-price-panel .btn{margin:14px 26px 26px;padding:12px 24px;font-size:14px}
+
+/* ---------- forms (Projects + About) ---------- */
+#face2 .f2-form-wrap{padding:8px var(--gut) clamp(56px,6vw,84px)}
+#face2 .f2-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:940px}
+#face2 .f2-field{display:flex;flex-direction:column;gap:9px}
+#face2 .f2-field > span{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+#face2 .f2-field-wide{grid-column:1/-1}
+#face2 .f2-field input, #face2 .f2-field select, #face2 .f2-field textarea{
+  font-family:inherit;font-size:15.5px;font-weight:600;color:var(--ink);
+  background:#fff;border:1px solid rgba(16,24,40,.18);border-radius:14px;
+  padding:14px 16px;width:100%;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+#face2 .f2-field textarea{resize:vertical;line-height:1.55}
+#face2 .f2-field input:focus, #face2 .f2-field select:focus, #face2 .f2-field textarea:focus{
+  outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,0,.18);
+}
+#face2 .f2-form-actions{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+#face2 .f2-form-note{grid-column:1/-1;color:var(--grey);font-weight:500;font-size:13.5px}
+
+/* ---------- About: photo card + presentation ---------- */
+#face2 .f2-about-hero{display:grid;grid-template-columns:.92fr 1.08fr}
+#face2 .f2-photo-card{margin:clamp(40px,4.5vw,64px) clamp(24px,3vw,48px) clamp(40px,4.5vw,64px) var(--gut);background:#fff;border:var(--hair-soft);border-radius:28px;box-shadow:var(--shadow-card);padding:26px;align-self:start}
+#face2 .f2-photo{border-radius:18px;overflow:hidden;aspect-ratio:4/4.4;background:rgba(16,24,40,.04)}
+#face2 .f2-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#face2 .f2-photo-name{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:22px}
+#face2 .f2-photo-tag{color:var(--grey);font-weight:500;font-size:15px;line-height:1.55;margin-top:6px}
+#face2 .f2-icons{display:flex;gap:24px;margin-top:22px;padding-top:20px;border-top:var(--hair)}
+#face2 .f2-icon{text-align:center}
+#face2 .f2-icon a{width:44px;height:44px;border-radius:50%;border:var(--hair);display:inline-flex;align-items:center;justify-content:center;transition:background .25s var(--ease)}
+#face2 .f2-icon a svg{width:20px;height:20px;fill:var(--ink);transition:fill .25s var(--ease)}
+#face2 .f2-icon a:hover{background:var(--ink)}
+#face2 .f2-icon a:hover svg{fill:var(--paper)}
+#face2 .f2-icon span{display:block;font-size:11px;font-weight:600;color:var(--grey);margin-top:7px}
+#face2 .f2-presentation{border-left:var(--hair);padding:clamp(40px,4.5vw,64px) var(--gut) clamp(40px,4.5vw,64px) clamp(24px,3.5vw,56px);display:flex;flex-direction:column;justify-content:center}
+#face2 .f2-about-big{margin-top:28px;font-size:20px;line-height:1.6;font-weight:600;color:var(--ink);max-width:560px}
+#face2 .f2-about-big .o{color:var(--orange)}
+#face2 .f2-about-copy{max-width:560px}
+#face2 .f2-about-copy p{margin-top:17px;font-size:16.5px;line-height:1.7;font-weight:500;color:var(--body)}
+#face2 .f2-about-copy strong{color:var(--ink)}
+
+/* ---------- About: education / languages panels ---------- */
+#face2 .f2-panels{display:grid;grid-template-columns:1fr 1fr;border-top:var(--hair)}
+#face2 .f2-panel{border-bottom:none;padding:clamp(38px,4vw,58px) clamp(24px,3.5vw,56px)}
+#face2 .f2-panel + .f2-panel{border-left:var(--hair)}
+#face2 .f2-panel:nth-child(2){background:rgba(16,24,40,.014)}
+#face2 .f2-panel-title{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;margin-top:16px}
+#face2 .f2-panel-list{list-style:none;margin-top:14px}
+#face2 .f2-panel-list li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0}
+#face2 .f2-panel-list li + li{border-top:var(--hair-soft)}
+#face2 .f2-panel-list strong{font-size:16px;font-weight:700;line-height:1.4}
+#face2 .f2-panel-list span{color:var(--grey);font-weight:600;font-size:14.5px;text-align:right;flex:none}
+#face2 .f2-bilingual{margin-top:20px;font-size:15.5px;line-height:1.65;font-weight:500;color:var(--body)}
+#face2 .f2-bilingual strong{color:var(--ink)}
+
+/* ---------- About: tools marquee + actions ---------- */
+#face2 .f2-tools-sec{border-top:var(--hair);padding:clamp(38px,4vw,58px) var(--gut)}
+#face2 .f2-tools{margin-top:26px;overflow:hidden;border:var(--hair);border-radius:18px;background:rgba(255,255,255,.55);padding:14px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+#face2 .f2-tools-track{display:flex;width:max-content;animation:f2mq 28s linear infinite}
+#face2 .f2-tools:hover .f2-tools-track{animation-play-state:paused}
+#face2 .f2-tools-group{display:inline-flex;gap:12px;padding-right:12px}
+#face2 .f2-tool-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(16,24,40,.16);background:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+#face2 .f2-tool-pill img{width:18px;height:18px;object-fit:contain;display:block}
+#face2 .f2-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+#face2 .f2-actions .f2-tt-icon{width:16px;height:16px;fill:currentColor}
+
+@media (max-width:900px){
+  #face2 .f2-hero{padding:44px 20px 40px}
+  #face2 .f2-ptitle{font-size:12.5vw;margin-top:22px}
+  #face2 .f2-lead{font-size:17px}
+  #face2 .f2-workbar{padding:18px 20px;flex-direction:column;align-items:flex-start}
+  #face2 .f2tabs{max-width:100%;overflow-x:auto}
+  #face2 .f2tab{padding:9px 15px;font-size:12.5px}
+  #face2 .f2-proj-grid{grid-template-columns:1fr}
+  #face2 .f2-proj-card{padding:22px 20px 28px;border-right:none !important}
+  #face2 .how.f2-how3{grid-template-columns:1fr}
+  #face2 .f2-price-intro{padding:22px 20px 4px;font-size:17.5px}
+  #face2 .f2-pricelist{padding:12px 20px 54px}
+  #face2 .f2-price-head{padding:19px 20px;flex-wrap:wrap}
+  #face2 .f2-price-price{margin-left:0;width:100%;order:4}
+  #face2 .f2-price-chev{margin-left:auto}
+  #face2 .f2-price-panel ul{margin:2px 20px 6px}
+  #face2 .f2-price-panel .btn{margin:14px 20px 22px}
+  #face2 .f2-form-wrap{padding:4px 20px 58px}
+  #face2 .f2-form{grid-template-columns:1fr}
+  #face2 .f2-about-hero{grid-template-columns:1fr}
+  #face2 .f2-photo-card{margin:34px 20px 4px;padding:20px}
+  #face2 .f2-presentation{border-left:none;padding:32px 20px 44px}
+  #face2 .f2-panels{grid-template-columns:1fr}
+  #face2 .f2-panel{padding:32px 20px 38px}
+  #face2 .f2-panel + .f2-panel{border-left:none;border-top:var(--hair)}
+  #face2 .f2-tools-sec{padding:34px 20px 42px}
+  #face2 .f2-viewer{padding:12px}
+  #face2 .f2-pv-box{padding:14px}
+  #face2 .f2-pv-box > img{max-height:46vh}
+}
