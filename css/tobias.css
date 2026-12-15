@@ -601,3 +601,171 @@ html[data-theme="light"] .chess-promo-row .chess-pcb{color:#2B3648}
 @media(max-width:1199px){
   #chess.hero-game{margin-top:54px}
 }
+
+/* ============================================================
+   SIMULATION · "Ma petite entreprise" (Face 1, #sim, js/sim.js)
+   Port of the test space's UI, restyled as a native Face 1
+   citizen: black background, dark #060606 panels, hairlines,
+   orange primary actions, Manrope. All rules scoped under #sim
+   with sim- prefixed classes; light overrides at the end follow
+   Face 1's own theme like the chess section does.
+   ============================================================ */
+#sim{
+  --sim-panel:#060606;
+  --sim-panel2:#101010;
+  --sim-line:#262626;
+  --sim-text:#ffffff;
+  --sim-muted:#9a9a9a;
+  --sim-good:#4cc38a;
+  --sim-good-bg:rgba(76,195,138,.13);
+  --sim-bad:#ff7a72;
+  --sim-bad-bg:rgba(229,72,77,.15);
+  --sim-warn-bg:rgba(255,179,0,.13);
+  --sim-shadow:0 10px 30px rgba(0,0,0,.35);
+  --sim-radius:18px;
+  color:var(--sim-text);
+}
+#sim .sim-root{max-width:1120px;margin:0 auto}
+#sim .sim-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+#sim .sim-hidden{display:none !important}
+
+/* ---------- Game header ---------- */
+#sim .sim-topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+#sim .sim-brand h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--sim-text)}
+#sim .sim-brand h1 .accent{color:var(--orange)}
+#sim .sim-brand p{margin:6px 0 0;color:var(--sim-muted);max-width:56ch}
+#sim .sim-monthbox{text-align:right}
+#sim .sim-monthbox .m-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sim-muted)}
+#sim .sim-monthbox .m-value{font-size:1.5rem;font-weight:800}
+#sim .sim-year-progress{display:flex;gap:4px;margin:14px 0 20px}
+#sim .sim-year-progress span{flex:1;height:8px;border-radius:99px;background:var(--sim-line)}
+#sim .sim-year-progress span.done{background:var(--orange)}
+#sim .sim-year-progress span.now{background:var(--yellow);box-shadow:0 0 0 2px var(--sim-panel),0 0 0 4px var(--yellow)}
+
+/* ---------- Panels & grids ---------- */
+#sim .sim-panel{background:var(--sim-panel);border:1px solid var(--sim-line);border-radius:var(--sim-radius);box-shadow:var(--sim-shadow);padding:20px}
+#sim .sim-panel h2{margin:0 0 4px;font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+#sim .sim-panel h3{margin:0 0 8px;font-size:.95rem;font-weight:800}
+#sim .sim-sub{color:var(--sim-muted);font-size:.9rem;margin:0 0 14px}
+#sim .sim-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+@media (min-width:720px){#sim .sim-kpis{grid-template-columns:repeat(5,1fr)}}
+#sim .sim-kpi{background:var(--sim-panel);border:1px solid var(--sim-line);border-radius:14px;padding:14px 16px}
+#sim .sim-kpi .k-label{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sim-muted);display:flex;align-items:center;gap:6px}
+#sim .sim-kpi .k-value{font-size:1.45rem;font-weight:800;margin-top:2px}
+#sim .sim-kpi .k-sub{font-size:.8rem;color:var(--sim-muted)}
+#sim .sim-kpi.neg .k-value{color:var(--sim-bad)}
+#sim .sim-repbar{height:8px;border-radius:99px;background:var(--sim-line);margin-top:8px;overflow:hidden}
+#sim .sim-repbar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:99px;transition:width .5s ease}
+#sim .sim-layout{display:grid;gap:16px}
+@media (min-width:920px){#sim .sim-layout{grid-template-columns:1.65fr 1fr;align-items:start}}
+#sim .sim-stack{display:grid;gap:16px}
+
+/* ---------- Setup ---------- */
+#sim .sim-biz-grid{display:grid;gap:12px;margin:16px 0}
+@media (min-width:720px){#sim .sim-biz-grid{grid-template-columns:repeat(3,1fr)}}
+#sim .sim-biz-card{text-align:left;background:var(--sim-panel2);border:2px solid var(--sim-line);border-radius:16px;padding:18px;cursor:pointer;font:inherit;color:inherit;width:100%}
+#sim .sim-biz-card:hover{border-color:var(--orange)}
+#sim .sim-biz-card.selected{border-color:var(--orange);background:var(--sim-warn-bg)}
+#sim .sim-biz-card .emoji{font-size:2rem;line-height:1}
+#sim .sim-biz-card h3{margin:10px 0 4px;font-size:1.05rem}
+#sim .sim-biz-card p{margin:0 0 10px;color:var(--sim-muted);font-size:.88rem}
+#sim .sim-biz-card ul{margin:0;padding:0;list-style:none;font-size:.85rem;display:grid;gap:3px}
+#sim .sim-biz-card ul b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:600}
+#sim .sim-field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+#sim .sim-field input[type="text"]{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--sim-line);background:var(--sim-panel2);color:var(--sim-text);font:inherit;font-weight:600;min-height:44px}
+
+/* ---------- Decision controls ---------- */
+#sim .sim-control{padding:14px 0;border-bottom:1px dashed var(--sim-line)}
+#sim .sim-control:last-of-type{border-bottom:none}
+#sim .sim-control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#sim .sim-control-head .c-label{font-weight:800;font-size:.98rem}
+#sim .sim-control-head .c-value{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:600;font-size:1.05rem;color:var(--yellow);white-space:nowrap}
+#sim .sim-control .c-help{color:var(--sim-muted);font-size:.85rem;margin:2px 0 8px}
+#sim input[type="range"]{width:100%;accent-color:var(--orange);height:36px;cursor:pointer}
+#sim .sim-stepper{display:flex;align-items:center;gap:10px}
+#sim .sim-stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--sim-line);background:var(--sim-panel2);color:var(--sim-text);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1}
+#sim .sim-stepper button:hover{border-color:var(--orange)}
+#sim .sim-stepper button:disabled{opacity:.35;cursor:not-allowed}
+#sim .sim-stepper .s-value{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:1.2rem;font-weight:600;min-width:92px;text-align:center}
+#sim .sim-quickrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#sim .sim-chip{border:1px solid var(--sim-line);background:var(--sim-panel2);color:var(--sim-text);border-radius:99px;padding:8px 14px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:36px}
+#sim .sim-chip:hover{border-color:var(--orange)}
+#sim .sim-chip:disabled{opacity:.45;cursor:not-allowed}
+#sim .sim-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;padding:12px 22px;min-height:48px}
+#sim .sim-btn-primary{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#101828;width:100%;font-size:1.05rem;box-shadow:0 8px 20px rgba(255,122,0,.3)}
+#sim .sim-btn-primary:hover{filter:brightness(1.05)}
+#sim .sim-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ---------- Forecast / bilan ---------- */
+#sim .sim-kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--sim-line);font-size:.94rem}
+#sim .sim-kv:last-child{border-bottom:none}
+#sim .sim-kv .k{color:var(--sim-muted)}
+#sim .sim-kv .v{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:600;text-align:right}
+#sim .sim-kv.total{font-weight:800;border-top:2px solid var(--sim-line);border-bottom:none;margin-top:4px;padding-top:10px}
+#sim .sim-kv.total .k{color:var(--sim-text)}
+#sim .sim-pos{color:var(--sim-good)}
+#sim .sim-neg{color:var(--sim-bad)}
+#sim .sim-alert{border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;margin-top:12px;color:var(--sim-text)}
+#sim .sim-alert.warn{background:var(--sim-warn-bg)}
+#sim .sim-alert.bad{background:var(--sim-bad-bg)}
+#sim .sim-alert.good{background:var(--sim-good-bg)}
+
+/* ---------- Event & result ---------- */
+#sim .sim-event-card{border-radius:14px;padding:16px;background:var(--sim-warn-bg);border:1px solid var(--yellow);margin-bottom:16px}
+#sim .sim-event-card .e-tag{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--yellow)}
+#sim .sim-event-card h3{margin:4px 0;font-size:1.05rem}
+#sim .sim-event-card p{margin:0;font-size:.92rem}
+#sim .sim-result-hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+#sim .sim-result-hero .r-big{font-size:2rem;font-weight:800}
+#sim table.sim-compte{width:100%;border-collapse:collapse;font-size:.93rem}
+#sim table.sim-compte td,#sim table.sim-compte th{padding:7px 4px;border-bottom:1px dashed var(--sim-line);text-align:left}
+#sim table.sim-compte td.n,#sim table.sim-compte th.n{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:600;white-space:nowrap}
+#sim table.sim-compte tr.tot td{border-top:2px solid var(--sim-text);border-bottom:none;font-weight:800}
+#sim table.sim-compte tr.sub td:first-child{padding-left:18px;color:var(--sim-muted)}
+#sim .sim-journal{font-size:.86rem}
+#sim .sim-journal td:first-child{color:var(--sim-muted)}
+#sim details.sim-journal-box{margin-top:14px}
+#sim details.sim-journal-box summary{cursor:pointer;font-weight:800;font-size:.92rem;padding:8px 0}
+
+/* ---------- History ---------- */
+#sim .sim-history-wrap{overflow-x:auto}
+#sim table.sim-history{width:100%;border-collapse:collapse;font-size:.88rem}
+#sim table.sim-history th,#sim table.sim-history td{padding:8px 10px;border-bottom:1px solid var(--sim-line);text-align:right;white-space:nowrap}
+#sim table.sim-history th:first-child,#sim table.sim-history td:first-child{text-align:left}
+#sim table.sim-history th{color:var(--sim-muted);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+@media (max-width:640px){
+  #sim table.sim-history{font-size:.8rem}
+  #sim table.sim-history th{white-space:normal;line-height:1.25}
+  #sim table.sim-history th:nth-child(2),#sim table.sim-history td:nth-child(2),
+  #sim table.sim-history th:nth-child(5),#sim table.sim-history td:nth-child(5){display:none}
+  #sim table.sim-history th,#sim table.sim-history td{padding:8px 6px}
+}
+
+/* ---------- Tip, end, misc ---------- */
+#sim .sim-tip{background:var(--sim-panel2);border:1px solid var(--sim-line);border-radius:14px;padding:14px 16px;font-size:.9rem}
+#sim .sim-tip .sim-t{color:var(--yellow)}
+#sim .sim-end-screen{text-align:center;padding:12px 0}
+#sim .sim-end-screen .sim-grade{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin:8px 0}
+#sim .sim-stars{font-size:1.8rem;letter-spacing:.2em;color:var(--yellow)}
+#sim .sim-fade-in{animation:simFadeUp .45s ease both}
+@keyframes simFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#sim .sim-fade-in{animation:none}#sim .sim-repbar i{transition:none}}
+#sim .sim-note{color:var(--sim-muted);font-size:.82rem;text-align:center;margin-top:26px}
+
+/* ---------- Face 1 light variant ---------- */
+html[data-theme="light"] #sim{
+  --sim-panel:#ffffff;
+  --sim-panel2:#f4f6fa;
+  --sim-line:#dde3ec;
+  --sim-text:#101828;
+  --sim-muted:#5b6b82;
+  --sim-good:#178a50;
+  --sim-good-bg:#e3f4ec;
+  --sim-bad:#cf3a3a;
+  --sim-bad-bg:#fbe9e9;
+  --sim-warn-bg:#fff3d6;
+  --sim-shadow:0 10px 30px rgba(16,24,40,.08);
+}
+html[data-theme="light"] #sim .sim-control-head .c-value{color:#d96400}
+html[data-theme="light"] #sim .sim-event-card .e-tag{color:#d96400}
+html[data-theme="light"] #sim .sim-tip .sim-t{color:#d96400}

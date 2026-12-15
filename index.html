@@ -20,6 +20,7 @@
 <script src="js/face2.js" defer></script>
 <script src="js/nav-glide.js" defer></script>
 <script src="js/chess.js" defer></script>
+<script src="js/sim.js" defer></script>
 <script>
 /* Visage du site (accueil) : Face 2 si le visiteur l'a choisie
    (localStorage "hubcreate_face"), appliqué avant le premier rendu.
@@ -359,6 +360,167 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
             <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION · Ma petite entreprise, Face 1 game (js/sim.js) -->
+  <section id="sim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.sim.label">Bonus · Simulation</div>
+          <h2 class="sec-title" data-i18n-html="tb.sim.title">Run your<br>business.</h2>
+        </div>
+        <p class="sec-note" data-i18n="tb.sim.note">A small management game, on the house: twelve months, one business, your calls on price, stock, team and advertising, and a balance sheet that tells the truth at the end.</p>
+      </div>
+
+      <div class="sim-root">
+
+        <!-- SETUP -->
+        <div id="simSetup">
+          <div class="sim-brand">
+            <h1>Ma petite <span class="accent">entreprise</span></h1>
+            <p data-i18n="tb.sim.setupLead">The management game: for 12 months, you set the prices and run the stock, the team, the advertising and the bank. At year end, your balance sheet says whether you are a real boss… or bankrupt.</p>
+          </div>
+          <div class="sim-panel" style="margin-top:18px">
+            <h2 data-i18n="tb.sim.step1">1 · Choose your business</h2>
+            <p class="sim-sub" data-i18n-html="tb.sim.setupSub">Every business has its own costs, customers and traps. Starting cash is <b class="sim-mono">$12,000</b>.</p>
+            <div class="sim-biz-grid" id="simBizGrid"></div>
+            <div class="sim-field" style="max-width:420px">
+              <label for="simBizName" data-i18n="tb.sim.nameLabel">2 · Your business name</label>
+              <input type="text" id="simBizName" maxlength="34" value="Hubert's Café" />
+            </div>
+            <div style="margin-top:20px; max-width:420px">
+              <button class="sim-btn sim-btn-primary" id="simStartBtn" data-i18n="tb.sim.startBtn">Open my business →</button>
+            </div>
+            <div class="sim-tip" style="margin-top:18px" data-i18n-html="tb.sim.setupTip"><b class="sim-t">The accounting principle:</b> your business is worth what it owns (cash + inventory) minus what it owes (the loan). That is <b>equity</b>: your final score.</div>
+          </div>
+        </div>
+
+        <!-- GAME -->
+        <div id="simGame" class="sim-hidden">
+          <div class="sim-topbar">
+            <div class="sim-brand">
+              <h1 id="simGameTitle">My business</h1>
+              <p id="simGameSub"></p>
+            </div>
+            <div class="sim-monthbox">
+              <div class="m-label" data-i18n="tb.sim.yearLabel">Fiscal year · 12 months</div>
+              <div class="m-value" id="simMonthLabel">January</div>
+            </div>
+          </div>
+          <div class="sim-year-progress" id="simYearProgress"></div>
+
+          <div class="sim-kpis" id="simKpis"></div>
+
+          <div id="simEventSlot"></div>
+
+          <div class="sim-layout">
+            <!-- Decisions -->
+            <div class="sim-panel" id="simDecisionPanel">
+              <h2 data-i18n="tb.sim.decisions">Your calls this month</h2>
+              <p class="sim-sub" data-i18n="tb.sim.decisionsSub">Adjust, check the forecast on the right, then launch the month. Customers react to price, advertising and your reputation.</p>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.priceLabel">💲 Selling price</span><span class="c-value" id="simPriceVal"></span></div>
+                <p class="c-help" id="simPriceHelp"></p>
+                <input type="range" id="simPriceRange" />
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.orderLabel">📦 Order inventory</span><span class="c-value" id="simOrderCostVal"></span></div>
+                <p class="c-help" id="simOrderHelp"></p>
+                <div class="sim-stepper">
+                  <button id="simOrderMinus" aria-label="Order less">−</button>
+                  <span class="s-value" id="simOrderVal">0</span>
+                  <button id="simOrderPlus" aria-label="Order more">+</button>
+                </div>
+                <div class="sim-quickrow" id="simOrderQuick"></div>
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.pubLabel">📣 Advertising budget</span><span class="c-value" id="simPubVal"></span></div>
+                <p class="c-help" data-i18n="tb.sim.pubHelp">Advertising brings customers in, but every dollar counts double early on: returns taper off after that.</p>
+                <input type="range" id="simPubRange" min="0" max="2000" step="50" value="0" />
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.staffLabel">👥 Team (you included)</span><span class="c-value" id="simStaffCostVal"></span></div>
+                <p class="c-help" id="simStaffHelp"></p>
+                <div class="sim-stepper">
+                  <button id="simStaffMinus" aria-label="Shrink the team">−</button>
+                  <span class="s-value" id="simStaffVal">2</span>
+                  <button id="simStaffPlus" aria-label="Hire">+</button>
+                </div>
+              </div>
+
+              <div style="margin-top:18px">
+                <button class="sim-btn sim-btn-primary" id="simLaunchBtn">▶ Launch the month</button>
+              </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="sim-stack">
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.forecastTitle">🔮 This month's forecast</h3>
+                <div id="simForecast"></div>
+                <div id="simForecastAlert"></div>
+              </div>
+
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.bankTitle">🏦 Bank</h3>
+                <p class="sim-sub" style="margin-bottom:8px" data-i18n-html="tb.sim.bankSub">Max loan <b class="sim-mono">$15,000</b> · interest <b class="sim-mono">1.2%/month</b> on the balance. Overdraft tolerated down to <b class="sim-mono">−$2,000</b>; past that, it is bankruptcy.</p>
+                <div class="sim-kv"><span class="k" data-i18n="tb.sim.loanCurrent">Current loan</span><span class="v" id="simLoanVal">0 $</span></div>
+                <div class="sim-quickrow">
+                  <button class="sim-chip" data-sim-loan="1000" data-i18n="tb.sim.borrow1">Borrow $1,000</button>
+                  <button class="sim-chip" data-sim-loan="5000" data-i18n="tb.sim.borrow5">Borrow $5,000</button>
+                  <button class="sim-chip" data-sim-loan="-1000" data-i18n="tb.sim.repay1">Repay $1,000</button>
+                  <button class="sim-chip" data-sim-loan="-5000" data-i18n="tb.sim.repay5">Repay $5,000</button>
+                </div>
+                <div id="simLoanMsg"></div>
+              </div>
+
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.bilanTitle">📒 Simplified balance sheet</h3>
+                <div id="simBilan"></div>
+              </div>
+
+              <div class="sim-tip" id="simTipBox"></div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="sim-panel sim-hidden" id="simResultPanel" style="margin-top:16px"></div>
+
+          <!-- Chart + history -->
+          <div class="sim-panel" style="margin-top:16px">
+            <h2 data-i18n="tb.sim.chartTitle">📈 Cash &amp; equity</h2>
+            <p class="sim-sub" data-i18n="tb.sim.chartSub">Your business, month after month.</p>
+            <div id="simChart"></div>
+          </div>
+          <div class="sim-panel" style="margin-top:16px">
+            <h2 data-i18n="tb.sim.historyTitle">🧾 Month by month history</h2>
+            <div class="sim-history-wrap"><table class="sim-history" id="simHistoryTable">
+              <thead><tr><th data-i18n="tb.sim.histMonth">Month</th><th data-i18n="tb.sim.histUnits">Units sold</th><th data-i18n="tb.sim.histRevenue">Revenue</th><th data-i18n="tb.sim.histNet">Net result</th><th data-i18n="tb.sim.histCash">Cash</th><th data-i18n="tb.sim.histEquity">Equity</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <!-- END -->
+        <div id="simEndScreen" class="sim-hidden">
+          <div class="sim-panel sim-end-screen">
+            <div id="simEndEmoji" style="font-size:3rem">🏆</div>
+            <div class="sim-grade" id="simEndTitle">Year in review</div>
+            <div class="sim-stars" id="simEndStars"></div>
+            <p id="simEndText" style="max-width:56ch;margin:10px auto"></p>
+            <div id="simEndStats" style="max-width:520px;margin:16px auto;text-align:left"></div>
+            <button class="sim-btn sim-btn-primary" id="simReplayBtn" style="max-width:340px;margin:10px auto 0" data-i18n="tb.sim.replayBtn">↻ Play again with another business</button>
+          </div>
+        </div>
+
+        <p class="sim-note" data-i18n="tb.sim.footerNote">A teaching simulation: the numbers are simplified to build management reflexes: pricing, margin, inventory, cash.</p>
       </div>
     </div>
   </section>
