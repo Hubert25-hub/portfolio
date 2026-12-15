@@ -49,13 +49,22 @@ button{font-family:inherit;min-height:44px}
 @media(max-width:760px){
   .brand-logo{height:30px}
 }
-.topnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.topnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;position:relative}
 .topnav a{
   font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;color:var(--grey);
 }
 .topnav a:hover{color:#fff}
-.topnav a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--orange)}
+.topnav a[aria-current="page"]{color:#fff}
+/* Sliding nav underline (js/nav-glide.js): one orange bar that rests
+   under the active link and glides to the hovered link, then back. */
+.topnav .nav-glide{
+  position:absolute;left:0;top:0;height:2px;border-radius:2px;
+  background:var(--orange);pointer-events:none;opacity:0;
+  transition:left .3s cubic-bezier(.22,.8,.3,1),width .3s cubic-bezier(.22,.8,.3,1),opacity .2s ease;
+}
+.topnav .nav-glide.on{opacity:1}
+.topnav .nav-glide.no-anim{transition:none}
 .topbar-right{display:flex;gap:14px;align-items:center}
 .topbar .cta{
   border:1px solid #fff;border-radius:999px;padding:10px 16px;min-height:44px;

@@ -48,9 +48,19 @@ html[data-face="face2"] body{background:#FAFAF7}
 /* ---------- header ---------- */
 #face2 header{display:flex;align-items:center;gap:32px;padding-top:22px;padding-bottom:22px;border-bottom:var(--frame)}
 #face2 header .logo img{height:38px;display:block}
-#face2 nav.main{display:flex;gap:34px;margin:0 auto}
+#face2 nav.main{display:flex;gap:34px;margin:0 auto;position:relative}
 #face2 nav.main a{font-weight:600;font-size:15px;color:var(--body);transition:color .25s var(--ease)}
 #face2 nav.main a:hover{color:var(--ink)}
+#face2 nav.main a[aria-current="page"]{color:var(--ink)}
+/* Sliding nav underline (js/nav-glide.js): same orange bar as Face 1,
+   resting under the active link and gliding on hover. */
+#face2 nav.main .nav-glide{
+  position:absolute;left:0;top:0;height:2px;border-radius:2px;
+  background:var(--orange);pointer-events:none;opacity:0;
+  transition:left .3s var(--ease),width .3s var(--ease),opacity .2s ease;
+}
+#face2 nav.main .nav-glide.on{opacity:1}
+#face2 nav.main .nav-glide.no-anim{transition:none}
 #face2 .head-right{display:flex;align-items:center;gap:10px;margin-left:auto}
 #face2 nav.main + .head-right{margin-left:0}
 #face2 .pill{display:flex;border:var(--hair);border-radius:999px;overflow:hidden;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.55)}
