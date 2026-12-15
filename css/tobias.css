@@ -559,3 +559,45 @@ html[data-theme="light"] #chess .chess-moves{color:#1D2939}
 html[data-theme="light"] .chess-modal{background:#fff;color:#101828}
 html[data-theme="light"] .chess-promo-row button{background:#FAFAF7}
 html[data-theme="light"] .chess-promo-row .chess-pcb{color:#2B3648}
+
+/* ============================================================
+   CHESS IN THE HERO · Face 1 — the game lives in the hero's
+   right half. On wide screens the hero splits in two: left
+   column = manifesto + hero text (the manifesto keeps its
+   three lines and its decode effect; its size follows its
+   column via container units), right column = the game in a
+   compact presentation (narrow control rail, moves list with
+   a capped height, how-to as a note under the board). Below
+   the split breakpoint the game stacks under the hero text
+   with its regular layout.
+   ============================================================ */
+.chess-hero-label{display:block;margin-bottom:12px}
+.chess-hero-note{margin-top:14px}
+
+@media(min-width:1200px){
+  #face1 .hero-split{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+  #face1 .hero-main{container-type:inline-size;min-width:0}
+  #face1 .hero-main h1.manifesto{font-size:clamp(52px,7vw,120px);font-size:clamp(52px,17.6cqw,168px)}
+  #face1 .hero-main .hero-grid{grid-template-columns:1fr;gap:22px;margin-top:42px}
+
+  #chess.hero-game .chess-scorebar{border-radius:16px}
+  #chess.hero-game .chess-score-cell{padding:9px 6px 8px}
+  #chess.hero-game .chess-score-cell .num{font-size:21px}
+  #chess.hero-game .chess-status{margin-top:10px;min-height:44px;padding:10px 14px;font-size:14.5px;border-radius:12px}
+  #chess.hero-game .chess-layout{margin-top:14px;gap:16px}
+  #chess.hero-game .chess-side{flex:0 0 178px;width:178px;gap:12px}
+  #chess.hero-game .chess-panel{padding:14px;border-radius:16px}
+  #chess.hero-game .chess-seg button{padding:8px 2px;font-size:12px;min-height:36px}
+  #chess.hero-game .chess-seg-label{margin:10px 0 5px;font-size:11px}
+  #chess.hero-game .chess-btn{padding:10px 8px;font-size:13px;min-height:42px}
+  #chess.hero-game .chess-btn-row{margin-top:9px;gap:7px}
+  #chess.hero-game .chess-moves{max-height:128px;font-size:13px;grid-template-columns:26px 1fr 1fr;column-gap:5px}
+  #chess.hero-game .chess-strip{min-height:34px}
+  #chess.hero-game .chess-avatar{width:30px;height:30px;font-size:13px;border-radius:8px}
+  #chess.hero-game .chess-board-frame{padding:10px;border-radius:16px}
+  #chess.hero-game .chess-cp{font-size:18px}
+  #chess.hero-game .chess-hero-note{font-size:12.5px;margin-top:12px}
+}
+@media(max-width:1199px){
+  #chess.hero-game{margin-top:54px}
+}

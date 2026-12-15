@@ -106,6 +106,8 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
         <div data-i18n="tb.hero.avail">Available for new projects</div>
       </div>
 
+      <div class="hero-split">
+        <div class="hero-main">
       <h1 class="manifesto" id="manifesto" aria-label="I create, therefore I am">
         <span class="line" data-i18n="tb.m1">I create;</span>
         <span class="line outline" data-i18n="tb.m2">Therefore</span>
@@ -120,6 +122,72 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
           <div class="hero-actions">
             <a class="btn btn-solid" href="#work" data-i18n="tb.hero.btn1">See what I've built ↓</a>
             <a class="btn btn-ghost" href="Portfolio.html#prix" data-i18n="tb.hero.btn2">My prices, no detours</a>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <!-- CHESS · Face 1 game, right half of the hero (js/chess.js) -->
+        <div class="hero-game" id="chess">
+          <div class="sec-label chess-hero-label" data-i18n="tb.chess.label">Bonus · Chess</div>
+
+          <div class="chess-scorebar" aria-live="polite">
+            <div class="chess-score-cell you"><span class="who" data-i18n="tb.chess.you">You</span><span class="num" id="chessScoreYou">0</span></div>
+            <div class="chess-score-sep"></div>
+            <div class="chess-score-cell"><span class="who" data-i18n="tb.chess.draws">Draws</span><span class="num" id="chessScoreDraw">0</span></div>
+            <div class="chess-score-sep"></div>
+            <div class="chess-score-cell"><span class="who">Hubcreate</span><span class="num" id="chessScoreAi">0</span></div>
+          </div>
+
+          <div class="chess-status" id="chessStatus"><span class="chess-dot"></span><span id="chessStatusText"></span></div>
+
+          <div class="chess-layout">
+            <div class="chess-board-col">
+              <div class="chess-strip" id="chessStripTop">
+                <div class="chess-avatar" id="chessAvatarTop">H</div>
+                <div class="chess-name" id="chessNameTop">Hubcreate</div>
+                <div class="chess-caps" id="chessCapsTop"></div>
+                <div class="chess-lead" id="chessLeadTop"></div>
+              </div>
+              <div class="chess-board-frame">
+                <div class="chess-board" id="chessBoard" role="grid" aria-label="Chessboard"></div>
+              </div>
+              <div class="chess-strip you" id="chessStripBottom">
+                <div class="chess-avatar" id="chessAvatarBottom">Y</div>
+                <div class="chess-name" id="chessNameBottom">You</div>
+                <div class="chess-caps" id="chessCapsBottom"></div>
+                <div class="chess-lead" id="chessLeadBottom"></div>
+              </div>
+              <p class="chess-rules-note chess-hero-note" data-i18n="tb.chess.howText">Tap one of your pieces to see its possible moves, then tap the destination square. A king in check turns red. When a pawn reaches the far end, you choose its promotion.</p>
+            </div>
+
+            <aside class="chess-side">
+              <div class="chess-panel">
+                <h2 data-i18n="tb.chess.settings">The game</h2>
+                <div class="chess-seg-label" data-i18n="tb.chess.levelLabel">Hubcreate's level</div>
+                <div class="chess-seg" id="chessSegLevel" role="group">
+                  <button type="button" data-level="0" data-i18n="tb.chess.easy">Easy</button>
+                  <button type="button" data-level="1" class="active" data-i18n="tb.chess.normal">Normal</button>
+                  <button type="button" data-level="2" data-i18n="tb.chess.hard">Hard</button>
+                </div>
+                <div class="chess-seg-label" data-i18n="tb.chess.sideLabel">You play</div>
+                <div class="chess-seg" id="chessSegSide" role="group">
+                  <button type="button" data-side="w" class="active" data-i18n="tb.chess.whites">White</button>
+                  <button type="button" data-side="b" data-i18n="tb.chess.blacks">Black</button>
+                </div>
+                <div class="chess-btn-row">
+                  <button type="button" class="chess-btn primary" id="chessBtnNew" data-i18n="tb.chess.newGame">New game</button>
+                </div>
+                <div class="chess-btn-row">
+                  <button type="button" class="chess-btn" id="chessBtnUndo" data-i18n="tb.chess.undo">Undo</button>
+                  <button type="button" class="chess-btn" id="chessBtnResign" data-i18n="tb.chess.resign">Resign</button>
+                </div>
+              </div>
+              <div class="chess-panel">
+                <h2 data-i18n="tb.chess.movesTitle">Moves played</h2>
+                <div class="chess-moves" id="chessMoves"></div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -291,81 +359,6 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
             <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHESS · Face 1 game (js/chess.js) -->
-  <section id="chess">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-label" data-i18n="tb.chess.label">Bonus · Chess</div>
-          <h2 class="sec-title" data-i18n-html="tb.chess.title">Your<br>move.</h2>
-        </div>
-        <p class="sec-note" data-i18n="tb.chess.note">Hubcreate plays chess too. Choose your side, choose a level, and try to checkmate the house. Full rules: castling, en passant, promotion, stalemate and repetition.</p>
-      </div>
-
-      <div class="chess-scorebar" aria-live="polite">
-        <div class="chess-score-cell you"><span class="who" data-i18n="tb.chess.you">You</span><span class="num" id="chessScoreYou">0</span></div>
-        <div class="chess-score-sep"></div>
-        <div class="chess-score-cell"><span class="who" data-i18n="tb.chess.draws">Draws</span><span class="num" id="chessScoreDraw">0</span></div>
-        <div class="chess-score-sep"></div>
-        <div class="chess-score-cell"><span class="who">Hubcreate</span><span class="num" id="chessScoreAi">0</span></div>
-      </div>
-
-      <div class="chess-status" id="chessStatus"><span class="chess-dot"></span><span id="chessStatusText"></span></div>
-
-      <div class="chess-layout">
-        <div class="chess-board-col">
-          <div class="chess-strip" id="chessStripTop">
-            <div class="chess-avatar" id="chessAvatarTop">H</div>
-            <div class="chess-name" id="chessNameTop">Hubcreate</div>
-            <div class="chess-caps" id="chessCapsTop"></div>
-            <div class="chess-lead" id="chessLeadTop"></div>
-          </div>
-          <div class="chess-board-frame">
-            <div class="chess-board" id="chessBoard" role="grid" aria-label="Chessboard"></div>
-          </div>
-          <div class="chess-strip you" id="chessStripBottom">
-            <div class="chess-avatar" id="chessAvatarBottom">Y</div>
-            <div class="chess-name" id="chessNameBottom">You</div>
-            <div class="chess-caps" id="chessCapsBottom"></div>
-            <div class="chess-lead" id="chessLeadBottom"></div>
-          </div>
-        </div>
-
-        <aside class="chess-side">
-          <div class="chess-panel">
-            <h2 data-i18n="tb.chess.settings">The game</h2>
-            <div class="chess-seg-label" data-i18n="tb.chess.levelLabel">Hubcreate's level</div>
-            <div class="chess-seg" id="chessSegLevel" role="group">
-              <button type="button" data-level="0" data-i18n="tb.chess.easy">Easy</button>
-              <button type="button" data-level="1" class="active" data-i18n="tb.chess.normal">Normal</button>
-              <button type="button" data-level="2" data-i18n="tb.chess.hard">Hard</button>
-            </div>
-            <div class="chess-seg-label" data-i18n="tb.chess.sideLabel">You play</div>
-            <div class="chess-seg" id="chessSegSide" role="group">
-              <button type="button" data-side="w" class="active" data-i18n="tb.chess.whites">White</button>
-              <button type="button" data-side="b" data-i18n="tb.chess.blacks">Black</button>
-            </div>
-            <div class="chess-btn-row">
-              <button type="button" class="chess-btn primary" id="chessBtnNew" data-i18n="tb.chess.newGame">New game</button>
-            </div>
-            <div class="chess-btn-row">
-              <button type="button" class="chess-btn" id="chessBtnUndo" data-i18n="tb.chess.undo">Undo</button>
-              <button type="button" class="chess-btn" id="chessBtnResign" data-i18n="tb.chess.resign">Resign</button>
-            </div>
-          </div>
-          <div class="chess-panel">
-            <h2 data-i18n="tb.chess.movesTitle">Moves played</h2>
-            <div class="chess-moves" id="chessMoves"></div>
-          </div>
-          <div class="chess-panel">
-            <h2 data-i18n="tb.chess.howTitle">How to play</h2>
-            <p class="chess-rules-note" data-i18n="tb.chess.howText">Tap one of your pieces to see its possible moves, then tap the destination square. A king in check turns red. When a pawn reaches the far end, you choose its promotion.</p>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
