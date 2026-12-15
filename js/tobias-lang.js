@@ -209,6 +209,21 @@
     "f2.quiz.hud.time": "Time",
     "f2.quiz.again": "Play again",
     "f2.quiz.change": "Change category",
+    "f2.snake.label": "Snake",
+    "f2.snake.title": "The classic that never forgives",
+    "f2.snake.note": "Eat, grow, speed up, and whatever happens, never bite your own tail. The arcade classic, Hubcreate style.",
+    "f2.snake.score": "Score",
+    "f2.snake.best": "Best",
+    "f2.snake.length": "Length",
+    "f2.snake.slow": "Slow",
+    "f2.snake.normal": "Normal",
+    "f2.snake.fast": "Fast",
+    "f2.snake.how1.t": "Keyboard or touch",
+    "f2.snake.how1.p": "Arrow keys or WASD steer the snake, Space pauses. On mobile, swipe the board or use the arrows below.",
+    "f2.snake.how2.t": "Apple: +10 points",
+    "f2.snake.how2.p": "Every apple makes you longer and a little faster.",
+    "f2.snake.how3.t": "Golden apple: +50 points",
+    "f2.snake.how3.p": "It appears every five apples and vanishes fast. Catch it in time.",
     "games.label": "Zero boredom",
     "games.title2": "Spaces games",
     "games.note": "Games live on this page, spread over both faces. Pick one, play it right here, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.",
@@ -224,7 +239,9 @@
     "games.ttt.name": "Tic tac toe",
     "games.ttt.pitch": "The classic, in the hero of Face 2. You play X, Hubcreate plays O, and the hardest level never loses.",
     "games.quiz.name": "Accounting and finance quiz",
-    "games.quiz.pitch": "Ten questions on accounting, finance and economics, with the explanation behind every answer."
+    "games.quiz.pitch": "Ten questions on accounting, finance and economics, with the explanation behind every answer.",
+    "games.snake.name": "Snake",
+    "games.snake.pitch": "Eat, grow, speed up, and never bite your own tail. The arcade classic."
   };
 
   var fr = {
@@ -427,6 +444,21 @@
     "f2.quiz.hud.time": "Temps",
     "f2.quiz.again": "Rejouer",
     "f2.quiz.change": "Changer de catégorie",
+    "f2.snake.label": "Snake",
+    "f2.snake.title": "Le classique qui ne pardonne pas",
+    "f2.snake.note": "Mange, grandis, accélère, et quoi qu'il arrive, ne te mords jamais la queue. Le classique de l'arcade, à la sauce Hubcreate.",
+    "f2.snake.score": "Score",
+    "f2.snake.best": "Record",
+    "f2.snake.length": "Longueur",
+    "f2.snake.slow": "Lent",
+    "f2.snake.normal": "Normal",
+    "f2.snake.fast": "Rapide",
+    "f2.snake.how1.t": "Clavier ou tactile",
+    "f2.snake.how1.p": "Les flèches ou WASD dirigent le serpent, Espace met en pause. Sur mobile, glisse ton doigt sur le plateau ou utilise les flèches ci-dessous.",
+    "f2.snake.how2.t": "Pomme : +10 points",
+    "f2.snake.how2.p": "Chaque pomme te fait grandir et aller un peu plus vite.",
+    "f2.snake.how3.t": "Pomme dorée : +50 points",
+    "f2.snake.how3.p": "Elle apparaît toutes les cinq pommes et disparaît vite. Attrape-la à temps.",
     "games.label": "Zéro ennui",
     "games.title2": "Spaces games",
     "games.note": "Des jeux vivent sur cette page, répartis sur les deux visages. Choisis-en un, joue sur place, et découvre comment Hubcreate réfléchit : stratégie, chiffres et réflexes.",
@@ -442,7 +474,9 @@
     "games.ttt.name": "Morpion",
     "games.ttt.pitch": "Le classique, dans le héros de la face 2. Tu joues les X, Hubcreate joue les O, et le niveau le plus dur ne perd jamais.",
     "games.quiz.name": "Quiz comptabilité et finance",
-    "games.quiz.pitch": "Dix questions de comptabilité, de finance et d'économie, avec l'explication derrière chaque réponse."
+    "games.quiz.pitch": "Dix questions de comptabilité, de finance et d'économie, avec l'explication derrière chaque réponse.",
+    "games.snake.name": "Snake",
+    "games.snake.pitch": "Mange, grandis, accélère, et ne te mords jamais la queue. Le classique de l'arcade."
   };
 
   var tbHtml = {

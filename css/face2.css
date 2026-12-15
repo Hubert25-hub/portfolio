@@ -386,9 +386,55 @@ html[data-face="face2"] body{background:#FAFAF7}
   #f2-quiz .quiz-btn, #f2-quiz .quiz-cat{transition:none}
 }
 
+/* ---------- snake · Face 2 game (js/snake.js) ---------- */
+#f2-snake .snake-stage{max-width:640px;margin:0 auto;padding:2px var(--gut) clamp(56px,6vw,88px)}
+#f2-snake .snake-panel{background:#fff;border:var(--hair);border-radius:24px;box-shadow:var(--shadow-card);padding:clamp(20px,3vw,30px)}
+#f2-snake .snake-scorebar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+#f2-snake .snake-stat{border:var(--hair);border-radius:12px;padding:8px 12px;text-align:center}
+#f2-snake .snake-stat small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--grey)}
+#f2-snake .snake-stat b{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+#f2-snake .snake-frame{position:relative;border-radius:18px;padding:8px;background:var(--ink)}
+#f2-snake canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#101828;touch-action:none}
+#f2-snake .snake-overlay{position:absolute;inset:8px;border-radius:12px;background:rgba(9,14,27,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px}
+#f2-snake .snake-overlay[hidden]{display:none}
+#f2-snake .snake-ov-big{font-size:clamp(26px,6vw,36px);font-weight:800;color:#fff;line-height:1.1}
+#f2-snake .snake-ov-sub{color:#C7D2E8;font-size:15px;font-weight:600;max-width:36ch;line-height:1.5}
+#f2-snake .snake-ov-stars{font-size:30px;letter-spacing:4px;color:var(--yellow);line-height:1}
+#f2-snake .snake-ov-stars .off{color:#44557A}
+#f2-snake .snake-btn{font:inherit;font-weight:800;font-size:16px;cursor:pointer;border:0;border-radius:999px;padding:12px 28px;min-height:48px;background:var(--grad);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+#f2-snake .snake-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(255,122,0,.55)}
+#f2-snake .snake-btn:active{transform:scale(.97)}
+#f2-snake .snake-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+#f2-snake .snake-speed{display:inline-flex;border:1.5px solid rgba(16,24,40,.28);border-radius:999px;overflow:hidden}
+#f2-snake .snake-speed-btn{border:0;background:transparent;color:var(--grey);font:inherit;font-weight:800;font-size:13px;padding:8px 14px;min-height:40px;cursor:pointer}
+#f2-snake .snake-speed-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#f2-snake .snake-actions{display:inline-flex;gap:8px}
+#f2-snake .snake-icon-btn{font:inherit;font-weight:800;font-size:14px;cursor:pointer;border:1.5px solid rgba(16,24,40,.28);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+#f2-snake .snake-dpad{margin:18px auto 0;width:168px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center}
+#f2-snake .snake-dp{border:1.5px solid rgba(16,24,40,.28);background:#fff;color:var(--ink);border-radius:14px;font-size:20px;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;font-family:inherit}
+#f2-snake .snake-dp:active{background:var(--grad);color:var(--ink)}
+#f2-snake .snake-dp.up{grid-area:1/2}
+#f2-snake .snake-dp.left{grid-area:2/1}
+#f2-snake .snake-dp.down{grid-area:3/2}
+#f2-snake .snake-dp.right{grid-area:2/3}
+#f2-snake .snake-dp.mid{grid-area:2/2;border-style:dashed;font-size:12px;font-weight:800;color:var(--grey)}
+#f2-snake .snake-howto{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#f2-snake .snake-howto > div{border:var(--hair);border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.45;color:var(--body)}
+#f2-snake .snake-howto b{color:var(--ink);display:block;margin-bottom:2px}
+@media(max-width:640px){
+  #f2-snake .snake-stage{padding:2px 20px 56px}
+  #f2-snake .snake-howto{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #f2-snake .snake-btn{transition:none}
+}
+
 /* ---------- games hub · La salle de jeux (Face 2) ---------- */
 #face2 #games2 .gh-wrap{padding:2px var(--gut) clamp(56px,6vw,88px)}
-#face2 #games2 .gh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1240px;margin:0 auto}
+#face2 #games2 .gh-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:1240px;margin:0 auto}
+#face2 #games2 .gh-card{grid-column:span 2}
+#face2 #games2 .gh-card:nth-child(4){grid-column:2/span 2}
+#face2 #games2 .gh-card:nth-child(5){grid-column:4/span 2}
 #face2 #games2 .gh-card{background:#fff;border:1px solid rgba(16,24,40,.13);border-radius:20px;box-shadow:var(--shadow-card);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),border-color .25s var(--ease)}
 #face2 #games2 .gh-card:hover{transform:translateY(-3px);border-color:var(--orange)}
 #face2 #games2 .gh-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center;font-weight:800}
@@ -403,10 +449,16 @@ html[data-face="face2"] body{background:#FAFAF7}
 #face2 #games2 .gh-play:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
 #face2 #games2 .gh-play .gh-arrow{transition:transform .25s var(--ease)}
 #face2 #games2 .gh-play:hover .gh-arrow{transform:translateX(3px)}
-@media(max-width:1020px){#face2 #games2 .gh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1020px){
+  #face2 #games2 .gh-grid{grid-template-columns:repeat(2,1fr)}
+  #face2 #games2 .gh-card{grid-column:auto}
+  #face2 #games2 .gh-card:nth-child(4){grid-column:auto}
+  #face2 #games2 .gh-card:nth-child(5){grid-column:1/-1}
+}
 @media(max-width:640px){
   #face2 #games2 .gh-wrap{padding:2px 20px 56px}
   #face2 #games2 .gh-grid{grid-template-columns:1fr}
+  #face2 #games2 .gh-card:nth-child(5){grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){
   #face2 #games2 .gh-card, #face2 #games2 .gh-play{transition:none}

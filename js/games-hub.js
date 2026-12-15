@@ -1,6 +1,6 @@
 /* ============================================================
    Hubcreate — Games hub ("La salle de jeux") navigation.
-   Each face carries the same four-card section before Contact.
+   Each face carries the same five-card section before Contact.
    A card's Play button takes the visitor straight to the game:
    - same face  -> smooth scroll to the game;
    - other face -> switch the face through the header pill

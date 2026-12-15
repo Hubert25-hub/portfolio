@@ -771,7 +771,10 @@ html[data-theme="light"] #sim .sim-event-card .e-tag{color:#d96400}
 html[data-theme="light"] #sim .sim-tip .sim-t{color:#d96400}
 
 /* ---------- GAMES HUB · La salle de jeux (Face 1) ---------- */
-#games1 .gh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#games1 .gh-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+#games1 .gh-card{grid-column:span 2}
+#games1 .gh-card:nth-child(4){grid-column:2/span 2}
+#games1 .gh-card:nth-child(5){grid-column:4/span 2}
 #games1 .gh-card{background:#060606;border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s ease,transform .25s ease}
 #games1 .gh-card:hover{border-color:var(--orange);transform:translateY(-3px)}
 #games1 .gh-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center}
@@ -788,5 +791,13 @@ html[data-theme="light"] #sim .sim-tip .sim-t{color:#d96400}
 #games1 .gh-play .gh-arrow{transition:transform .25s ease}
 #games1 .gh-play:hover .gh-arrow{transform:translateX(3px)}
 html[data-theme="light"] #games1 .gh-card{background:#ffffff}
-@media(max-width:1020px){#games1 .gh-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){#games1 .gh-grid{grid-template-columns:1fr}}
+@media(max-width:1020px){
+  #games1 .gh-grid{grid-template-columns:repeat(2,1fr)}
+  #games1 .gh-card{grid-column:auto}
+  #games1 .gh-card:nth-child(4){grid-column:auto}
+  #games1 .gh-card:nth-child(5){grid-column:1/-1}
+}
+@media(max-width:560px){
+  #games1 .gh-grid{grid-template-columns:1fr}
+  #games1 .gh-card:nth-child(5){grid-column:auto}
+}

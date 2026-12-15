@@ -22,6 +22,7 @@
 <script src="js/chess.js" defer></script>
 <script src="js/sim.js" defer></script>
 <script src="js/quiz.js" defer></script>
+<script src="js/snake.js" defer></script>
 <script src="js/games-hub.js" defer></script>
 <script>
 /* Visage du site (accueil) : Face 2 si le visiteur l'a choisie
@@ -582,6 +583,15 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
             <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-quiz"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
           </div>
         </article>
+        <article class="gh-card">
+          <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
+          <h3 data-i18n="games.snake.name">Snake</h3>
+          <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
+          <div class="gh-foot">
+            <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
+            <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-snake"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -921,6 +931,63 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
   </div>
 </section>
 
+<!-- SNAKE · Face 2 game (js/snake.js) -->
+<section id="f2-snake">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>Bonus</b> · <span data-i18n="f2.snake.label">Snake</span></span>
+      <h2><span data-i18n="f2.snake.title">The classic that never forgives</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="f2.snake.note">Eat, grow, speed up, and whatever happens, never bite your own tail. The arcade classic, Hubcreate style.</p></div>
+  </div>
+
+  <div class="snake-stage">
+    <div class="snake-panel">
+      <div class="snake-scorebar">
+        <div class="snake-stat"><small data-i18n="f2.snake.score">Score</small><b id="snakeScore">0</b></div>
+        <div class="snake-stat"><small data-i18n="f2.snake.best">Best</small><b id="snakeBest">0</b></div>
+        <div class="snake-stat"><small data-i18n="f2.snake.length">Length</small><b id="snakeLen">3</b></div>
+      </div>
+
+      <div class="snake-frame">
+        <canvas id="snakeCanvas" width="420" height="420" aria-label="Snake game board"></canvas>
+        <div class="snake-overlay" id="snakeOverlay">
+          <p class="snake-ov-big" id="snakeOvTitle">Ready?</p>
+          <p class="snake-ov-stars" id="snakeOvStars" hidden></p>
+          <p class="snake-ov-sub" id="snakeOvSub"></p>
+          <button type="button" class="snake-btn" id="snakeOvBtn">Play</button>
+        </div>
+      </div>
+
+      <div class="snake-controls">
+        <div class="snake-speed" role="group" aria-label="Speed">
+          <button type="button" class="snake-speed-btn" data-speed="slow" aria-pressed="false" data-i18n="f2.snake.slow">Slow</button>
+          <button type="button" class="snake-speed-btn" data-speed="normal" aria-pressed="true" data-i18n="f2.snake.normal">Normal</button>
+          <button type="button" class="snake-speed-btn" data-speed="fast" aria-pressed="false" data-i18n="f2.snake.fast">Fast</button>
+        </div>
+        <div class="snake-actions">
+          <button type="button" class="snake-icon-btn" id="snakePauseBtn"><span id="snakePauseLabel">Pause</span></button>
+          <button type="button" class="snake-icon-btn" id="snakeSoundBtn" aria-pressed="true">🔊</button>
+        </div>
+      </div>
+
+      <div class="snake-dpad">
+        <button type="button" class="snake-dp up" data-dir="up" aria-label="Up">▲</button>
+        <button type="button" class="snake-dp left" data-dir="left" aria-label="Left">◀</button>
+        <button type="button" class="snake-dp mid" id="snakeDpadPlay" aria-label="Play or pause">▶</button>
+        <button type="button" class="snake-dp right" data-dir="right" aria-label="Right">▶</button>
+        <button type="button" class="snake-dp down" data-dir="down" aria-label="Down">▼</button>
+      </div>
+
+      <div class="snake-howto">
+        <div><b data-i18n="f2.snake.how1.t">Keyboard or touch</b><span data-i18n="f2.snake.how1.p">Arrow keys or WASD steer the snake, Space pauses. On mobile, swipe the board or use the arrows below.</span></div>
+        <div><b data-i18n="f2.snake.how2.t">Apple: +10 points</b><span data-i18n="f2.snake.how2.p">Every apple makes you longer and a little faster.</span></div>
+        <div><b data-i18n="f2.snake.how3.t">Golden apple: +50 points</b><span data-i18n="f2.snake.how3.p">It appears every five apples and vanishes fast. Catch it in time.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GAMES HUB · Spaces Games (js/games-hub.js) -->
 <section id="games2">
   <div class="sec-head">
@@ -966,6 +1033,15 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
         <div class="gh-foot">
           <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
           <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-quiz"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="gh-card">
+        <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
+        <h3 data-i18n="games.snake.name">Snake</h3>
+        <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
+        <div class="gh-foot">
+          <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
+          <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-snake"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
         </div>
       </article>
     </div>
