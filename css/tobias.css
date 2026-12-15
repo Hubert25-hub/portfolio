@@ -79,27 +79,37 @@ button{font-family:inherit;min-height:44px}
 .lang-btn.active{background:#fff;color:#000}
 .lang-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
-/* Light/dark toggle (js/tobias-theme.js) — sits beside the EN/FR pill.
-   Moon shows in dark mode (tap for light), sun in light mode. */
-.theme-toggle{
-  appearance:none;border:1px solid var(--line);background:#111;color:var(--grey);
-  width:44px;height:44px;border-radius:999px;cursor:pointer;flex:none;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:color .2s ease,border-color .2s ease,background .2s ease;
+/* Face 1 / Face 2 pill (js/face-toggle.js) — sits beside the EN/FR
+   pill, same segmented language: the current face is the filled
+   segment, tapping the pill swaps the homepage's face. */
+.face-pill{
+  appearance:none;display:inline-flex;align-items:center;gap:2px;padding:4px;
+  background:#111;border:1px solid var(--line);border-radius:999px;
+  cursor:pointer;flex:none;font-family:inherit;
+  transition:border-color .2s ease;
 }
-.theme-toggle:hover{color:var(--orange);border-color:var(--orange)}
-.theme-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.theme-toggle svg{width:19px;height:19px;display:block}
-.theme-toggle .icon-sun{display:none}
-html[data-theme="light"] .theme-toggle{background:#fff}
-html[data-theme="light"] .theme-toggle .icon-sun{display:block}
-html[data-theme="light"] .theme-toggle .icon-moon{display:none}
+.face-pill span{
+  font-size:.85rem;font-weight:700;line-height:1;letter-spacing:.02em;
+  color:var(--grey);padding:8px 13px;border-radius:999px;white-space:nowrap;
+  min-height:36px;display:inline-flex;align-items:center;
+  transition:background .2s ease,color .2s ease;
+}
+.face-pill .on{background:#fff;color:#000}
+.face-pill:hover{border-color:var(--orange)}
+.face-pill:hover .off{color:#fff}
+.face-pill:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+html[data-theme="light"] .face-pill{background:#fff}
+html[data-theme="light"] .face-pill .on{background:#101828;color:#fff}
+html[data-theme="light"] .face-pill:hover .off{color:#101828}
 
 @media(max-width:760px){
   .topbar{padding:12px 16px;gap:10px}
   .topnav{order:3;width:100%}
   .topnav a{padding:10px 8px}
   .topbar .cta{display:none}
+  .topbar-right{gap:6px}
+  .face-pill span{padding:7px 8px;font-size:.76rem;min-height:34px}
+  .lang-btn{padding:8px 9px}
 }
 
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}

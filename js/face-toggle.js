@@ -1,7 +1,8 @@
 /* ============================================================
    Hubcreate — homepage face switch (2026-12).
-   The header sun/moon button no longer flips light/dark on the
-   homepage: it swaps the site's FACE. Face 1 is the Tobias black
+   Both headers carry the same segmented "Face 1 / Face 2" pill;
+   tapping it swaps the site's FACE (it no longer flips light/dark
+   on the homepage). Face 1 is the Tobias black
    homepage (with its black opening screen); Face 2 is the cream
    "board" design with the playable game (css/face2.css).
    - The face choice lives in localStorage ("hubcreate_face"),
@@ -38,10 +39,10 @@
 
   function syncButtons() {
     var f2 = face() === "face2";
-    var btn = document.querySelector(".theme-toggle");
-    if (btn) btn.setAttribute("aria-pressed", f2 ? "true" : "false");
-    var sw = document.querySelector(".face-switch");
-    if (sw) sw.setAttribute("aria-label", f2 ? "Switch to Face 1" : "Switch to Face 2");
+    var sws = document.querySelectorAll(".face-switch");
+    for (var i = 0; i < sws.length; i++) {
+      sws[i].setAttribute("aria-label", f2 ? "Switch to Face 1" : "Switch to Face 2");
+    }
   }
 
   function setFace(f) {
@@ -58,7 +59,7 @@
   function init() {
     applyLogos();
     syncButtons();
-    var toggles = document.querySelectorAll(".theme-toggle, .face-switch");
+    var toggles = document.querySelectorAll(".face-switch");
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].addEventListener("click", function () {
         setFace(face() === "face2" ? "face1" : "face2");
