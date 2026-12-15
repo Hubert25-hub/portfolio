@@ -239,3 +239,52 @@
     });
   });
 })();
+
+/* ============================================================
+   Brand charter swatches (Face 2): each colour of the charter
+   strip is a button. Tapping one opens the detail panel under
+   the strip with that colour's role and story, per the brand
+   guidelines. Tapping another colour swaps the text; tapping
+   the open colour again closes the panel. All copy lives in
+   the HTML behind data-i18n keys (js/tobias-lang.js), so the
+   FR/EN pill translates the panel like the rest of the page.
+   ============================================================ */
+(function () {
+  var root = document.getElementById("face2");
+  if (!root) return;
+  var panel = document.getElementById("f2SwPanel");
+  var swatches = root.querySelectorAll(".sw[data-swatch]");
+  if (!panel || !swatches.length) return;
+  var details = panel.querySelectorAll(".sw-detail");
+  var current = null;
+
+  function close() {
+    current = null;
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    swatches.forEach(function (b) {
+      b.classList.remove("on");
+      b.setAttribute("aria-expanded", "false");
+    });
+    details.forEach(function (d) { d.hidden = true; });
+  }
+
+  function open(name) {
+    current = name;
+    details.forEach(function (d) { d.hidden = d.getAttribute("data-detail") !== name; });
+    swatches.forEach(function (b) {
+      var on = b.getAttribute("data-swatch") === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+  }
+
+  swatches.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var name = b.getAttribute("data-swatch");
+      if (current === name) close(); else open(name);
+    });
+  });
+})();

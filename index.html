@@ -506,11 +506,36 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
   <div class="charter">
     <div class="l">
       <span class="label" data-i18n="tb.brand.label">Brand charter · Hubcreate</span>
+      <p class="sw-hint" data-i18n="f2.brand.hint">Tap a colour to discover its role in the charter</p>
       <div class="swatches">
-        <div class="sw ink"><span class="nm" data-i18n="tb.brand.ink">Ink</span><span class="hex">#101828</span></div>
-        <div class="sw orange"><span class="nm" data-i18n="tb.brand.orange">Orange</span><span class="hex">#FF7A00</span></div>
-        <div class="sw yellow"><span class="nm" data-i18n="tb.brand.yellow">Yellow</span><span class="hex">#FFB300</span></div>
-        <div class="sw paper"><span class="nm" data-i18n="tb.brand.paper">Paper</span><span class="hex">#FAFAF7</span></div>
+        <button type="button" class="sw ink" data-swatch="ink" aria-expanded="false" aria-controls="f2SwPanel"><span class="nm" data-i18n="tb.brand.ink">Ink</span><span class="hex">#101828</span></button>
+        <button type="button" class="sw orange" data-swatch="orange" aria-expanded="false" aria-controls="f2SwPanel"><span class="nm" data-i18n="tb.brand.orange">Orange</span><span class="hex">#FF7A00</span></button>
+        <button type="button" class="sw yellow" data-swatch="yellow" aria-expanded="false" aria-controls="f2SwPanel"><span class="nm" data-i18n="tb.brand.yellow">Yellow</span><span class="hex">#FFB300</span></button>
+        <button type="button" class="sw paper" data-swatch="paper" aria-expanded="false" aria-controls="f2SwPanel"><span class="nm" data-i18n="tb.brand.paper">Paper</span><span class="hex">#FAFAF7</span></button>
+      </div>
+      <div class="sw-panel" id="f2SwPanel" aria-hidden="true">
+        <div class="sw-panel-clip">
+          <article class="sw-detail" data-detail="ink" hidden>
+            <div class="sw-detail-head"><span class="sw-dot" style="background:#101828"></span><b data-i18n="tb.brand.ink">Ink</b><span class="sw-detail-hex">#101828</span><span class="sw-detail-rgb">RGB 16 · 24 · 40</span></div>
+            <p class="sw-detail-role" data-i18n="f2.brand.ink.role">Navy badge · Text on light backgrounds</p>
+            <p class="sw-detail-why" data-i18n="f2.brand.ink.why">Ink carries the brand together with orange. This deep navy forms the badge and the text on light backgrounds, and it gives every layout its structure and depth. In the charter proportions, it forms, with white, the base everything else rests on.</p>
+          </article>
+          <article class="sw-detail" data-detail="orange" hidden>
+            <div class="sw-detail-head"><span class="sw-dot" style="background:#FF7A00"></span><b data-i18n="tb.brand.orange">Orange</b><span class="sw-detail-hex">#FF7A00</span><span class="sw-detail-rgb">RGB 255 · 122 · 0</span></div>
+            <p class="sw-detail-role" data-i18n="f2.brand.orange.role">The word create · Buttons · Accents</p>
+            <p class="sw-detail-why" data-i18n="f2.brand.orange.why">Orange is the energy of Hubcreate. It colours the word create in the logo, the buttons and every accent that points to action. The charter keeps it in small touches, strong enough to guide the eye, never enough to take over the page.</p>
+          </article>
+          <article class="sw-detail" data-detail="yellow" hidden>
+            <div class="sw-detail-head"><span class="sw-dot" style="background:#FFB300"></span><b data-i18n="tb.brand.yellow">Yellow</b><span class="sw-detail-hex">#FFB300</span><span class="sw-detail-rgb">RGB 255 · 179 · 0</span></div>
+            <p class="sw-detail-role" data-i18n="f2.brand.yellow.role">Start of the gradient · Highlights</p>
+            <p class="sw-detail-why" data-i18n="f2.brand.yellow.why">Yellow is the accent of the palette. It opens the brand gradient, flowing into orange at 135°, the gradient of the badge, the ring and the buttons. It also brings the light touches, the highlights that warm up a layout.</p>
+          </article>
+          <article class="sw-detail" data-detail="paper" hidden>
+            <div class="sw-detail-head"><span class="sw-dot" style="background:#FAFAF7"></span><b data-i18n="tb.brand.paper">Paper</b><span class="sw-detail-hex">#FAFAF7</span><span class="sw-detail-rgb">RGB 250 · 250 · 247</span></div>
+            <p class="sw-detail-role" data-i18n="f2.brand.paper.role">Page backgrounds</p>
+            <p class="sw-detail-why" data-i18n="f2.brand.paper.why">Paper is the breathing room of the brand. This warm white covers the page backgrounds, softer than pure white, and it gives ink and the two accents the calm space they need to stand out. Most of every layout rests on it, exactly as the charter proportions ask.</p>
+          </article>
+        </div>
       </div>
     </div>
     <div class="r specimen">
