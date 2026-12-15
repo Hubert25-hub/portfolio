@@ -208,7 +208,23 @@
     "f2.quiz.hud.streak": "Streak",
     "f2.quiz.hud.time": "Time",
     "f2.quiz.again": "Play again",
-    "f2.quiz.change": "Change category"
+    "f2.quiz.change": "Change category",
+    "games.label": "The game room",
+    "games.title2": "Four games, zero boredom",
+    "games.note": "Four little games live on this page, two on each face. Pick one, play it right here, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.",
+    "games.play": "Play",
+    "games.tag.f1hero": "Face 1 · In the hero",
+    "games.tag.f1": "Face 1",
+    "games.tag.f2hero": "Face 2 · In the hero",
+    "games.tag.f2": "Face 2",
+    "games.chess.name": "Chess",
+    "games.chess.pitch": "The full game against Hubcreate, three levels, waiting for you in the hero of Face 1.",
+    "games.sim.name": "My little business",
+    "games.sim.pitch": "Twelve months to run your own shop: prices, stock, team, advertising, and a balance sheet that tells the truth.",
+    "games.ttt.name": "Tic tac toe",
+    "games.ttt.pitch": "The classic, in the hero of Face 2. You play X, Hubcreate plays O, and the hardest level never loses.",
+    "games.quiz.name": "Accounting and finance quiz",
+    "games.quiz.pitch": "Ten questions on accounting, finance and economics, with the explanation behind every answer."
   };
 
   var fr = {
@@ -410,7 +426,23 @@
     "f2.quiz.hud.streak": "Série",
     "f2.quiz.hud.time": "Temps",
     "f2.quiz.again": "Rejouer",
-    "f2.quiz.change": "Changer de catégorie"
+    "f2.quiz.change": "Changer de catégorie",
+    "games.label": "La salle de jeux",
+    "games.title2": "Quatre jeux, zéro ennui",
+    "games.note": "Quatre petits jeux vivent sur cette page, deux sur chaque face. Choisis-en un, joue sur place, et découvre comment Hubcreate réfléchit : stratégie, chiffres et réflexes.",
+    "games.play": "Jouer",
+    "games.tag.f1hero": "Face 1 · Dans le héros",
+    "games.tag.f1": "Face 1",
+    "games.tag.f2hero": "Face 2 · Dans le héros",
+    "games.tag.f2": "Face 2",
+    "games.chess.name": "Échecs",
+    "games.chess.pitch": "La partie complète contre Hubcreate, trois niveaux, qui t'attend dans le héros de la face 1.",
+    "games.sim.name": "Ma petite entreprise",
+    "games.sim.pitch": "Douze mois pour gérer ton commerce : prix, stock, équipe, publicité, et un bilan qui dit la vérité.",
+    "games.ttt.name": "Morpion",
+    "games.ttt.pitch": "Le classique, dans le héros de la face 2. Tu joues les X, Hubcreate joue les O, et le niveau le plus dur ne perd jamais.",
+    "games.quiz.name": "Quiz comptabilité et finance",
+    "games.quiz.pitch": "Dix questions de comptabilité, de finance et d'économie, avec l'explication derrière chaque réponse."
   };
 
   var tbHtml = {
@@ -435,6 +467,7 @@
       "tb.svc.title": "What<br>I do",
       "tb.chess.title": "Your<br>move.",
       "tb.sim.title": "Run your<br>business.",
+      "games.title": "Four games,<br>zero boredom.",
       "tb.sim.setupSub": "Every business has its own costs, customers and traps. Starting cash is <b class=\"sim-mono\">$12,000</b>.",
       "tb.sim.setupTip": "<b class=\"sim-t\">The accounting principle:</b> your business is worth what it owns (cash + inventory) minus what it owes (the loan). That is <b>equity</b>: your final score.",
       "tb.sim.bankSub": "Max loan <b class=\"sim-mono\">$15,000</b> · interest <b class=\"sim-mono\">1.2%/month</b> on the balance. Overdraft tolerated down to <b class=\"sim-mono\">−$2,000</b>; past that, it is bankruptcy.",
@@ -472,6 +505,7 @@
       "tb.svc.title": "Ce que<br>je fais",
       "tb.chess.title": "À toi<br>de jouer.",
       "tb.sim.title": "Gère ton<br>entreprise.",
+      "games.title": "Quatre jeux,<br>zéro ennui.",
       "tb.sim.setupSub": "Chaque commerce a ses coûts, sa clientèle et ses pièges. La trésorerie de départ est de <b class=\"sim-mono\">12 000 $</b>.",
       "tb.sim.setupTip": "<b class=\"sim-t\">Le principe comptable :</b> ton entreprise vaut ce qu'elle possède (trésorerie + stock) moins ce qu'elle doit (emprunt). C'est ça, les <b>capitaux propres</b> : ton score final.",
       "tb.sim.bankSub": "Emprunt max <b class=\"sim-mono\">15 000 $</b> · intérêts <b class=\"sim-mono\">1,2 %/mois</b> sur le solde. Découvert toléré jusqu'à <b class=\"sim-mono\">−2 000 $</b>, après c'est la faillite.",

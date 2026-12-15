@@ -385,3 +385,29 @@ html[data-face="face2"] body{background:#FAFAF7}
 @media (prefers-reduced-motion:reduce){
   #f2-quiz .quiz-btn, #f2-quiz .quiz-cat{transition:none}
 }
+
+/* ---------- games hub · La salle de jeux (Face 2) ---------- */
+#face2 #games2 .gh-wrap{padding:2px var(--gut) clamp(56px,6vw,88px)}
+#face2 #games2 .gh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1240px;margin:0 auto}
+#face2 #games2 .gh-card{background:#fff;border:1px solid rgba(16,24,40,.13);border-radius:20px;box-shadow:var(--shadow-card);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+#face2 #games2 .gh-card:hover{transform:translateY(-3px);border-color:var(--orange)}
+#face2 #games2 .gh-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center;font-weight:800}
+#face2 #games2 .gh-svg{width:34px;height:34px;fill:var(--orange)}
+#face2 #games2 .gh-xo{font-size:30px;letter-spacing:.06em;color:var(--ink)}
+#face2 #games2 .gh-xo .gh-o{color:#B7BCC5}
+#face2 #games2 .gh-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#face2 #games2 .gh-card p{color:var(--body);font-size:14.5px;line-height:1.55;flex:1;font-weight:500}
+#face2 #games2 .gh-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+#face2 #games2 .gh-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+#face2 #games2 .gh-play{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:inherit;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+#face2 #games2 .gh-play:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-1px);box-shadow:var(--shadow-btn)}
+#face2 #games2 .gh-play .gh-arrow{transition:transform .25s var(--ease)}
+#face2 #games2 .gh-play:hover .gh-arrow{transform:translateX(3px)}
+@media(max-width:1020px){#face2 #games2 .gh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  #face2 #games2 .gh-wrap{padding:2px 20px 56px}
+  #face2 #games2 .gh-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #face2 #games2 .gh-card, #face2 #games2 .gh-play{transition:none}
+}

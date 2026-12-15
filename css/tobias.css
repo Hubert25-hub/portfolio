@@ -769,3 +769,24 @@ html[data-theme="light"] #sim{
 html[data-theme="light"] #sim .sim-control-head .c-value{color:#d96400}
 html[data-theme="light"] #sim .sim-event-card .e-tag{color:#d96400}
 html[data-theme="light"] #sim .sim-tip .sim-t{color:#d96400}
+
+/* ---------- GAMES HUB · La salle de jeux (Face 1) ---------- */
+#games1 .gh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#games1 .gh-card{background:#060606;border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s ease,transform .25s ease}
+#games1 .gh-card:hover{border-color:var(--orange);transform:translateY(-3px)}
+#games1 .gh-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center}
+#games1 .gh-svg{width:34px;height:34px;fill:var(--orange)}
+#games1 .gh-xo{font-weight:800;font-size:30px;letter-spacing:.06em;color:var(--white)}
+#games1 .gh-xo .gh-o{color:var(--grey)}
+#games1 .gh-q{font-weight:800}
+#games1 .gh-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--white);margin:0;line-height:1.25}
+#games1 .gh-card p{color:var(--grey);font-size:14.5px;line-height:1.55;margin:0;flex:1}
+#games1 .gh-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+#games1 .gh-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey2)}
+#games1 .gh-play{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--black);border:1px solid var(--white);font:inherit;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease}
+#games1 .gh-play:hover{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
+#games1 .gh-play .gh-arrow{transition:transform .25s ease}
+#games1 .gh-play:hover .gh-arrow{transform:translateX(3px)}
+html[data-theme="light"] #games1 .gh-card{background:#ffffff}
+@media(max-width:1020px){#games1 .gh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#games1 .gh-grid{grid-template-columns:1fr}}
