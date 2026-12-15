@@ -26,12 +26,6 @@
 (function(){try{if(localStorage.getItem("hubcreate_face")==="face2"){document.documentElement.setAttribute("data-face","face2");}}catch(e){}})();
 </script>
 <script>
-/* Thème clair/sombre : sombre par défaut. Choix du visiteur mémorisé
-   (localStorage), sinon préférence système au premier passage. Appliqué
-   avant le premier rendu pour éviter tout flash. */
-(function(){try{var t=localStorage.getItem("preferred_theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}if(t==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
-</script>
-<script>
 /* Écran d'ouverture Hubcreate : affiché une fois par session. */
 (function(){try{if(!sessionStorage.getItem("hc-intro-seen")&&localStorage.getItem("hubcreate_face")!=="face2"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");}}catch(e){}})();
 </script>

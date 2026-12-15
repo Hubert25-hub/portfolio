@@ -27,12 +27,6 @@
    premier rendu. Face 1 (noir Tobias) est le défaut. */
 (function(){try{if(localStorage.getItem("hubcreate_face")==="face2"){document.documentElement.setAttribute("data-face","face2");}}catch(e){}})();
 </script>
-<script>
-/* Thème clair/sombre : sombre par défaut. Choix du visiteur mémorisé
-   (localStorage), sinon préférence système au premier passage. Appliqué
-   avant le premier rendu pour éviter tout flash. */
-(function(){try{var t=localStorage.getItem("preferred_theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}if(t==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();
-</script>
 </head>
 <body class="page-projects">
 
@@ -46,10 +40,6 @@
   </nav>
   <div class="topbar-right">
     <button type="button" class="face-pill face-switch" aria-label="Switch to Face 2" title="Face 1 / Face 2"><span class="on">Face 1</span><span class="off">Face 2</span></button>
-    <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Toggle light and dark theme" title="Light / dark">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-    </button>
     <div class="lang-pill" role="radiogroup" aria-label="Language selector">
       <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
       <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
