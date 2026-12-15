@@ -10,12 +10,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="css/tobias.css" rel="stylesheet">
+<link href="css/face2.css" rel="stylesheet">
 <link href="css/chat.css" rel="stylesheet">
 <script src="js/lang.js" defer></script>
 <script src="js/tobias-lang.js" defer></script>
 <script src="js/decode.js" defer></script>
 <script src="js/cta-fx.js" defer></script>
-<script src="js/tobias-theme.js" defer></script>
+<script src="js/face-toggle.js" defer></script>
+<script src="js/face2.js" defer></script>
+<script>
+/* Visage du site (accueil) : Face 2 si le visiteur l'a choisie
+   (localStorage "hubcreate_face"), appliqué avant le premier rendu.
+   Face 1 (noir Tobias) est le défaut, aucun attribut. */
+(function(){try{if(localStorage.getItem("hubcreate_face")==="face2"){document.documentElement.setAttribute("data-face","face2");}}catch(e){}})();
+</script>
 <script>
 /* Thème clair/sombre : sombre par défaut. Choix du visiteur mémorisé
    (localStorage), sinon préférence système au premier passage. Appliqué
@@ -24,7 +32,7 @@
 </script>
 <script>
 /* Écran d'ouverture Hubcreate : affiché une fois par session. */
-(function(){try{if(!sessionStorage.getItem("hc-intro-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");}}catch(e){}})();
+(function(){try{if(!sessionStorage.getItem("hc-intro-seen")&&localStorage.getItem("hubcreate_face")!=="face2"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");}}catch(e){}})();
 </script>
 <style>
 /* Ouverture · Variante B « Lettres qui montent » : HUBCREATE monte lettre par lettre, ligne orange dessous. */
@@ -73,6 +81,7 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
 })();
 </script>
 
+<div id="face1">
 <header class="topbar">
   <a class="brand logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="brand-logo" src="image/hubcreate_whitehorizontale.svg" alt="Hubcreate logo"></a>
   <nav class="topnav" aria-label="Main navigation">
@@ -81,7 +90,7 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
     <a href="Aboutme.html" data-i18n="nav.about">About me</a>
   </nav>
   <div class="topbar-right">
-    <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Toggle light and dark theme" title="Light / dark">
+    <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch the site face" title="Face 1 / Face 2">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
@@ -326,6 +335,230 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
     </div>
   </div>
 </footer>
+</div><!-- /#face1 -->
+
+<!-- ============================================================
+     FACE 2 · "The board" — the homepage's second face.
+     Cream tic-tac-toe board design, playable game in the hero.
+     Shown when html[data-face="face2"] (see css/face2.css and
+     js/face-toggle.js); Face 1 above stays pixel-unchanged.
+     ============================================================ -->
+<div id="face2">
+
+<header class="pad">
+  <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+  </nav>
+  <div class="head-right">
+    <button type="button" class="pill face-switch" aria-label="Switch to Face 1" title="Face 1 / Face 2"><span class="off">Face 1</span><span class="on">Face 2</span></button>
+    <div class="pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="btn" href="Portfolio.html#projectForm" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
+</header>
+
+<div class="meta">
+  <div><b>Hubert Djobokou</b> <span class="dim">· <span data-i18n="tb.hero.role">Designer &amp; web developer</span></span></div>
+  <div>Vancouver, Canada <span class="dim">→ Lomé, Togo</span></div>
+  <div><span class="dot"></span> <span data-i18n="tb.hero.avail">Available for new projects</span></div>
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <span class="label"><b>Face 2</b> · <span data-i18n="f2.faceSub">The board side of Hubcreate</span></span>
+    <h1><span data-i18n="f2.m1">I create</span><span class="per">;</span><br><span class="lite" data-i18n="f2.m2">Therefore</span><br><span data-i18n="f2.m3">I am</span><span class="per">.</span></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-intro" data-i18n-html="tb.hero.lead">I'm Hubert. I don't sell “services”. I build brands and websites people <em>remember</em>, for businesses and organizations that want to be taken seriously.</p>
+    <p class="hero-intro" data-i18n-html="f2.hero.p2"><strong>Hubcreate is me.</strong> Not an anonymous agency, not an invisible subcontractor. When you work with Hubcreate, you talk directly to the person who designs, codes and delivers. Based in Vancouver, I work remotely with clients in Canada and Africa. Most of our exchanges happen on WhatsApp, simply and directly.</p>
+    <div class="cta-row">
+      <a class="btn" href="#f2-work" data-i18n="tb.hero.btn1">See what I've built ↓</a>
+      <a class="btn ghost" href="Portfolio.html#prix" data-i18n="tb.hero.btn2">My prices, no detours</a>
+    </div>
+  </div>
+
+  <div class="hero-board">
+    <div class="board-card">
+      <p class="board-invite"><span data-i18n="f2.invite">Same Hubcreate, second face.</span><span class="dim" data-i18n="f2.inviteSub">One game before we talk? You play X. Hubcreate plays O.</span></p>
+      <div class="board" id="f2Board">
+        <div class="vline" style="left:33.333%"></div>
+        <div class="vline" style="left:66.666%"></div>
+        <div class="hline" style="top:33.333%"></div>
+        <div class="hline" style="top:66.666%"></div>
+        <div class="cells" id="f2Cells"></div>
+        <div id="f2Winline"></div>
+      </div>
+      <div class="scorebar">
+        <div class="score"><div class="who"><span data-i18n="f2.you">You</span> <span class="dim">(x)</span></div><div class="num" id="f2ScoreX">1</div></div>
+        <div class="score"><div class="who" data-i18n="f2.tie">Tie</div><div class="num" id="f2ScoreT">0</div></div>
+        <div class="score"><div class="who">Hubcreate <span class="dim">(o)</span></div><div class="num" id="f2ScoreO">0</div></div>
+        <div class="mascot-ring"><div class="in" role="img" aria-label="Hubcreate mascot"></div></div>
+      </div>
+      <div class="diff-row" role="radiogroup" aria-label="Game difficulty">
+        <button type="button" class="diff-btn" data-diff="easy" data-i18n="f2.diff.easy">Easy</button>
+        <button type="button" class="diff-btn active" data-diff="normal" data-i18n="f2.diff.normal">Normal</button>
+        <button type="button" class="diff-btn" data-diff="hard" data-i18n="f2.diff.hard">Unbeatable</button>
+      </div>
+      <div class="board-actions">
+        <span id="f2Status">You won this round. Nicely played.</span>
+        <button class="btn" id="f2Again" type="button" data-i18n="f2.again">Play a new round</button>
+        <button class="btn-reset" id="f2Reset" type="button" data-i18n="f2.reset">Reset scores</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="big">18</div><div class="cap" data-i18n-html="f2.stat.1">Projects delivered<span class="dim">Websites · Logos · Visuals</span></div></div>
+  <div class="stat"><div class="big">2</div><div class="cap" data-i18n-html="f2.stat.2">Languages<span class="dim">French · English</span></div></div>
+  <div class="stat"><div class="big">100%</div><div class="cap" data-i18n-html="f2.stat.3">Remote<span class="dim">Vancouver → the world</span></div></div>
+  <div class="stat"><div class="big">1</div><div class="cap" data-i18n-html="f2.stat.4">Person to talk to<span class="dim">Me, from start to finish</span></div></div>
+</div>
+
+<section id="f2-work">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>01</b> · <span data-i18n="f2.sel">Selected work</span></span>
+      <h2><span data-i18n="f2.work.title">Every cell is a project</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="tb.work.note">I tell each project the way I lived it: a real problem, a design decision, a result that's live. No decorative portfolio.</p></div>
+  </div>
+  <div class="projects">
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">01</span><span class="mx"></span></div><h3 data-i18n="work.w1.title">Lux Picssage Massage</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">02</span><span class="mo"></span></div><h3 data-i18n="work.w17.title">AFALA Immigration</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">03</span><span class="mx"></span></div><h3 data-i18n="work.w16.title">Verbal Link Institute</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">04</span><span class="mo"></span></div><h3 data-i18n="work.w3.title">ACTUEL</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">05</span><span class="mx"></span></div><h3 data-i18n="work.w18.title">Sealinks</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=sites"><div class="top"><span class="idx">06</span><span class="mo"></span></div><h3>Hubcreate.dev</h3><div class="cat" data-i18n="tb.tag.web">Website</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">07</span><span class="mx"></span></div><h3 data-i18n="work.w2.title">ayePREP</h3><div class="cat" data-i18n="tb.tag.logo">Logo &amp; branding</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">08</span><span class="mo"></span></div><h3 data-i18n="portfolio.item11Title">Cyn'cy Store</h3><div class="cat" data-i18n="tb.idx.cat.logo">Logo</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">09</span><span class="mx"></span></div><h3 data-i18n="portfolio.item12Title">Xtravent</h3><div class="cat" data-i18n="tb.idx.cat.logo">Logo</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">10</span><span class="mo"></span></div><h3 data-i18n="tb.idx.ayeLogo">AYEGROUPE logo</h3><div class="cat" data-i18n="tb.idx.cat.logo">Logo</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">11</span><span class="mx"></span></div><h3 data-i18n="tb.idx.hubEmblem">Hubcreate emblem</h3><div class="cat" data-i18n="tb.idx.cat.logo">Logo</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">12</span><span class="mo"></span></div><h3 data-i18n="tb.idx.ayeMockup">AYEGROUPE mockup</h3><div class="cat" data-i18n="tb.idx.cat.mockup">Mockup</div></a>
+          <a class="proj" href="Portfolio.html?vue=logos"><div class="top"><span class="idx">13</span><span class="mx"></span></div><h3 data-i18n="tb.idx.hubMockup">Hubcreate mockup</h3><div class="cat" data-i18n="tb.idx.cat.mockup">Mockup</div></a>
+          <a class="proj" href="Portfolio.html?vue=flyers"><div class="top"><span class="idx">14</span><span class="mo"></span></div><h3 data-i18n="portfolio.item13Title">Restaurant flyer I</h3><div class="cat" data-i18n="tb.idx.cat.flyer">Event flyer</div></a>
+          <a class="proj" href="Portfolio.html?vue=flyers"><div class="top"><span class="idx">15</span><span class="mx"></span></div><h3 data-i18n="portfolio.item14Title">Restaurant flyer II</h3><div class="cat" data-i18n="tb.idx.cat.flyer">Event flyer</div></a>
+          <a class="proj" href="Portfolio.html?vue=flyers"><div class="top"><span class="idx">16</span><span class="mo"></span></div><h3>Savage Mood</h3><div class="cat" data-i18n="tb.idx.cat.flyer">Event flyer</div></a>
+          <a class="proj" href="Portfolio.html?vue=flyers"><div class="top"><span class="idx">17</span><span class="mx"></span></div><h3>Ole Ready</h3><div class="cat" data-i18n="tb.idx.cat.flyer">Event flyer</div></a>
+          <a class="proj" href="Portfolio.html?vue=flyers"><div class="top"><span class="idx">18</span><span class="mo"></span></div><h3 data-i18n="tb.idx.nightlife">Nightlife flyer</h3><div class="cat" data-i18n="tb.idx.cat.flyer">Event flyer</div></a>
+  </div>
+  <a class="all-row" href="Portfolio.html"><span data-i18n="f2.work.all">See all 18 projects</span><span class="arr">→</span></a>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>02</b> · <span data-i18n="f2.svc.sel">Services</span></span>
+      <h2><span data-i18n="f2.svc.title">What I do</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="tb.svc.note">Three crafts, one person. I design the identity, I build the site, I produce the visuals: consistency is guaranteed, because it never changes hands.</p></div>
+  </div>
+  <div class="services">
+    <article class="svc">
+      <div class="top"><span class="mx"></span><span class="letter">A</span></div>
+      <h3 data-i18n="tb.svc.a.t">Websites</h3>
+      <p data-i18n="tb.svc.a.p">Fast websites, bilingual when needed, designed phone-first, because that's where your clients see you.</p>
+      <ul>
+        <li data-i18n="tb.svc.a.1">Custom showcase website</li>
+        <li data-i18n="tb.svc.a.2">HTML · CSS · JavaScript</li>
+        <li data-i18n="tb.svc.a.3">Booking &amp; forms</li>
+        <li data-i18n="tb.svc.a.4">FR / EN</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mo"></span><span class="letter">B</span></div>
+      <h3 data-i18n="tb.svc.b.t">Logos &amp; branding</h3>
+      <p data-i18n="tb.svc.b.p">An identity that works in a favicon as well as on a storefront sign, with the rules to use it without distorting it.</p>
+      <ul>
+        <li data-i18n="tb.svc.b.1">Logo &amp; variations</li>
+        <li data-i18n="tb.svc.b.2">Colors &amp; typography</li>
+        <li data-i18n="tb.svc.b.3">Brand guidelines</li>
+        <li data-i18n="tb.svc.b.4">Mockups &amp; ready-to-use exports</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mx"></span><span class="letter">C</span></div>
+      <h3 data-i18n="tb.svc.c.t">Flyers &amp; visuals</h3>
+      <p data-i18n="tb.svc.c.p">Print and social media, in the same visual language as your site and your logo. One brand, the same everywhere.</p>
+      <ul>
+        <li data-i18n="tb.svc.c.1">Flyers &amp; posters</li>
+        <li data-i18n="tb.svc.c.2">TikTok &amp; Instagram visuals</li>
+        <li data-i18n="tb.svc.c.3">Video editing · DaVinci Resolve</li>
+        <li data-i18n="tb.svc.c.4">Photoshop · Illustrator · Figma · Affinity</li>
+      </ul>
+    </article>
+    <article class="svc">
+      <div class="top"><span class="mo"></span><span class="letter">D</span></div>
+      <h3 data-i18n="tb.svc.d.t">Website maintenance</h3>
+      <p data-i18n="tb.svc.d.p">Your site stays fast, secure and up to date. I handle the updates, the backups and the small fixes, so it keeps working while you run your business.</p>
+      <ul>
+        <li data-i18n="tb.svc.d.1">Content updates</li>
+        <li data-i18n="tb.svc.d.2">Backups and security</li>
+        <li data-i18n="tb.svc.d.3">Small fixes</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="how">
+    <div class="step"><div class="n">01</div><h3 data-i18n="tb.how.1.t">We talk</h3><p data-i18n="tb.how.1.p">One WhatsApp message is enough. You explain your project; I tell you honestly what it needs, and what it doesn't.</p></div>
+    <div class="step"><div class="n">02</div><h3 data-i18n="tb.how.2.t">I propose</h3><p data-i18n="tb.how.2.p">You get a clear quote and a real preview before any production commitment. Nothing goes live without your approval.</p></div>
+    <div class="step"><div class="n">03</div><h3 data-i18n="tb.how.3.t">I build</h3><p data-i18n="tb.how.3.p">Design, code, adjustments. You follow the progress and comment on the real version, not on promises.</p></div>
+    <div class="step"><div class="n">04</div><h3 data-i18n="tb.how.4.t">I deliver</h3><p data-i18n="tb.how.4.p">Verified launch, files handed over, and follow-up after launch. Your domain stays in your name, on your account.</p></div>
+  </div>
+
+  <div class="charter">
+    <div class="l">
+      <span class="label" data-i18n="tb.brand.label">Brand charter · Hubcreate</span>
+      <div class="swatches">
+        <div class="sw ink"><span class="nm" data-i18n="tb.brand.ink">Ink</span><span class="hex">#101828</span></div>
+        <div class="sw orange"><span class="nm" data-i18n="tb.brand.orange">Orange</span><span class="hex">#FF7A00</span></div>
+        <div class="sw yellow"><span class="nm" data-i18n="tb.brand.yellow">Yellow</span><span class="hex">#FFB300</span></div>
+        <div class="sw paper"><span class="nm" data-i18n="tb.brand.paper">Paper</span><span class="hex">#FAFAF7</span></div>
+      </div>
+    </div>
+    <div class="r specimen">
+      <div class="aa">A a<em>.</em></div>
+      <p><b>Manrope.</b> <span data-i18n="tb.brand.typeNote">ExtraBold for headings · Regular for text</span></p>
+      <div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz · 0123456789</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="f2-contact">
+  <span class="label"><b>03</b> · <span data-i18n="nav.contact">Contact</span></span>
+  <h2><span data-i18n="f2.cta.title">Let's talk about your project</span><span class="per">.</span></h2>
+  <p data-i18n="tb.cta.sub">One message is enough. Tell me what you want to build; I'll reply with an honest opinion and a clear quote, in French or in English, as you prefer.</p>
+  <div class="cta-row">
+    <a class="btn grad" href="https://wa.me/17789521823" target="_blank" rel="noopener" data-i18n="tb.cta.wa">WhatsApp</a>
+    <a class="btn ghost" href="Portfolio.html#projectForm" data-i18n="tb.cta.form">The project form</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+    <div class="copy" data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</div>
+  </div>
+  <nav>
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+    <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    <a href="#f2-contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="coords">
+    <a href="https://wa.me/17789521823" target="_blank" rel="noopener">+1 778 952 1823</a><br>
+    <a href="mailto:hubertdjobokou3@gmail.com">hubertdjobokou3@gmail.com</a><br>
+    <span class="dim">Vancouver, Canada</span>
+  </div>
+</footer>
+
+</div><!-- /#face2 -->
 
 <script src="js/chat.js" defer></script>
   <div class="hub-dock" id="hubDock">

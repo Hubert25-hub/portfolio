@@ -101,7 +101,26 @@
     "tb.brand.orange": "Orange",
     "tb.brand.yellow": "Yellow",
     "tb.brand.paper": "Paper",
-    "tb.brand.typeNote": "ExtraBold for headings · Regular for text"
+    "tb.brand.typeNote": "ExtraBold for headings · Regular for text",
+    "f2.faceSub": "The board side of Hubcreate",
+    "f2.m1": "I create",
+    "f2.m2": "Therefore",
+    "f2.m3": "I am",
+    "f2.invite": "Same Hubcreate, second face.",
+    "f2.inviteSub": "One game before we talk? You play X. Hubcreate plays O.",
+    "f2.you": "You",
+    "f2.tie": "Tie",
+    "f2.diff.easy": "Easy",
+    "f2.diff.normal": "Normal",
+    "f2.diff.hard": "Unbeatable",
+    "f2.again": "Play a new round",
+    "f2.reset": "Reset scores",
+    "f2.sel": "Selected work",
+    "f2.work.title": "Every cell is a project",
+    "f2.work.all": "See all 18 projects",
+    "f2.svc.sel": "Services",
+    "f2.svc.title": "What I do",
+    "f2.cta.title": "Let's talk about your project"
   };
 
   var fr = {
@@ -196,7 +215,26 @@
     "tb.brand.orange": "Orange",
     "tb.brand.yellow": "Jaune",
     "tb.brand.paper": "Papier",
-    "tb.brand.typeNote": "ExtraBold pour les titres · Regular pour le texte"
+    "tb.brand.typeNote": "ExtraBold pour les titres · Regular pour le texte",
+    "f2.faceSub": "Le côté plateau de Hubcreate",
+    "f2.m1": "Je crée",
+    "f2.m2": "Donc",
+    "f2.m3": "Je suis",
+    "f2.invite": "Le même Hubcreate, deuxième visage.",
+    "f2.inviteSub": "Une partie avant de parler ? Tu joues les X. Hubcreate joue les O.",
+    "f2.you": "Toi",
+    "f2.tie": "Égalité",
+    "f2.diff.easy": "Facile",
+    "f2.diff.normal": "Normal",
+    "f2.diff.hard": "Imbattable",
+    "f2.again": "Jouer une nouvelle manche",
+    "f2.reset": "Réinitialiser les scores",
+    "f2.sel": "Travail sélectionné",
+    "f2.work.title": "Chaque cellule est un projet",
+    "f2.work.all": "Voir les 18 projets",
+    "f2.svc.sel": "Services",
+    "f2.svc.title": "Ce que je fais",
+    "f2.cta.title": "Parlons de ton projet"
   };
 
   var tbHtml = {
@@ -225,7 +263,12 @@
       "tb.ab.p1": "I learned design as a trade of impact: <strong>good visuals sell, bad ones create doubt</strong>. My Bachelor of Commerce (University Canada West) taught me to think in results; my years in the field taught me to think in real clients.",
       "tb.ab.p2": "Hubcreate was born from a simple observation: the businesses and organizations I serve deserve the same visual quality as the big brands, <strong>without a big agency's prices or timelines</strong>.",
       "tb.ab.p3": "My mascot carries the same name as the studio: <strong>Hubcreate</strong>. One brand, one person behind it. That's my signature.",
-      "tb.cta.huge": "Let's talk about<br>your project ↗"
+      "tb.cta.huge": "Let's talk about<br>your project ↗",
+      "f2.hero.p2": "<strong>Hubcreate is me.</strong> Not an anonymous agency, not an invisible subcontractor. When you work with Hubcreate, you talk directly to the person who designs, codes and delivers. Based in Vancouver, I work remotely with clients in Canada and Africa. Most of our exchanges happen on WhatsApp, simply and directly.",
+      "f2.stat.1": "Projects delivered<span class=\"dim\">Websites · Logos · Visuals</span>",
+      "f2.stat.2": "Languages<span class=\"dim\">French · English</span>",
+      "f2.stat.3": "Remote<span class=\"dim\">Vancouver → the world</span>",
+      "f2.stat.4": "Person to talk to<span class=\"dim\">Me, from start to finish</span>"
     },
     fr: {
       "tb.hero.lead": "Je suis Hubert. Je ne vends pas des « prestations ». Je construis des marques et des sites que les gens <em>retiennent</em>, pour des entreprises et des organisations qui veulent être prises au sérieux.",
@@ -252,7 +295,12 @@
       "tb.ab.p1": "J'ai appris le design comme un métier d'impact : <strong>un bon visuel fait vendre, un mauvais fait douter</strong>. Mon baccalauréat en commerce (University Canada West) m'a appris à penser en résultats; mes années de terrain, à penser en clients réels.",
       "tb.ab.p2": "Hubcreate est né d'un constat simple : les entreprises et organisations que je sers méritent la même qualité visuelle que les grandes marques, <strong>sans les prix ni les délais d'une grosse agence</strong>.",
       "tb.ab.p3": "Ma mascotte porte le même nom que le studio : <strong>Hubcreate</strong>. Une seule marque, une seule personne derrière. C'est ma signature.",
-      "tb.cta.huge": "Parlons de<br>ton projet ↗"
+      "tb.cta.huge": "Parlons de<br>ton projet ↗",
+      "f2.hero.p2": "<strong>Hubcreate, c'est moi.</strong> Pas une agence anonyme, pas un sous-traitant invisible. Quand tu travailles avec Hubcreate, tu parles directement à la personne qui dessine, qui code et qui livre. Basé à Vancouver, je travaille à distance avec des clients au Canada et en Afrique. La plupart de nos échanges se font sur WhatsApp, simplement et sans détour.",
+      "f2.stat.1": "Projets livrés<span class=\"dim\">Sites · Logos · Visuels</span>",
+      "f2.stat.2": "Langues<span class=\"dim\">Français · English</span>",
+      "f2.stat.3": "À distance<span class=\"dim\">Vancouver → le monde</span>",
+      "f2.stat.4": "Interlocuteur<span class=\"dim\">Moi, du début à la fin</span>"
     }
   };
 
