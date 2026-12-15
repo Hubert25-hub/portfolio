@@ -21,6 +21,7 @@
 <script src="js/nav-glide.js" defer></script>
 <script src="js/chess.js" defer></script>
 <script src="js/sim.js" defer></script>
+<script src="js/quiz.js" defer></script>
 <script>
 /* Visage du site (accueil) : Face 2 si le visiteur l'a choisie
    (localStorage "hubcreate_face"), appliqué avant le premier rendu.
@@ -782,6 +783,89 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
       <p><b>Manrope.</b> <span data-i18n="tb.brand.typeNote">ExtraBold for headings · Regular for text</span></p>
       <div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz · 0123456789</div>
     </div>
+  </div>
+</section>
+
+<!-- QUIZ · Comptabilité et Finance, Face 2 game (js/quiz.js) -->
+<section id="f2-quiz">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>Bonus</b> · <span data-i18n="f2.quiz.label">Quiz</span></span>
+      <h2><span data-i18n="f2.quiz.title">Test your boss reflexes</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="f2.quiz.note">General accounting, corporate finance and economics: test your manager reflexes, one question at a time, with the explanation at every answer.</p></div>
+  </div>
+
+  <div class="quiz-stage">
+
+    <!-- START -->
+    <div class="quiz-panel" id="quizStart">
+      <p class="quiz-cat-label" data-i18n="f2.quiz.catLabel">Pick your field</p>
+      <div class="quiz-cats" id="quizCats">
+        <button type="button" class="quiz-cat" data-cat="mix" aria-pressed="true">
+          <strong data-i18n="f2.quiz.cat.mix">All mixed</strong>
+          <span data-i18n="f2.quiz.cat.mixDesc">Accounting, finance and economics in the same game.</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="compta" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.compta">General accounting</strong>
+          <span data-i18n="f2.quiz.cat.comptaDesc">Balance sheet, debit and credit, depreciation, VAT, chart of accounts…</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="finance" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.finance">Finance</strong>
+          <span data-i18n="f2.quiz.cat.financeDesc">Cash flow, margin, break-even point, ratios, loans…</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="eco" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.eco">Economics &amp; business</strong>
+          <span data-i18n="f2.quiz.cat.ecoDesc">Markets, inflation, GDP, shares, bonds, entrepreneurship…</span>
+        </button>
+      </div>
+      <div class="quiz-start-row">
+        <button type="button" class="quiz-btn quiz-primary" id="quizStartBtn" data-i18n="f2.quiz.start">Start the game</button>
+        <span class="quiz-best" id="quizBest"></span>
+      </div>
+      <div class="quiz-howto">
+        <div><b data-i18n="f2.quiz.how1.t">10 questions</b><span data-i18n="f2.quiz.how1.p">Drawn at random from the chosen category, never the same game twice.</span></div>
+        <div><b data-i18n="f2.quiz.how2.t">20 seconds per question</b><span data-i18n="f2.quiz.how2.p">The faster and more accurate you answer, the more points you score. Streaks of correct answers earn a bonus.</span></div>
+        <div><b data-i18n="f2.quiz.how3.t">Every answer is explained</b><span data-i18n="f2.quiz.how3.p">Right or wrong, you walk away with the key concept behind the question.</span></div>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="quizGame" class="quiz-hidden">
+      <div class="quiz-hud">
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.q">Question</small><b id="quizHudQ">1 / 10</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.score">Score</small><b id="quizHudScore">0</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.streak">Streak</small><b id="quizHudStreak">×0</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.time">Time</small><b id="quizHudTime">20 s</b></div>
+      </div>
+      <div class="quiz-cells" id="quizCells" aria-hidden="true"></div>
+      <div class="quiz-panel">
+        <div class="quiz-timerbar" id="quizTimerbar"><i id="quizTimerfill"></i></div>
+        <span class="quiz-qcat" id="quizQCat">Accounting</span>
+        <p class="quiz-qtext" id="quizQText"></p>
+        <div class="quiz-answers" id="quizAnswers"></div>
+        <div class="quiz-feedback quiz-hidden" id="quizFeedback"></div>
+        <div class="quiz-next-row quiz-hidden" id="quizNextRow">
+          <button type="button" class="quiz-btn quiz-primary" id="quizNextBtn">Next question</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- END -->
+    <div class="quiz-panel quiz-hidden" id="quizEnd">
+      <div class="quiz-final">
+        <div class="quiz-big"><span id="quizFinalNum">0</span> / 10</div>
+        <div class="quiz-stars" id="quizStars" aria-hidden="true"></div>
+        <p class="quiz-verdict" id="quizVerdict"></p>
+        <p class="quiz-detail" id="quizFinalDetail"></p>
+      </div>
+      <div class="quiz-recap" id="quizRecap"></div>
+      <div class="quiz-end-row">
+        <button type="button" class="quiz-btn quiz-primary" id="quizAgainBtn" data-i18n="f2.quiz.again">Play again</button>
+        <button type="button" class="quiz-btn quiz-ghost" id="quizChangeBtn" data-i18n="f2.quiz.change">Change category</button>
+      </div>
+    </div>
+
   </div>
 </section>
 
