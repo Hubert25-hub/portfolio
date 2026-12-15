@@ -59,7 +59,10 @@
   function init() {
     applyLogos();
     syncButtons();
-    var toggles = document.querySelectorAll(".face-switch");
+    /* ".theme-toggle" is not in the current homepage markup; it is
+       bound too so a browser still serving the pre-pill cached
+       homepage gets a working face switch, not a dead button. */
+    var toggles = document.querySelectorAll(".face-switch, .theme-toggle");
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].addEventListener("click", function () {
         setFace(face() === "face2" ? "face1" : "face2");
