@@ -403,3 +403,159 @@ html[data-theme="light"] .brand-aa{color:#101828}
 html[data-theme="light"] .brand-type-meta p{color:#344054}
 html[data-theme="light"] .swatch-chip{border-color:#D8D8CE}
 html[data-theme="light"] .brand-swatches .swatch:nth-child(4) .swatch-chip{border-color:#101828}
+
+/* ============================================================
+   CHESS · Face 1 game section (js/chess.js)
+   The Échecs Hubcreate game as a native of the black face:
+   ink and grey board, white and grey pieces, orange selection,
+   yellow last-move tint, red check. Panels borrow the brand
+   card's #060606 surface and hairline borders. Light-theme
+   overrides sit at the end so the section follows Face 1's
+   own theme choice like every other block.
+   ============================================================ */
+#chess .chess-scorebar{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;
+  border:1px solid var(--line);border-radius:20px;background:#060606;overflow:hidden;
+}
+#chess .chess-score-cell{padding:16px 10px 14px;text-align:center}
+#chess .chess-score-cell .who{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+#chess .chess-score-cell .num{display:block;font-size:28px;font-weight:800;line-height:1.15;color:var(--white)}
+#chess .chess-score-cell.you .num{color:var(--orange)}
+#chess .chess-score-sep{width:1px;background:var(--line)}
+
+#chess .chess-status{
+  margin-top:16px;border-radius:14px;padding:14px 18px;min-height:52px;
+  background:#101828;color:#fff;font-weight:700;font-size:16px;
+  display:flex;align-items:center;gap:10px;
+}
+#chess .chess-status .chess-dot{width:10px;height:10px;border-radius:50%;background:var(--yellow);flex:none}
+#chess .chess-status.win{background:var(--orange);color:#000}
+#chess .chess-status.win .chess-dot{background:#000}
+#chess .chess-status.lose{background:#E5484D;color:#fff}
+#chess .chess-status.draw{background:#39445A;color:#fff}
+#chess .chess-status.thinking .chess-dot{animation:chessPulse .9s ease-in-out infinite alternate}
+@keyframes chessPulse{from{transform:scale(.7);opacity:.5}to{transform:scale(1.25);opacity:1}}
+@media (prefers-reduced-motion: reduce){#chess .chess-status.thinking .chess-dot{animation:none}}
+
+#chess .chess-layout{margin-top:22px;display:flex;gap:28px;align-items:flex-start}
+#chess .chess-board-col{flex:1 1 auto;min-width:0;max-width:660px}
+#chess .chess-side{flex:0 0 320px;width:320px;display:flex;flex-direction:column;gap:18px}
+@media(max-width:920px){
+  #chess .chess-layout{flex-direction:column}
+  #chess .chess-board-col{max-width:560px;width:100%}
+  #chess .chess-side{flex:none;width:100%}
+}
+
+#chess .chess-strip{display:flex;align-items:center;gap:10px;min-height:40px;padding:2px}
+#chess .chess-avatar{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;background:#101828;
+}
+#chess .chess-strip.you .chess-avatar{background:var(--orange);color:#000}
+#chess .chess-name{font-weight:800;font-size:15px;color:var(--white)}
+#chess .chess-caps{margin-left:auto;display:flex;align-items:center;gap:1px;flex-wrap:wrap;justify-content:flex-end;min-height:30px}
+#chess .chess-cp{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif;font-size:21px;line-height:1}
+#chess .chess-cp.w{color:#FAFAF7;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.65)}
+#chess .chess-cp.b{color:#98A2B3;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#chess .chess-lead{font-weight:800;font-size:13px;color:var(--orange);min-width:30px;text-align:right}
+
+#chess .chess-board-frame{background:#060606;border:1px solid var(--line);border-radius:20px;padding:12px}
+#chess .chess-board{
+  display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  border-radius:12px;overflow:hidden;aspect-ratio:1/1;width:100%;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+#chess .chess-board.locked{pointer-events:none}
+#chess .chess-sq{
+  position:relative;border:0;margin:0;padding:0;cursor:pointer;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif;
+  font-size:clamp(25px,8.6vw,50px);line-height:1;background:#49536A;
+}
+#chess .chess-sq.dark{background:#1A2230}
+#chess .chess-sq.last::before{content:"";position:absolute;inset:0;background:rgba(255,179,0,.34);pointer-events:none}
+#chess .chess-sq.selected{box-shadow:inset 0 0 0 4px var(--orange)}
+#chess .chess-sq.check{background:#E5484D !important}
+#chess .chess-pc{position:relative;z-index:1;pointer-events:none}
+#chess .chess-pc.w{color:#FAFAF7;text-shadow:0 0 3px rgba(5,8,14,.85),0 2px 3px rgba(5,8,14,.5)}
+#chess .chess-pc.b{color:#98A2B3;text-shadow:0 0 2px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.5)}
+#chess .chess-hint{position:absolute;z-index:2;width:30%;height:30%;border-radius:50%;background:rgba(255,255,255,.38);pointer-events:none}
+#chess .chess-hint.cap{width:88%;height:88%;background:transparent;border:4px solid rgba(255,255,255,.45)}
+#chess .chess-coord{position:absolute;z-index:2;font-family:"Manrope",sans-serif;font-size:10px;font-weight:800;pointer-events:none;line-height:1}
+#chess .chess-coord.file{right:4px;bottom:3px}
+#chess .chess-coord.rank{left:4px;top:3px}
+#chess .chess-sq.light .chess-coord{color:rgba(8,12,20,.72)}
+#chess .chess-sq.dark .chess-coord{color:rgba(250,250,247,.5)}
+
+#chess .chess-panel{background:#060606;border:1px solid var(--line);border-radius:20px;padding:22px}
+#chess .chess-panel h2{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+#chess .chess-seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:#0B0B0B}
+#chess .chess-seg button{
+  flex:1;border:0;background:transparent;color:var(--grey);cursor:pointer;
+  font:inherit;font-weight:800;font-size:13px;padding:8px 6px;border-radius:999px;min-height:38px;
+  transition:background .2s ease,color .2s ease;
+}
+#chess .chess-seg button:hover{color:#fff}
+#chess .chess-seg button.active{background:#fff;color:#000}
+#chess .chess-seg + .chess-seg{margin-top:10px}
+#chess .chess-seg-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey2);margin:14px 0 7px}
+#chess .chess-seg-label:first-of-type{margin-top:0}
+#chess .chess-btn-row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+#chess .chess-btn{
+  flex:1;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
+  padding:11px 14px;min-height:48px;border:1px solid var(--line);
+  background:transparent;color:var(--white);white-space:nowrap;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+#chess .chess-btn:hover:not(:disabled){border-color:var(--orange);color:var(--orange)}
+#chess .chess-btn.primary{background:var(--orange);border-color:var(--orange);color:#000}
+#chess .chess-btn.primary:hover:not(:disabled){background:var(--yellow);border-color:var(--yellow);color:#000}
+#chess .chess-btn:disabled{opacity:.42;cursor:default}
+#chess .chess-btn:not(:disabled):active{transform:translateY(1px)}
+#chess .chess-btn:focus-visible,#chess .chess-seg button:focus-visible,#chess .chess-sq:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+#chess .chess-moves{
+  max-height:264px;overflow-y:auto;font-size:14.5px;font-weight:600;color:#E8E8E8;
+  display:grid;grid-template-columns:34px 1fr 1fr;row-gap:3px;column-gap:8px;align-content:start;
+}
+#chess .chess-no{color:var(--grey2);font-weight:800}
+#chess .chess-mv{padding:3px 7px;border-radius:7px}
+#chess .chess-mv.cur{background:rgba(255,122,0,.18)}
+#chess .chess-empty{grid-column:1/-1;color:var(--grey);font-weight:600}
+#chess .chess-rules-note{color:var(--grey);font-size:13.5px;font-weight:600;line-height:1.55;margin:0}
+
+/* Promotion picker (fixed, lives inside #face1 next to the section) */
+.chess-modal-veil{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;padding:20px;
+  display:none;align-items:center;justify-content:center;
+}
+.chess-modal-veil.open{display:flex}
+.chess-modal{background:#0B0B0B;color:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center}
+.chess-modal h3{margin:0 0 6px;font-size:20px;font-weight:800}
+.chess-modal p{margin:0 0 16px;color:var(--grey);font-weight:600;font-size:14px}
+.chess-promo-row{display:flex;gap:10px;justify-content:center}
+.chess-promo-row button{
+  width:72px;height:72px;border-radius:16px;cursor:pointer;
+  border:1px solid var(--line);background:#131313;
+  font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif;font-size:44px;line-height:1;
+}
+.chess-promo-row button:hover{border-color:var(--orange)}
+.chess-promo-row .chess-pcw{color:#FAFAF7;text-shadow:0 0 3px rgba(5,8,14,.85),0 2px 3px rgba(5,8,14,.5)}
+.chess-promo-row .chess-pcb{color:#98A2B3;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+/* Chess in Face 1's light theme: same game, Paper-side surfaces. */
+html[data-theme="light"] #chess .chess-scorebar,
+html[data-theme="light"] #chess .chess-board-frame,
+html[data-theme="light"] #chess .chess-panel{background:#fff}
+html[data-theme="light"] #chess .chess-seg{background:#fff}
+html[data-theme="light"] #chess .chess-seg button:hover{color:#101828}
+html[data-theme="light"] #chess .chess-seg button.active{background:#101828;color:#fff}
+html[data-theme="light"] #chess .chess-sq{background:#C7D0DE}
+html[data-theme="light"] #chess .chess-sq.dark{background:#76839A}
+html[data-theme="light"] #chess .chess-pc.b{color:#2B3648;text-shadow:0 1px 2px rgba(255,255,255,.35)}
+html[data-theme="light"] #chess .chess-cp.b{color:#2B3648;text-shadow:none}
+html[data-theme="light"] #chess .chess-moves{color:#1D2939}
+html[data-theme="light"] .chess-modal{background:#fff;color:#101828}
+html[data-theme="light"] .chess-promo-row button{background:#FAFAF7}
+html[data-theme="light"] .chess-promo-row .chess-pcb{color:#2B3648}
