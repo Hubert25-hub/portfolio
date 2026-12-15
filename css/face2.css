@@ -243,7 +243,12 @@ html[data-face="face2"] body{background:#FAFAF7}
 #face2 footer .coords .dim{color:var(--grey);font-weight:500}
 
 @media (max-width:900px){
-  #face2 nav.main{display:none}
+  /* Nav stays visible on tablet/phone: it wraps onto its own row
+     under the top bar (same behaviour as Face 1's .topnav), set in
+     Face 2's label style — small, letterspaced, hairline above.
+     The glide bar re-anchors under the active link as usual. */
+  #face2 nav.main{order:3;flex:1 1 100%;margin:2px 0 0;flex-wrap:wrap;gap:2px 24px;padding-top:12px;border-top:var(--hair-soft)}
+  #face2 nav.main a{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:10px 0}
   #face2 header{gap:14px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
   #face2 header .logo img{height:32px}
   #face2 .pill span{padding:7px 11px}
