@@ -241,7 +241,17 @@
     "games.quiz.name": "Accounting and finance quiz",
     "games.quiz.pitch": "Ten questions on accounting, finance and economics, with the explanation behind every answer.",
     "games.snake.name": "Snake",
-    "games.snake.pitch": "Eat, grow, speed up, and never bite your own tail. The arcade classic."
+    "games.snake.pitch": "Eat, grow, speed up, and never bite your own tail. The arcade classic.",
+    "sg.eyebrow": "The game room",
+    "sg.note": "Every Hubcreate game lives here now, on one page. Pick one, play it on the spot, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.",
+    "sg.pick": "Pick your game",
+    "sg.pitch.chess": "The full game against Hubcreate, three levels, from the first move to mate.",
+    "sg.pitch.ttt": "You play X, Hubcreate plays O, and the hardest level never loses.",
+    "sg.ttt.label": "Tic tac toe",
+    "sg.ttt.title": "The classic, X against O",
+    "sg.ttt.note": "The first Hubcreate game, the one that opened the room. Three in a row wins the round.",
+    "sg.ttt.invite": "The classic that started it all.",
+    "sg.ttt.inviteSub": "You play X. Hubcreate plays O."
   };
 
   var fr = {
@@ -476,7 +486,17 @@
     "games.quiz.name": "Quiz comptabilité et finance",
     "games.quiz.pitch": "Dix questions de comptabilité, de finance et d'économie, avec l'explication derrière chaque réponse.",
     "games.snake.name": "Snake",
-    "games.snake.pitch": "Mange, grandis, accélère, et ne te mords jamais la queue. Le classique de l'arcade."
+    "games.snake.pitch": "Mange, grandis, accélère, et ne te mords jamais la queue. Le classique de l'arcade.",
+    "sg.eyebrow": "La salle de jeux",
+    "sg.note": "Tous les jeux Hubcreate vivent ici maintenant, sur une seule page. Choisis-en un, joue sur place, et découvre comment Hubcreate réfléchit : stratégie, chiffres et réflexes.",
+    "sg.pick": "Choisis ton jeu",
+    "sg.pitch.chess": "La partie complète contre Hubcreate, trois niveaux, du premier coup au mat.",
+    "sg.pitch.ttt": "Tu joues les X, Hubcreate joue les O, et le niveau le plus dur ne perd jamais.",
+    "sg.ttt.label": "Morpion",
+    "sg.ttt.title": "Le classique, X contre O",
+    "sg.ttt.note": "Le premier jeu Hubcreate, celui qui a ouvert la salle. Trois symboles alignés et la manche est gagnée.",
+    "sg.ttt.invite": "Le classique, celui par qui tout a commencé.",
+    "sg.ttt.inviteSub": "Tu joues les X, Hubcreate joue les O."
   };
 
   var tbHtml = {

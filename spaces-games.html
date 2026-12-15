@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-face="face2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaces Games · Hubcreate</title>
+<meta name="description" content="Spaces Games, the Hubcreate game room: chess, a business simulation, tic tac toe, an accounting and finance quiz and Snake, all playable on one page. La salle de jeux Hubcreate : échecs, simulation d'entreprise, morpion, quiz comptabilité et finance et Snake, tous jouables sur une seule page.">
+<link rel="icon" href="image/hubcreate_bluenavy.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="css/tobias.css" rel="stylesheet">
+<link href="css/face2.css" rel="stylesheet">
+<link href="css/chat.css" rel="stylesheet">
+<link href="css/spaces-games.css" rel="stylesheet">
+<script src="js/lang.js" defer></script>
+<script src="js/tobias-lang.js" defer></script>
+<script src="js/nav-glide.js" defer></script>
+<script src="js/chess.js" defer></script>
+<script src="js/sim.js" defer></script>
+<script src="js/morpion.js" defer></script>
+<script src="js/quiz.js" defer></script>
+<script src="js/snake.js" defer></script>
+</head>
+<body class="page-spaces-games">
+
+<!-- ============================================================
+     SPACES GAMES · the games' own page.
+     One light "board" page (the Face 2 language, css/face2.css):
+     header, an index of the games, then every game playable on
+     the page itself. Chess and the business simulation sit in
+     their native dark Face 1 bands (css/tobias.css). No face
+     pill here: this page has one design of its own.
+     ============================================================ -->
+<div id="face2">
+
+<header class="pad">
+  <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+  <nav class="main" aria-label="Main navigation" data-glide-gap="8">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+    <a href="spaces-games.html" class="nav-games" aria-current="page">Spaces Games</a>
+  </nav>
+  <div class="head-right">
+    <div class="pill" role="radiogroup" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en" aria-checked="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-checked="false">FR</button>
+    </div>
+    <a class="btn" href="Portfolio.html#projectForm" data-i18n="tb.nav.cta">Work with me</a>
+  </div>
+</header>
+
+<!-- PAGE HEAD + INDEX -->
+<div class="sg-hero pad">
+  <span class="label"><b>Hubcreate</b> · <span data-i18n="sg.eyebrow">The game room</span></span>
+  <h1 class="sg-title"><span data-i18n="games.title2">Spaces games</span><span class="per">.</span></h1>
+  <p class="sg-note" data-i18n="sg.note">Every Hubcreate game lives here now, on one page. Pick one, play it on the spot, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.</p>
+  <div class="sg-pick"><span class="label"><b data-i18n="sg.pick">Pick your game</b></span></div>
+  <div class="sg-grid">
+    <a class="sg-card" href="#sg-chess">
+      <div class="sg-glyph" aria-hidden="true">♞</div>
+      <h3 data-i18n="games.chess.name">Chess</h3>
+      <p data-i18n="sg.pitch.chess">The full game against Hubcreate, three levels, from the first move to mate.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="sg-card" href="#sim">
+      <div class="sg-glyph" aria-hidden="true"><svg class="sg-svg" viewBox="0 0 24 24"><rect x="3" y="13" width="4.5" height="8" rx="1"/><rect x="9.75" y="9" width="4.5" height="12" rx="1"/><rect x="16.5" y="4" width="4.5" height="17" rx="1"/></svg></div>
+      <h3 data-i18n="games.sim.name">My little business</h3>
+      <p data-i18n="games.sim.pitch">Twelve months to run your own shop: prices, stock, team, advertising, and a balance sheet that tells the truth.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="sg-card" href="#sg-ttt">
+      <div class="sg-glyph" aria-hidden="true"><span class="sg-xo"><span class="sg-x">X</span><span class="sg-o">O</span></span></div>
+      <h3 data-i18n="games.ttt.name">Tic tac toe</h3>
+      <p data-i18n="sg.pitch.ttt">You play X, Hubcreate plays O, and the hardest level never loses.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="sg-card" href="#f2-quiz">
+      <div class="sg-glyph" aria-hidden="true"><span class="sg-q">?</span></div>
+      <h3 data-i18n="games.quiz.name">Accounting and finance quiz</h3>
+      <p data-i18n="games.quiz.pitch">Ten questions on accounting, finance and economics, with the explanation behind every answer.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="sg-card" href="#f2-snake">
+      <div class="sg-glyph" aria-hidden="true"><svg class="sg-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
+      <h3 data-i18n="games.snake.name">Snake</h3>
+      <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</div>
+
+<!-- CHESS · Face 1 game in its dark band (js/chess.js) -->
+<section class="sg-dark" id="sg-chess">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label" data-i18n="tb.chess.label">Bonus · Chess</div>
+        <h2 class="sec-title" data-i18n-html="tb.chess.title">Your<br>move.</h2>
+      </div>
+    </div>
+<div id="chess">
+
+          <div class="chess-scorebar" aria-live="polite">
+            <div class="chess-score-cell you"><span class="who" data-i18n="tb.chess.you">You</span><span class="num" id="chessScoreYou">0</span></div>
+            <div class="chess-score-sep"></div>
+            <div class="chess-score-cell"><span class="who" data-i18n="tb.chess.draws">Draws</span><span class="num" id="chessScoreDraw">0</span></div>
+            <div class="chess-score-sep"></div>
+            <div class="chess-score-cell"><span class="who">Hubcreate</span><span class="num" id="chessScoreAi">0</span></div>
+          </div>
+
+          <div class="chess-status" id="chessStatus"><span class="chess-dot"></span><span id="chessStatusText"></span></div>
+
+          <div class="chess-layout">
+            <div class="chess-board-col">
+              <div class="chess-strip" id="chessStripTop">
+                <div class="chess-avatar" id="chessAvatarTop">H</div>
+                <div class="chess-name" id="chessNameTop">Hubcreate</div>
+                <div class="chess-caps" id="chessCapsTop"></div>
+                <div class="chess-lead" id="chessLeadTop"></div>
+              </div>
+              <div class="chess-board-frame">
+                <div class="chess-board" id="chessBoard" role="grid" aria-label="Chessboard"></div>
+              </div>
+              <div class="chess-strip you" id="chessStripBottom">
+                <div class="chess-avatar" id="chessAvatarBottom">Y</div>
+                <div class="chess-name" id="chessNameBottom">You</div>
+                <div class="chess-caps" id="chessCapsBottom"></div>
+                <div class="chess-lead" id="chessLeadBottom"></div>
+              </div>
+              <p class="chess-rules-note chess-hero-note" data-i18n="tb.chess.howText">Tap one of your pieces to see its possible moves, then tap the destination square. A king in check turns red. When a pawn reaches the far end, you choose its promotion.</p>
+            </div>
+
+            <aside class="chess-side">
+              <div class="chess-panel">
+                <h2 data-i18n="tb.chess.settings">The game</h2>
+                <div class="chess-seg-label" data-i18n="tb.chess.levelLabel">Hubcreate's level</div>
+                <div class="chess-seg" id="chessSegLevel" role="group">
+                  <button type="button" data-level="0" data-i18n="tb.chess.easy">Easy</button>
+                  <button type="button" data-level="1" class="active" data-i18n="tb.chess.normal">Normal</button>
+                  <button type="button" data-level="2" data-i18n="tb.chess.hard">Hard</button>
+                </div>
+                <div class="chess-seg-label" data-i18n="tb.chess.sideLabel">You play</div>
+                <div class="chess-seg" id="chessSegSide" role="group">
+                  <button type="button" data-side="w" class="active" data-i18n="tb.chess.whites">White</button>
+                  <button type="button" data-side="b" data-i18n="tb.chess.blacks">Black</button>
+                </div>
+                <div class="chess-btn-row">
+                  <button type="button" class="chess-btn primary" id="chessBtnNew" data-i18n="tb.chess.newGame">New game</button>
+                </div>
+                <div class="chess-btn-row">
+                  <button type="button" class="chess-btn" id="chessBtnUndo" data-i18n="tb.chess.undo">Undo</button>
+                  <button type="button" class="chess-btn" id="chessBtnResign" data-i18n="tb.chess.resign">Resign</button>
+                </div>
+              </div>
+              <div class="chess-panel">
+                <h2 data-i18n="tb.chess.movesTitle">Moves played</h2>
+                <div class="chess-moves" id="chessMoves"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+  </div>
+</section>
+
+<div class="chess-modal-veil" id="chessPromoVeil">
+    <div class="chess-modal" role="dialog" aria-modal="true" aria-labelledby="chessPromoTitle">
+      <h3 id="chessPromoTitle" data-i18n="tb.chess.promoTitle">Promotion</h3>
+      <p data-i18n="tb.chess.promoText">Choose what your pawn becomes.</p>
+      <div class="chess-promo-row" id="chessPromoRow"></div>
+    </div>
+  </div>
+
+<!-- SIMULATION · Ma petite entreprise (js/sim.js) -->
+<section id="sim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-label" data-i18n="tb.sim.label">Bonus · Simulation</div>
+          <h2 class="sec-title" data-i18n-html="tb.sim.title">Run your<br>business.</h2>
+        </div>
+        <p class="sec-note" data-i18n="tb.sim.note">A small management game, on the house: twelve months, one business, your calls on price, stock, team and advertising, and a balance sheet that tells the truth at the end.</p>
+      </div>
+
+      <div class="sim-root">
+
+        <!-- SETUP -->
+        <div id="simSetup">
+          <div class="sim-brand">
+            <h1>Ma petite <span class="accent">entreprise</span></h1>
+            <p data-i18n="tb.sim.setupLead">The management game: for 12 months, you set the prices and run the stock, the team, the advertising and the bank. At year end, your balance sheet says whether you are a real boss… or bankrupt.</p>
+          </div>
+          <div class="sim-panel" style="margin-top:18px">
+            <h2 data-i18n="tb.sim.step1">1 · Choose your business</h2>
+            <p class="sim-sub" data-i18n-html="tb.sim.setupSub">Every business has its own costs, customers and traps. Starting cash is <b class="sim-mono">$12,000</b>.</p>
+            <div class="sim-biz-grid" id="simBizGrid"></div>
+            <div class="sim-field" style="max-width:420px">
+              <label for="simBizName" data-i18n="tb.sim.nameLabel">2 · Your business name</label>
+              <input type="text" id="simBizName" maxlength="34" value="Hubert's Café" />
+            </div>
+            <div style="margin-top:20px; max-width:420px">
+              <button class="sim-btn sim-btn-primary" id="simStartBtn" data-i18n="tb.sim.startBtn">Open my business →</button>
+            </div>
+            <div class="sim-tip" style="margin-top:18px" data-i18n-html="tb.sim.setupTip"><b class="sim-t">The accounting principle:</b> your business is worth what it owns (cash + inventory) minus what it owes (the loan). That is <b>equity</b>: your final score.</div>
+          </div>
+        </div>
+
+        <!-- GAME -->
+        <div id="simGame" class="sim-hidden">
+          <div class="sim-topbar">
+            <div class="sim-brand">
+              <h1 id="simGameTitle">My business</h1>
+              <p id="simGameSub"></p>
+            </div>
+            <div class="sim-monthbox">
+              <div class="m-label" data-i18n="tb.sim.yearLabel">Fiscal year · 12 months</div>
+              <div class="m-value" id="simMonthLabel">January</div>
+            </div>
+          </div>
+          <div class="sim-year-progress" id="simYearProgress"></div>
+
+          <div class="sim-kpis" id="simKpis"></div>
+
+          <div id="simEventSlot"></div>
+
+          <div class="sim-layout">
+            <!-- Decisions -->
+            <div class="sim-panel" id="simDecisionPanel">
+              <h2 data-i18n="tb.sim.decisions">Your calls this month</h2>
+              <p class="sim-sub" data-i18n="tb.sim.decisionsSub">Adjust, check the forecast on the right, then launch the month. Customers react to price, advertising and your reputation.</p>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.priceLabel">💲 Selling price</span><span class="c-value" id="simPriceVal"></span></div>
+                <p class="c-help" id="simPriceHelp"></p>
+                <input type="range" id="simPriceRange" />
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.orderLabel">📦 Order inventory</span><span class="c-value" id="simOrderCostVal"></span></div>
+                <p class="c-help" id="simOrderHelp"></p>
+                <div class="sim-stepper">
+                  <button id="simOrderMinus" aria-label="Order less">−</button>
+                  <span class="s-value" id="simOrderVal">0</span>
+                  <button id="simOrderPlus" aria-label="Order more">+</button>
+                </div>
+                <div class="sim-quickrow" id="simOrderQuick"></div>
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.pubLabel">📣 Advertising budget</span><span class="c-value" id="simPubVal"></span></div>
+                <p class="c-help" data-i18n="tb.sim.pubHelp">Advertising brings customers in, but every dollar counts double early on: returns taper off after that.</p>
+                <input type="range" id="simPubRange" min="0" max="2000" step="50" value="0" />
+              </div>
+
+              <div class="sim-control">
+                <div class="sim-control-head"><span class="c-label" data-i18n="tb.sim.staffLabel">👥 Team (you included)</span><span class="c-value" id="simStaffCostVal"></span></div>
+                <p class="c-help" id="simStaffHelp"></p>
+                <div class="sim-stepper">
+                  <button id="simStaffMinus" aria-label="Shrink the team">−</button>
+                  <span class="s-value" id="simStaffVal">2</span>
+                  <button id="simStaffPlus" aria-label="Hire">+</button>
+                </div>
+              </div>
+
+              <div style="margin-top:18px">
+                <button class="sim-btn sim-btn-primary" id="simLaunchBtn">▶ Launch the month</button>
+              </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="sim-stack">
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.forecastTitle">🔮 This month's forecast</h3>
+                <div id="simForecast"></div>
+                <div id="simForecastAlert"></div>
+              </div>
+
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.bankTitle">🏦 Bank</h3>
+                <p class="sim-sub" style="margin-bottom:8px" data-i18n-html="tb.sim.bankSub">Max loan <b class="sim-mono">$15,000</b> · interest <b class="sim-mono">1.2%/month</b> on the balance. Overdraft tolerated down to <b class="sim-mono">−$2,000</b>; past that, it is bankruptcy.</p>
+                <div class="sim-kv"><span class="k" data-i18n="tb.sim.loanCurrent">Current loan</span><span class="v" id="simLoanVal">0 $</span></div>
+                <div class="sim-quickrow">
+                  <button class="sim-chip" data-sim-loan="1000" data-i18n="tb.sim.borrow1">Borrow $1,000</button>
+                  <button class="sim-chip" data-sim-loan="5000" data-i18n="tb.sim.borrow5">Borrow $5,000</button>
+                  <button class="sim-chip" data-sim-loan="-1000" data-i18n="tb.sim.repay1">Repay $1,000</button>
+                  <button class="sim-chip" data-sim-loan="-5000" data-i18n="tb.sim.repay5">Repay $5,000</button>
+                </div>
+                <div id="simLoanMsg"></div>
+              </div>
+
+              <div class="sim-panel">
+                <h3 data-i18n="tb.sim.bilanTitle">📒 Simplified balance sheet</h3>
+                <div id="simBilan"></div>
+              </div>
+
+              <div class="sim-tip" id="simTipBox"></div>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="sim-panel sim-hidden" id="simResultPanel" style="margin-top:16px"></div>
+
+          <!-- Chart + history -->
+          <div class="sim-panel" style="margin-top:16px">
+            <h2 data-i18n="tb.sim.chartTitle">📈 Cash &amp; equity</h2>
+            <p class="sim-sub" data-i18n="tb.sim.chartSub">Your business, month after month.</p>
+            <div id="simChart"></div>
+          </div>
+          <div class="sim-panel" style="margin-top:16px">
+            <h2 data-i18n="tb.sim.historyTitle">🧾 Month by month history</h2>
+            <div class="sim-history-wrap"><table class="sim-history" id="simHistoryTable">
+              <thead><tr><th data-i18n="tb.sim.histMonth">Month</th><th data-i18n="tb.sim.histUnits">Units sold</th><th data-i18n="tb.sim.histRevenue">Revenue</th><th data-i18n="tb.sim.histNet">Net result</th><th data-i18n="tb.sim.histCash">Cash</th><th data-i18n="tb.sim.histEquity">Equity</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <!-- END -->
+        <div id="simEndScreen" class="sim-hidden">
+          <div class="sim-panel sim-end-screen">
+            <div id="simEndEmoji" style="font-size:3rem">🏆</div>
+            <div class="sim-grade" id="simEndTitle">Year in review</div>
+            <div class="sim-stars" id="simEndStars"></div>
+            <p id="simEndText" style="max-width:56ch;margin:10px auto"></p>
+            <div id="simEndStats" style="max-width:520px;margin:16px auto;text-align:left"></div>
+            <button class="sim-btn sim-btn-primary" id="simReplayBtn" style="max-width:340px;margin:10px auto 0" data-i18n="tb.sim.replayBtn">↻ Play again with another business</button>
+          </div>
+        </div>
+
+        <p class="sim-note" data-i18n="tb.sim.footerNote">A teaching simulation: the numbers are simplified to build management reflexes: pricing, margin, inventory, cash.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- MORPION · tic-tac-toe (js/morpion.js) -->
+<section id="sg-ttt">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>Bonus</b> · <span data-i18n="sg.ttt.label">Tic tac toe</span></span>
+      <h2><span data-i18n="sg.ttt.title">The classic, X against O</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="sg.ttt.note">The first Hubcreate game, the one that opened the room. Three in a row wins the round.</p></div>
+  </div>
+  <div class="sg-board-wrap">
+<div class="board-card">
+      <p class="board-invite"><span data-i18n="sg.ttt.invite">The classic that started it all.</span><span class="dim" data-i18n="sg.ttt.inviteSub">You play X. Hubcreate plays O.</span></p>
+      <div class="board" id="f2Board">
+        <div class="vline" style="left:33.333%"></div>
+        <div class="vline" style="left:66.666%"></div>
+        <div class="hline" style="top:33.333%"></div>
+        <div class="hline" style="top:66.666%"></div>
+        <div class="cells" id="f2Cells"></div>
+        <div id="f2Winline"></div>
+      </div>
+      <div class="scorebar">
+        <div class="score"><div class="who"><span data-i18n="f2.you">You</span> <span class="dim">(x)</span></div><div class="num" id="f2ScoreX">1</div></div>
+        <div class="score"><div class="who" data-i18n="f2.tie">Tie</div><div class="num" id="f2ScoreT">0</div></div>
+        <div class="score"><div class="who">Hubcreate <span class="dim">(o)</span></div><div class="num" id="f2ScoreO">0</div></div>
+        <div class="mascot-ring"><div class="in" role="img" aria-label="Hubcreate mascot"></div></div>
+      </div>
+      <div class="diff-row" role="radiogroup" aria-label="Game difficulty">
+        <button type="button" class="diff-btn" data-diff="easy" data-i18n="f2.diff.easy">Easy</button>
+        <button type="button" class="diff-btn active" data-diff="normal" data-i18n="f2.diff.normal">Normal</button>
+        <button type="button" class="diff-btn" data-diff="hard" data-i18n="f2.diff.hard">Unbeatable</button>
+      </div>
+      <div class="board-actions">
+        <span id="f2Status">You won this round. Nicely played.</span>
+        <button class="btn" id="f2Again" type="button" data-i18n="f2.again">Play a new round</button>
+        <button class="btn-reset" id="f2Reset" type="button" data-i18n="f2.reset">Reset scores</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="f2-quiz">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>Bonus</b> · <span data-i18n="f2.quiz.label">Quiz</span></span>
+      <h2><span data-i18n="f2.quiz.title">Test your boss reflexes</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="f2.quiz.note">General accounting, corporate finance and economics: test your manager reflexes, one question at a time, with the explanation at every answer.</p></div>
+  </div>
+
+  <div class="quiz-stage">
+
+    <!-- START -->
+    <div class="quiz-panel" id="quizStart">
+      <p class="quiz-cat-label" data-i18n="f2.quiz.catLabel">Pick your field</p>
+      <div class="quiz-cats" id="quizCats">
+        <button type="button" class="quiz-cat" data-cat="mix" aria-pressed="true">
+          <strong data-i18n="f2.quiz.cat.mix">All mixed</strong>
+          <span data-i18n="f2.quiz.cat.mixDesc">Accounting, finance and economics in the same game.</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="compta" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.compta">General accounting</strong>
+          <span data-i18n="f2.quiz.cat.comptaDesc">Balance sheet, debit and credit, depreciation, VAT, chart of accounts…</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="finance" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.finance">Finance</strong>
+          <span data-i18n="f2.quiz.cat.financeDesc">Cash flow, margin, break-even point, ratios, loans…</span>
+        </button>
+        <button type="button" class="quiz-cat" data-cat="eco" aria-pressed="false">
+          <strong data-i18n="f2.quiz.cat.eco">Economics &amp; business</strong>
+          <span data-i18n="f2.quiz.cat.ecoDesc">Markets, inflation, GDP, shares, bonds, entrepreneurship…</span>
+        </button>
+      </div>
+      <div class="quiz-start-row">
+        <button type="button" class="quiz-btn quiz-primary" id="quizStartBtn" data-i18n="f2.quiz.start">Start the game</button>
+        <span class="quiz-best" id="quizBest"></span>
+      </div>
+      <div class="quiz-howto">
+        <div><b data-i18n="f2.quiz.how1.t">10 questions</b><span data-i18n="f2.quiz.how1.p">Drawn at random from the chosen category, never the same game twice.</span></div>
+        <div><b data-i18n="f2.quiz.how2.t">20 seconds per question</b><span data-i18n="f2.quiz.how2.p">The faster and more accurate you answer, the more points you score. Streaks of correct answers earn a bonus.</span></div>
+        <div><b data-i18n="f2.quiz.how3.t">Every answer is explained</b><span data-i18n="f2.quiz.how3.p">Right or wrong, you walk away with the key concept behind the question.</span></div>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="quizGame" class="quiz-hidden">
+      <div class="quiz-hud">
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.q">Question</small><b id="quizHudQ">1 / 10</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.score">Score</small><b id="quizHudScore">0</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.streak">Streak</small><b id="quizHudStreak">×0</b></div>
+        <div class="quiz-stat"><small data-i18n="f2.quiz.hud.time">Time</small><b id="quizHudTime">20 s</b></div>
+      </div>
+      <div class="quiz-cells" id="quizCells" aria-hidden="true"></div>
+      <div class="quiz-panel">
+        <div class="quiz-timerbar" id="quizTimerbar"><i id="quizTimerfill"></i></div>
+        <span class="quiz-qcat" id="quizQCat">Accounting</span>
+        <p class="quiz-qtext" id="quizQText"></p>
+        <div class="quiz-answers" id="quizAnswers"></div>
+        <div class="quiz-feedback quiz-hidden" id="quizFeedback"></div>
+        <div class="quiz-next-row quiz-hidden" id="quizNextRow">
+          <button type="button" class="quiz-btn quiz-primary" id="quizNextBtn">Next question</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- END -->
+    <div class="quiz-panel quiz-hidden" id="quizEnd">
+      <div class="quiz-final">
+        <div class="quiz-big"><span id="quizFinalNum">0</span> / 10</div>
+        <div class="quiz-stars" id="quizStars" aria-hidden="true"></div>
+        <p class="quiz-verdict" id="quizVerdict"></p>
+        <p class="quiz-detail" id="quizFinalDetail"></p>
+      </div>
+      <div class="quiz-recap" id="quizRecap"></div>
+      <div class="quiz-end-row">
+        <button type="button" class="quiz-btn quiz-primary" id="quizAgainBtn" data-i18n="f2.quiz.again">Play again</button>
+        <button type="button" class="quiz-btn quiz-ghost" id="quizChangeBtn" data-i18n="f2.quiz.change">Change category</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="f2-snake">
+  <div class="sec-head">
+    <div class="l">
+      <span class="label"><b>Bonus</b> · <span data-i18n="f2.snake.label">Snake</span></span>
+      <h2><span data-i18n="f2.snake.title">The classic that never forgives</span><span class="per">.</span></h2>
+    </div>
+    <div class="r"><p data-i18n="f2.snake.note">Eat, grow, speed up, and whatever happens, never bite your own tail. The arcade classic, Hubcreate style.</p></div>
+  </div>
+
+  <div class="snake-stage">
+    <div class="snake-panel">
+      <div class="snake-scorebar">
+        <div class="snake-stat"><small data-i18n="f2.snake.score">Score</small><b id="snakeScore">0</b></div>
+        <div class="snake-stat"><small data-i18n="f2.snake.best">Best</small><b id="snakeBest">0</b></div>
+        <div class="snake-stat"><small data-i18n="f2.snake.length">Length</small><b id="snakeLen">3</b></div>
+      </div>
+
+      <div class="snake-frame">
+        <canvas id="snakeCanvas" width="420" height="420" aria-label="Snake game board"></canvas>
+        <div class="snake-overlay" id="snakeOverlay">
+          <p class="snake-ov-big" id="snakeOvTitle">Ready?</p>
+          <p class="snake-ov-stars" id="snakeOvStars" hidden></p>
+          <p class="snake-ov-sub" id="snakeOvSub"></p>
+          <button type="button" class="snake-btn" id="snakeOvBtn">Play</button>
+        </div>
+      </div>
+
+      <div class="snake-controls">
+        <div class="snake-speed" role="group" aria-label="Speed">
+          <button type="button" class="snake-speed-btn" data-speed="slow" aria-pressed="false" data-i18n="f2.snake.slow">Slow</button>
+          <button type="button" class="snake-speed-btn" data-speed="normal" aria-pressed="true" data-i18n="f2.snake.normal">Normal</button>
+          <button type="button" class="snake-speed-btn" data-speed="fast" aria-pressed="false" data-i18n="f2.snake.fast">Fast</button>
+        </div>
+        <div class="snake-actions">
+          <button type="button" class="snake-icon-btn" id="snakePauseBtn"><span id="snakePauseLabel">Pause</span></button>
+          <button type="button" class="snake-icon-btn" id="snakeSoundBtn" aria-pressed="true">🔊</button>
+        </div>
+      </div>
+
+      <div class="snake-dpad">
+        <button type="button" class="snake-dp up" data-dir="up" aria-label="Up">▲</button>
+        <button type="button" class="snake-dp left" data-dir="left" aria-label="Left">◀</button>
+        <button type="button" class="snake-dp mid" id="snakeDpadPlay" aria-label="Play or pause">▶</button>
+        <button type="button" class="snake-dp right" data-dir="right" aria-label="Right">▶</button>
+        <button type="button" class="snake-dp down" data-dir="down" aria-label="Down">▼</button>
+      </div>
+
+      <div class="snake-howto">
+        <div><b data-i18n="f2.snake.how1.t">Keyboard or touch</b><span data-i18n="f2.snake.how1.p">Arrow keys or WASD steer the snake, Space pauses. On mobile, swipe the board or use the arrows below.</span></div>
+        <div><b data-i18n="f2.snake.how2.t">Apple: +10 points</b><span data-i18n="f2.snake.how2.p">Every apple makes you longer and a little faster.</span></div>
+        <div><b data-i18n="f2.snake.how3.t">Golden apple: +50 points</b><span data-i18n="f2.snake.how3.p">It appears every five apples and vanishes fast. Catch it in time.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="f2-contact">
+  <span class="label"><b>03</b> · <span data-i18n="nav.contact">Contact</span></span>
+  <h2><span data-i18n="f2.cta.title">Let's talk about your project</span><span class="per">.</span></h2>
+  <p data-i18n="tb.cta.sub">One message is enough. Tell me what you want to build; I'll reply with an honest opinion and a clear quote, in French or in English, as you prefer.</p>
+  <div class="cta-row">
+    <a class="btn grad" href="https://wa.me/17789521823" target="_blank" rel="noopener" data-i18n="tb.cta.wa">WhatsApp</a>
+    <a class="btn ghost" href="Portfolio.html#projectForm" data-i18n="tb.cta.form">The project form</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a class="logo logo-link" href="index.html" aria-label="Hubcreate · Home"><img class="f2-logo" src="image/hubcreate_horizontal_yellow.svg" alt="Hubcreate logo"></a>
+    <div class="copy" data-i18n="footer.rights">&copy; 2026 Hubcreate. All rights reserved.</div>
+  </div>
+  <nav>
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="Portfolio.html" data-i18n="nav.portfolio">Projects</a>
+    <a href="Aboutme.html" data-i18n="nav.about">About me</a>
+    <a href="spaces-games.html">Spaces Games</a>
+    <a href="https://www.tiktok.com/@hubcreate3" target="_blank" rel="noopener">TikTok</a>
+    <a href="#f2-contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="coords">
+    <a href="https://wa.me/17789521823" target="_blank" rel="noopener">+1 778 952 1823</a><br>
+    <a href="mailto:hubertdjobokou3@gmail.com">hubertdjobokou3@gmail.com</a><br>
+    <span class="dim">Vancouver, Canada</span>
+  </div>
+</footer>
+
+</div><!-- /#face2 -->
+
+<script src="js/chat.js" defer></script>
+<div class="hub-dock" id="hubDock">
+  <a class="whatsapp-float" href="https://wa.me/17789521823" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-55.7-5.7-9.8 5.7-9.1 16.3-30.4 3-6.1 1.5-11.4-1.4-14.2-2.8-2.8-12.5-30.1-17-40.9-4.5-10.8-9-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68e6baea63b941b48ab3369f305f2371"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

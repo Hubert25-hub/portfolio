@@ -23,7 +23,6 @@
 <script src="js/sim.js" defer></script>
 <script src="js/quiz.js" defer></script>
 <script src="js/snake.js" defer></script>
-<script src="js/games-hub.js" defer></script>
 <script>
 /* Visage du site (accueil) : Face 2 si le visiteur l'a choisie
    (localStorage "hubcreate_face"), appliqué avant le premier rendu.
@@ -537,66 +536,6 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
     </div>
   </div>
 
-  <!-- GAMES HUB · Spaces Games (js/games-hub.js) -->
-  <section id="games1">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="sec-label" data-i18n="games.label">Zero boredom</div>
-          <h2 class="sec-title" data-i18n-html="games.title">Spaces<br>games.</h2>
-        </div>
-        <p class="sec-note" data-i18n="games.note">Games live on this page, spread over both faces. Pick one, play it right here, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.</p>
-      </div>
-      <div class="gh-grid">
-        <article class="gh-card">
-          <div class="gh-glyph" aria-hidden="true">♞</div>
-          <h3 data-i18n="games.chess.name">Chess</h3>
-          <p data-i18n="games.chess.pitch">The full game against Hubcreate, three levels, waiting for you in the hero of Face 1.</p>
-          <div class="gh-foot">
-            <span class="gh-tag" data-i18n="games.tag.f1hero">Face 1 · In the hero</span>
-            <button type="button" class="gh-play" data-gh-face="face1" data-gh-target="#chess"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="gh-card">
-          <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><rect x="3" y="13" width="4.5" height="8" rx="1"/><rect x="9.75" y="9" width="4.5" height="12" rx="1"/><rect x="16.5" y="4" width="4.5" height="17" rx="1"/></svg></div>
-          <h3 data-i18n="games.sim.name">My little business</h3>
-          <p data-i18n="games.sim.pitch">Twelve months to run your own shop: prices, stock, team, advertising, and a balance sheet that tells the truth.</p>
-          <div class="gh-foot">
-            <span class="gh-tag" data-i18n="games.tag.f1">Face 1</span>
-            <button type="button" class="gh-play" data-gh-face="face1" data-gh-target="#sim"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="gh-card">
-          <div class="gh-glyph" aria-hidden="true"><span class="gh-xo"><span class="gh-x">X</span><span class="gh-o">O</span></span></div>
-          <h3 data-i18n="games.ttt.name">Tic tac toe</h3>
-          <p data-i18n="games.ttt.pitch">The classic, in the hero of Face 2. You play X, Hubcreate plays O, and the hardest level never loses.</p>
-          <div class="gh-foot">
-            <span class="gh-tag" data-i18n="games.tag.f2hero">Face 2 · In the hero</span>
-            <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2Board"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="gh-card">
-          <div class="gh-glyph" aria-hidden="true"><span class="gh-q">?</span></div>
-          <h3 data-i18n="games.quiz.name">Accounting and finance quiz</h3>
-          <p data-i18n="games.quiz.pitch">Ten questions on accounting, finance and economics, with the explanation behind every answer.</p>
-          <div class="gh-foot">
-            <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
-            <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-quiz"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </article>
-        <article class="gh-card">
-          <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
-          <h3 data-i18n="games.snake.name">Snake</h3>
-          <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
-          <div class="gh-foot">
-            <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
-            <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-snake"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA -->
   <div class="cta-block" id="contact">
     <div class="wrap">
@@ -986,66 +925,6 @@ html.intro-done #hcIntro{transform:translateY(-101%)}
         <div><b data-i18n="f2.snake.how2.t">Apple: +10 points</b><span data-i18n="f2.snake.how2.p">Every apple makes you longer and a little faster.</span></div>
         <div><b data-i18n="f2.snake.how3.t">Golden apple: +50 points</b><span data-i18n="f2.snake.how3.p">It appears every five apples and vanishes fast. Catch it in time.</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- GAMES HUB · Spaces Games (js/games-hub.js) -->
-<section id="games2">
-  <div class="sec-head">
-    <div class="l">
-      <span class="label"><b>Bonus</b> · <span data-i18n="games.label">Zero boredom</span></span>
-      <h2><span data-i18n="games.title2">Spaces games</span><span class="per">.</span></h2>
-    </div>
-    <div class="r"><p data-i18n="games.note">Games live on this page, spread over both faces. Pick one, play it right here, and watch how Hubcreate thinks: strategy, numbers and quick reflexes.</p></div>
-  </div>
-  <div class="gh-wrap">
-    <div class="gh-grid">
-      <article class="gh-card">
-        <div class="gh-glyph" aria-hidden="true">♞</div>
-        <h3 data-i18n="games.chess.name">Chess</h3>
-        <p data-i18n="games.chess.pitch">The full game against Hubcreate, three levels, waiting for you in the hero of Face 1.</p>
-        <div class="gh-foot">
-          <span class="gh-tag" data-i18n="games.tag.f1hero">Face 1 · In the hero</span>
-          <button type="button" class="gh-play" data-gh-face="face1" data-gh-target="#chess"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="gh-card">
-        <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><rect x="3" y="13" width="4.5" height="8" rx="1"/><rect x="9.75" y="9" width="4.5" height="12" rx="1"/><rect x="16.5" y="4" width="4.5" height="17" rx="1"/></svg></div>
-        <h3 data-i18n="games.sim.name">My little business</h3>
-        <p data-i18n="games.sim.pitch">Twelve months to run your own shop: prices, stock, team, advertising, and a balance sheet that tells the truth.</p>
-        <div class="gh-foot">
-          <span class="gh-tag" data-i18n="games.tag.f1">Face 1</span>
-          <button type="button" class="gh-play" data-gh-face="face1" data-gh-target="#sim"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="gh-card">
-        <div class="gh-glyph" aria-hidden="true"><span class="gh-xo"><span class="gh-x">X</span><span class="gh-o">O</span></span></div>
-        <h3 data-i18n="games.ttt.name">Tic tac toe</h3>
-        <p data-i18n="games.ttt.pitch">The classic, in the hero of Face 2. You play X, Hubcreate plays O, and the hardest level never loses.</p>
-        <div class="gh-foot">
-          <span class="gh-tag" data-i18n="games.tag.f2hero">Face 2 · In the hero</span>
-          <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2Board"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="gh-card">
-        <div class="gh-glyph" aria-hidden="true"><span class="gh-q">?</span></div>
-        <h3 data-i18n="games.quiz.name">Accounting and finance quiz</h3>
-        <p data-i18n="games.quiz.pitch">Ten questions on accounting, finance and economics, with the explanation behind every answer.</p>
-        <div class="gh-foot">
-          <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
-          <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-quiz"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="gh-card">
-        <div class="gh-glyph" aria-hidden="true"><svg class="gh-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
-        <h3 data-i18n="games.snake.name">Snake</h3>
-        <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
-        <div class="gh-foot">
-          <span class="gh-tag" data-i18n="games.tag.f2">Face 2</span>
-          <button type="button" class="gh-play" data-gh-face="face2" data-gh-target="#f2-snake"><span data-i18n="games.play">Play</span><span class="gh-arrow" aria-hidden="true">→</span></button>
-        </div>
-      </article>
     </div>
   </div>
 </section>

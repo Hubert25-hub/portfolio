@@ -1,0 +1,128 @@
+/* ============================================================
+   Hubcreate — Spaces Games page (spaces-games.html).
+   The games' own space: one light Paper "board" page in the
+   Face 2 language (css/face2.css does the heavy lifting: the
+   whole page lives inside #face2 with html[data-face="face2"],
+   so the header, morpion, quiz, snake, contact and footer keep
+   their native styles). This file only adds what the page
+   itself needs: the hero with the game index, and the two dark
+   bands (chess and the business simulation) that sit on the
+   board as native Face 1 blocks, styled by css/tobias.css.
+   ============================================================ */
+
+/* ---------- page head + index ---------- */
+#face2 .sg-hero{
+  padding-top:clamp(56px,6vw,88px);
+  padding-bottom:clamp(52px,5vw,76px);
+  border-bottom:var(--mid);
+}
+#face2 .sg-title{
+  font-size:clamp(52px,7.4vw,110px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.0;
+  margin-top:22px;
+}
+#face2 .sg-note{
+  margin-top:26px;
+  font-size:18px;
+  line-height:1.7;
+  font-weight:500;
+  color:var(--body);
+  max-width:660px;
+}
+#face2 .sg-pick{margin-top:46px}
+#face2 .sg-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:18px;
+  max-width:1240px;
+  margin-top:22px;
+}
+#face2 .sg-card{
+  grid-column:span 2;
+  background:#fff;
+  border:1px solid rgba(16,24,40,.13);
+  border-radius:20px;
+  box-shadow:var(--shadow-card);
+  padding:26px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:transform .25s var(--ease),border-color .25s var(--ease);
+}
+#face2 .sg-card:nth-child(4){grid-column:2/span 2}
+#face2 .sg-card:nth-child(5){grid-column:4/span 2}
+#face2 .sg-card:hover{transform:translateY(-3px);border-color:var(--orange)}
+#face2 .sg-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center;font-weight:800}
+#face2 .sg-svg{width:34px;height:34px;fill:var(--orange)}
+#face2 .sg-xo{font-size:30px;letter-spacing:.06em;color:var(--ink)}
+#face2 .sg-xo .sg-o{color:#B7BCC5}
+#face2 .sg-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#face2 .sg-card p{color:var(--body);font-size:14.5px;line-height:1.55;flex:1;font-weight:500}
+#face2 .sg-go{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--ink);margin-top:6px}
+#face2 .sg-go .sg-arrow{color:var(--orange);transition:transform .25s var(--ease)}
+#face2 .sg-card:hover .sg-go .sg-arrow{transform:translateX(3px)}
+@media(max-width:1020px){
+  #face2 .sg-grid{grid-template-columns:repeat(2,1fr)}
+  #face2 .sg-card{grid-column:auto}
+  #face2 .sg-card:nth-child(4){grid-column:auto}
+  #face2 .sg-card:nth-child(5){grid-column:1/-1}
+}
+@media(max-width:640px){
+  #face2 .sg-grid{grid-template-columns:1fr}
+  #face2 .sg-card:nth-child(5){grid-column:auto}
+  #face2 .sg-title{font-size:13.5vw}
+}
+@media (prefers-reduced-motion:reduce){
+  #face2 .sg-card, #face2 .sg-go .sg-arrow{transition:none}
+}
+
+/* ---------- anchor landing ---------- */
+#face2 #sg-chess, #face2 #sim, #face2 #sg-ttt,
+#face2 #f2-quiz, #face2 #f2-snake{scroll-margin-top:16px}
+
+/* ---------- dark bands (chess + simulation) ---------- */
+/* The Face 2 reset (#face2 *) zeroes margins and paddings with ID
+   specificity, which would strip the Tobias .wrap container used
+   inside the dark bands: restore it here. */
+#face2 .sg-dark .wrap, #face2 #sim .wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 28px;
+}
+@media(max-width:640px){
+  #face2 .sg-dark .wrap, #face2 #sim .wrap{padding:0 18px}
+}
+#face2 .sg-dark{
+  background:#000;
+  color:#fff;
+  padding:84px 0;
+  border-bottom:1px solid #262626;
+}
+#face2 .sg-dark .sec-head, #face2 #sim .sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+#face2 .sg-dark .sec-title, #face2 #sim .sec-title{color:#fff}
+#face2 #sim{
+  background:#000;
+  padding:84px 0;
+  border-bottom:1px solid #262626;
+}
+@media(max-width:640px){
+  #face2 .sg-dark, #face2 #sim{padding:60px 0}
+}
+
+/* ---------- morpion section ---------- */
+#face2 .sg-board-wrap{
+  display:flex;
+  justify-content:center;
+  padding:2px var(--gut) clamp(56px,6vw,88px);
+}
+@media(max-width:640px){
+  #face2 .sg-board-wrap{padding:2px 20px 56px}
+}
