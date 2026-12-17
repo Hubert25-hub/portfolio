@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spaces Games · Hubcreate</title>
-<meta name="description" content="Spaces Games, the Hubcreate game room: chess, a business simulation, tic tac toe, an accounting and finance quiz and Snake, all playable on one page. La salle de jeux Hubcreate : échecs, simulation d'entreprise, morpion, quiz comptabilité et finance et Snake, tous jouables sur une seule page.">
+<meta name="description" content="Spaces Games, the Hubcreate game room: chess, a business simulation, tic tac toe, an accounting and finance quiz, Snake and checkers, all playable on one page. La salle de jeux Hubcreate : échecs, simulation d'entreprise, morpion, quiz comptabilité et finance, Snake et jeu de dames, tous jouables sur une seule page.">
 <link rel="icon" href="image/hubcreate_bluenavy.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
 <script src="js/morpion.js" defer></script>
 <script src="js/quiz.js" defer></script>
 <script src="js/snake.js" defer></script>
+<script src="js/dames.js" defer></script>
 </head>
 <body class="page-spaces-games">
 
@@ -86,6 +87,12 @@
       <div class="sg-glyph" aria-hidden="true"><svg class="sg-svg" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.2"/><circle cx="10" cy="15.5" r="2.5"/><circle cx="14.5" cy="11" r="2.8"/><circle cx="18.5" cy="6" r="3.4"/></svg></div>
       <h3 data-i18n="games.snake.name">Snake</h3>
       <p data-i18n="games.snake.pitch">Eat, grow, speed up, and never bite your own tail. The arcade classic.</p>
+      <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="sg-card" href="#sg-dames">
+      <div class="sg-glyph" aria-hidden="true"><svg class="sg-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.1" fill="#fff"/></svg></div>
+      <h3 data-i18n="games.dames.name">Checkers</h3>
+      <p data-i18n="sg.pitch.dames">International rules: captures are mandatory, the longest run wins, and kings fly across the board.</p>
       <span class="sg-go"><span data-i18n="games.play">Play</span><span class="sg-arrow" aria-hidden="true">→</span></span>
     </a>
   </div>
@@ -506,6 +513,80 @@
         <div><b data-i18n="f2.snake.how1.t">Keyboard or touch</b><span data-i18n="f2.snake.how1.p">Arrow keys or WASD steer the snake, Space pauses. On mobile, swipe the board or use the arrows below.</span></div>
         <div><b data-i18n="f2.snake.how2.t">Apple: +10 points</b><span data-i18n="f2.snake.how2.p">Every apple makes you longer and a little faster.</span></div>
         <div><b data-i18n="f2.snake.how3.t">Golden apple: +50 points</b><span data-i18n="f2.snake.how3.p">It appears every five apples and vanishes fast. Catch it in time.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAMES · checkers in its dark band (js/dames.js) -->
+<section class="sg-dark" id="sg-dames">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label" data-i18n="sg.dames.label">Bonus · Checkers</div>
+        <h2 class="sec-title" data-i18n="sg.dames.title">Captures are mandatory</h2>
+      </div>
+      <p class="sec-note" data-i18n="sg.dames.note">The international game on a board of ten by ten: captures you cannot refuse, long capture runs, and kings that fly.</p>
+    </div>
+
+    <div id="dames">
+      <div class="dames-scorebar">
+        <div class="dames-score" aria-live="polite">
+          <span class="dames-lbl"><span class="num" id="damesScoreYou">0</span><small data-i18n="sg.dames.you">You</small></span>
+          <span class="sep">·</span>
+          <span class="dames-lbl"><span class="num" id="damesScoreDraw">0</span><small data-i18n="sg.dames.draws">Draws</small></span>
+          <span class="sep">·</span>
+          <span class="dames-lbl"><span class="num" id="damesScoreHub">0</span><small>Hubcreate</small></span>
+        </div>
+        <div class="dames-pill" id="damesPill">…</div>
+      </div>
+
+      <div class="dames-layout">
+        <div class="dames-board-col">
+          <div class="dames-frame">
+            <div class="dames-board" id="damesBoard" role="grid" aria-label="Checkers board"></div>
+          </div>
+          <div class="dames-status" id="damesStatus" aria-live="polite"></div>
+          <div class="dames-endbanner" id="damesBanner"></div>
+          <div class="dames-captures">
+            <div class="dames-cap-side" id="damesCapYou"></div>
+            <div class="dames-cap-side" id="damesCapHub"></div>
+          </div>
+          <p class="dames-how" data-i18n="sg.dames.how">Tap one of your pieces to see its moves, then tap the destination square. When a capture exists, only the pieces that can capture may move.</p>
+        </div>
+
+        <aside class="dames-side">
+          <div class="dames-panel">
+            <h2 data-i18n="sg.dames.settings">The game</h2>
+            <div class="dames-seg-label" data-i18n="sg.dames.level">Hubcreate level</div>
+            <div class="dames-seg" id="damesLevelSeg" role="group">
+              <button type="button" data-level="easy" data-i18n="sg.dames.easy">Easy</button>
+              <button type="button" data-level="normal" class="on" data-i18n="sg.dames.normal">Normal</button>
+              <button type="button" data-level="expert" data-i18n="sg.dames.expert">Expert</button>
+            </div>
+            <div class="dames-seg-label" data-i18n="sg.dames.side">You play</div>
+            <div class="dames-seg" id="damesColorSeg" role="group">
+              <button type="button" data-color="w" class="on" data-i18n="sg.dames.whites">White</button>
+              <button type="button" data-color="b" data-i18n="sg.dames.blacks">Black</button>
+            </div>
+            <button type="button" class="dames-btn primary" id="damesNewBtn" data-i18n="sg.dames.new">New game</button>
+            <button type="button" class="dames-btn ghost" id="damesDrawBtn" data-i18n="sg.dames.draw">Offer a draw</button>
+          </div>
+          <div class="dames-panel">
+            <h2 data-i18n="sg.dames.rules">Rules in short</h2>
+            <ul class="dames-rules">
+              <li data-i18n="sg.dames.r1">Twenty pieces per side, on the dark squares.</li>
+              <li data-i18n="sg.dames.r2">Captures are mandatory, and the longest capture run must be played.</li>
+              <li data-i18n="sg.dames.r3">Men capture backwards too.</li>
+              <li data-i18n="sg.dames.r4">A man reaching the far side becomes a king, sliding diagonally across the whole line.</li>
+              <li data-i18n="sg.dames.r5">A side with no move or no piece left loses.</li>
+            </ul>
+          </div>
+          <div class="dames-panel">
+            <h2 data-i18n="sg.dames.moves">Moves played</h2>
+            <div class="dames-history" id="damesHistory"></div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>

@@ -51,8 +51,6 @@
   gap:12px;
   transition:transform .25s var(--ease),border-color .25s var(--ease);
 }
-#face2 .sg-card:nth-child(4){grid-column:2/span 2}
-#face2 .sg-card:nth-child(5){grid-column:4/span 2}
 #face2 .sg-card:hover{transform:translateY(-3px);border-color:var(--orange)}
 #face2 .sg-glyph{font-size:34px;line-height:1;color:var(--orange);height:40px;display:flex;align-items:center;font-weight:800}
 #face2 .sg-svg{width:34px;height:34px;fill:var(--orange)}
@@ -67,7 +65,7 @@
   #face2 .sg-grid{grid-template-columns:repeat(2,1fr)}
   #face2 .sg-card{grid-column:auto}
   #face2 .sg-card:nth-child(4){grid-column:auto}
-  #face2 .sg-card:nth-child(5){grid-column:1/-1}
+  #face2 .sg-card:nth-child(5){grid-column:auto}
 }
 @media(max-width:640px){
   #face2 .sg-grid{grid-template-columns:1fr}
@@ -80,7 +78,7 @@
 
 /* ---------- anchor landing ---------- */
 #face2 #sg-chess, #face2 #sim, #face2 #sg-ttt,
-#face2 #f2-quiz, #face2 #f2-snake{scroll-margin-top:16px}
+#face2 #f2-quiz, #face2 #f2-snake, #face2 #sg-dames{scroll-margin-top:16px}
 
 /* ---------- dark bands (chess + simulation) ---------- */
 /* The Face 2 reset (#face2 *) zeroes margins and paddings with ID
@@ -116,6 +114,97 @@
 @media(max-width:640px){
   #face2 .sg-dark, #face2 #sim{padding:60px 0}
 }
+
+/* ---------- dames (checkers) ---------- */
+/* International draughts in a dark band (js/dames.js), styled like
+   the approved standalone preview: navy panel, orange and yellow
+   accents, Hubcreate pieces ringed orange, visitor pieces light. */
+#face2 #sg-dames .dames-scorebar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; margin:34px 0 14px; flex-wrap:wrap;
+}
+#face2 .dames-score{display:flex; gap:8px; align-items:baseline; font-weight:800; letter-spacing:.04em; font-size:14px; color:#f4f6fb}
+#face2 .dames-score .num{font-size:22px}
+#face2 .dames-score .sep{color:var(--orange); font-size:18px}
+#face2 .dames-lbl small{display:block; font-size:10px; color:#98a2b8; letter-spacing:.14em; font-weight:700}
+#face2 .dames-pill{
+  font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px;
+  border:1px solid #232c40; background:#121826; color:#98a2b8;
+}
+#face2 .dames-pill.you{color:#16100a; background:linear-gradient(135deg,#ffb300,#ff7a00); border-color:transparent}
+#face2 .dames-pill.think{color:var(--yellow)}
+#face2 .dames-layout{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:22px; align-items:start}
+@media(max-width:860px){ #face2 .dames-layout{grid-template-columns:1fr} }
+#face2 .dames-frame{position:relative; width:100%; max-width:640px; margin:0 auto}
+#face2 .dames-board{
+  display:grid; grid-template-columns:repeat(10,1fr); grid-template-rows:repeat(10,1fr);
+  aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:2px solid #0a0e16;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+#face2 .dames-cell{position:relative; display:flex; align-items:center; justify-content:center}
+#face2 .dames-cell.light{background:#e8e2d4}
+#face2 .dames-cell.dark{background:#3d4c6b}
+#face2 .dames-cell.dark.alt{background:#35425e}
+#face2 .dames-coord{position:absolute; top:2px; left:4px; font-size:clamp(7px,1.4vw,10px); font-weight:700; color:rgba(255,255,255,.45); pointer-events:none}
+#face2 .dames-cell.lastmove{box-shadow:inset 0 0 0 3px rgba(255,179,0,.75)}
+#face2 .dames-cell.selected{box-shadow:inset 0 0 0 3px var(--orange), inset 0 0 22px rgba(255,122,0,.55)}
+#face2 .dames-cell.selected .dames-piece{cursor:pointer}
+#face2 .dames-cell.dest{cursor:pointer}
+#face2 .dames-cell.dest::after{
+  content:""; position:absolute; width:26%; height:26%; border-radius:50%;
+  background:rgba(255,122,0,.85); box-shadow:0 0 0 4px rgba(255,122,0,.25); pointer-events:none;
+}
+#face2 .dames-cell.dest.capture::after{width:82%; height:82%; background:transparent; border:4px solid rgba(255,122,0,.9); box-shadow:none}
+#face2 .dames-piece{
+  width:82%; height:82%; border-radius:50%; position:relative; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .12s ease;
+}
+#face2 .dames-piece.w{background:radial-gradient(circle at 34% 30%, #ffffff, #d9d4c6 68%, #b9b2a0); box-shadow:0 4px 8px rgba(0,0,0,.45), inset 0 0 0 3px rgba(16,24,40,.18); color:#101828}
+#face2 .dames-piece.b{background:radial-gradient(circle at 34% 30%, #2b364e, #131a29 68%, #0a0f1a); box-shadow:0 4px 8px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,122,0,.85); color:var(--yellow)}
+#face2 .dames-ring{position:absolute; inset:16%; border-radius:50%; border:2px solid currentColor; opacity:.35; pointer-events:none}
+#face2 .dames-crown{font-size:clamp(13px,3.4vw,24px); line-height:1; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+#face2 .dames-piece.must{animation:dames-pulse 1s ease-in-out infinite}
+#face2 .dames-piece.ghost{opacity:.28; cursor:default}
+#face2 .dames-piece:not(.ghost):active{transform:scale(.94)}
+@keyframes dames-pulse{ 0%,100%{ box-shadow:0 4px 8px rgba(0,0,0,.45), 0 0 0 0 rgba(255,179,0,0);} 50%{ box-shadow:0 4px 8px rgba(0,0,0,.45), 0 0 0 5px rgba(255,179,0,.45);} }
+@media (prefers-reduced-motion: reduce){ #face2 .dames-piece.must{animation:none} #face2 .dames-piece{transition:none} }
+#face2 .dames-status{margin-top:14px; min-height:26px; font-size:16px; font-weight:700; text-align:center; color:#f4f6fb}
+#face2 .dames-status.warn{color:var(--yellow)}
+#face2 .dames-endbanner{
+  display:none; margin-top:14px; text-align:center; padding:14px; border-radius:12px;
+  background:#121826; border:1px solid var(--orange); font-weight:800; font-size:17px; color:#f4f6fb;
+}
+#face2 .dames-endbanner.show{display:block}
+#face2 .dames-captures{display:flex; justify-content:space-between; gap:10px; margin-top:8px; flex-wrap:wrap}
+#face2 .dames-cap-side{display:flex; align-items:center; gap:7px; font-size:13px; color:#98a2b8; font-weight:600; min-height:22px}
+#face2 .dames-cap-dot{width:16px; height:16px; border-radius:50%; display:inline-block}
+#face2 .dames-cap-dot.w{background:radial-gradient(circle at 34% 30%, #fff, #cfc9b8)}
+#face2 .dames-cap-dot.b{background:radial-gradient(circle at 34% 30%, #2b364e, #0d1320); box-shadow:inset 0 0 0 2px rgba(255,122,0,.85)}
+#face2 .dames-how{margin-top:14px; font-size:14px; line-height:1.6; color:#98a2b8; max-width:640px}
+#face2 .dames-side{display:flex; flex-direction:column; gap:16px}
+#face2 .dames-panel{background:#0d1119; border:1px solid #232c40; border-radius:18px; padding:18px}
+#face2 .dames-panel h2{margin:0 0 12px; font-size:15px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#98a2b8}
+#face2 .dames-seg-label{font-size:13px; font-weight:700; color:#98a2b8; margin:0 0 8px}
+#face2 .dames-seg{display:flex; background:#121826; border:1px solid #232c40; border-radius:12px; padding:4px; gap:4px; margin-bottom:16px}
+#face2 .dames-seg button{
+  flex:1; border:0; background:transparent; color:#98a2b8; font:inherit; font-weight:700; font-size:14px;
+  padding:9px 4px; border-radius:9px; cursor:pointer; min-height:2.75rem;
+}
+#face2 .dames-seg button.on{background:linear-gradient(135deg,#ffb300,#ff7a00); color:#16100a}
+#face2 .dames-btn{
+  width:100%; border:0; border-radius:12px; padding:13px 16px; font:inherit; font-weight:800; font-size:15px; cursor:pointer; min-height:2.75rem;
+}
+#face2 .dames-btn.primary{background:linear-gradient(135deg,#ffb300,#ff7a00); color:#16100a}
+#face2 .dames-btn.ghost{background:#121826; color:#f4f6fb; border:1px solid #232c40; margin-top:10px}
+#face2 .dames-btn:active{transform:scale(.985)}
+#face2 .dames-rules{margin:0; padding-left:18px; color:#98a2b8; font-size:14px; line-height:1.65}
+#face2 .dames-rules li{margin-bottom:6px}
+#face2 .dames-history{font-size:13.5px; color:#98a2b8; line-height:1.7; max-height:190px; overflow:auto}
+#face2 .dames-mv{display:flex; gap:10px}
+#face2 .dames-mv .n{color:var(--orange); font-weight:800; min-width:26px}
+#face2 .dames-history:empty::after{content:attr(data-empty)}
 
 /* ---------- morpion section ---------- */
 #face2 .sg-board-wrap{
