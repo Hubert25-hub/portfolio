@@ -1,0 +1,167 @@
+/* Hubcreate mobile navigation dock (added 2026-12-20)
+   Face 1: floating frosted-glass pill. Face 2: anchored plateau bar.
+   Mobile only; desktop keeps the top navigation. */
+
+.nav-dock { display: none; }
+
+@media (max-width: 860px) {
+
+  /* ---------- shared ---------- */
+  .nav-dock {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    position: fixed;
+    z-index: 9990;
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+  .nav-dock .nd-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: 0;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-dock .nd-item svg { width: 24px; height: 24px; flex: none; }
+  .nav-dock .nd-label { display: none; font-size: 10px; font-weight: 700; line-height: 1.1; letter-spacing: .01em; }
+  .nav-dock .nd-plus {
+    flex: none;
+    align-self: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFB300, #FF7A00);
+    color: #101828;
+    box-shadow: 0 8px 20px rgba(255, 122, 0, .35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-dock .nd-plus svg { width: 26px; height: 26px; transition: transform .25s ease; }
+  .nav-dock .nd-plus[aria-expanded="true"] svg { transform: rotate(45deg); }
+  .nav-dock .nd-wa-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  /* quick menu (the plus) */
+  .nav-dock .nd-menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    bottom: calc(100% + 12px);
+    min-width: 230px;
+    border-radius: 18px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .nav-dock .nd-menu.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .nav-dock .nd-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .nav-dock .nd-menu a svg { width: 19px; height: 19px; flex: none; }
+
+  /* ---------- Face 1: frosted glass pill ---------- */
+  .nav-dock {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(20, 28, 45, .55);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 14px 34px rgba(5, 10, 20, .35);
+  }
+  .nav-dock .nd-item { color: #E8ECF3; border-radius: 999px; padding: 6px 0; }
+  .nav-dock .nd-item svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .nav-dock .nd-item.active { color: #FF7A00; }
+  .nav-dock .nd-wa { color: #25D366; }
+  .nav-dock .nd-wa svg { fill: currentColor; stroke: none; }
+  .nav-dock .nd-menu {
+    background: rgba(20, 28, 45, .82);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 18px 40px rgba(5, 10, 20, .4);
+  }
+  .nav-dock .nd-menu a { color: #F2F5F9; }
+  .nav-dock .nd-menu a:active { background: rgba(255, 255, 255, .1); }
+  .nav-dock .nd-menu a svg { fill: none; stroke: #FFB300; stroke-width: 1.8; }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+  /* ---------- Face 2: anchored plateau ---------- */
+  html[data-face="face2"] .nav-dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    background: #FFFFFF;
+    border: none;
+    border-top: 1px solid #E7E9EE;
+    box-shadow: 0 -10px 30px rgba(16, 24, 40, .10);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-face="face2"] .nav-dock .nd-item { color: #5B6472; border-radius: 12px; padding: 4px 0 2px; position: relative; }
+  html[data-face="face2"] .nav-dock .nd-item svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+  html[data-face="face2"] .nav-dock .nd-label { display: block; }
+  html[data-face="face2"] .nav-dock .nd-item.active { color: #101828; }
+  html[data-face="face2"] .nav-dock .nd-item.active::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 22%;
+    right: 22%;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #FFB300, #FF7A00);
+  }
+  html[data-face="face2"] .nav-dock .nd-plus { margin-top: -26px; box-shadow: 0 10px 22px rgba(255, 122, 0, .4); border: 3px solid #FFFFFF; }
+  html[data-face="face2"] .nav-dock .nd-wa { color: #128C4B; }
+  html[data-face="face2"] .nav-dock .nd-wa-badge { background: #E4F8EC; }
+  html[data-face="face2"] .nav-dock .nd-wa svg { fill: currentColor; stroke: none; width: 22px; height: 22px; }
+  html[data-face="face2"] .nav-dock .nd-menu {
+    background: #FFFFFF;
+    border: 1px solid #E7E9EE;
+    box-shadow: 0 18px 40px rgba(16, 24, 40, .16);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-face="face2"] .nav-dock .nd-menu a { color: #101828; }
+  html[data-face="face2"] .nav-dock .nd-menu a:active { background: #F4F5F7; }
+  html[data-face="face2"] .nav-dock .nd-menu a svg { fill: none; stroke: #FF7A00; stroke-width: 1.8; }
+  html[data-face="face2"] body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* the old contact pill moves above the dock; its WhatsApp button
+     is not duplicated because the dock carries WhatsApp itself */
+  .hub-dock { bottom: calc(96px + env(safe-area-inset-bottom)); right: 14px; }
+  html[data-face="face2"] .hub-dock { bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .hub-dock .whatsapp-float { display: none; }
+}
