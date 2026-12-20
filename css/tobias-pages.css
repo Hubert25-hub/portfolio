@@ -390,3 +390,10 @@ html[data-theme="light"] .about2-form input,html[data-theme="light"] .about2-for
 html[data-theme="light"] .about2-form select option{background:#fff;color:#101828}
 html[data-theme="light"] .about2-email-btn{border-color:#101828;color:#101828}
 html[data-theme="light"] .about2-submit:hover{background:#101828;color:#fff}
+
+/* Mobile top clearance: same measured-topbar rule as the homepage, so the
+   fixed header never covers the first line of Projects or About. */
+@media(max-width:860px){
+  main.svc2{padding-top:calc(var(--topbar-h,210px) + 26px)}
+  .about2{padding-top:calc(var(--topbar-h,210px) + 26px)}
+}

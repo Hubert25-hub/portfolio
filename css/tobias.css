@@ -801,3 +801,10 @@ html[data-theme="light"] #games1 .gh-card{background:#ffffff}
   #games1 .gh-grid{grid-template-columns:1fr}
   #games1 .gh-card:nth-child(5){grid-column:auto}
 }
+
+/* Mobile top clearance: follow the real (measured) topbar height so the
+   fixed header never covers the hero's first line. --topbar-h is set by
+   js/nav-glide.js; the fallback covers the pre-JS first paint. */
+@media(max-width:860px){
+  .hero{padding-top:calc(var(--topbar-h,210px) + 26px)}
+}

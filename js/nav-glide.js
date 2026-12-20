@@ -135,3 +135,20 @@
     init();
   }
 })();
+
+/* Topbar offset: the fixed .topbar wraps to a different height on every
+   screen width (and language), which used to push it over the first line
+   of each page on phones. Measure it live and publish the height as
+   --topbar-h; the page tops (tobias.css, tobias-pages.css) add their
+   breathing room on top of it at <=860px. */
+(function () {
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  function apply() {
+    document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px");
+  }
+  apply();
+  if (window.ResizeObserver) new ResizeObserver(apply).observe(bar);
+  window.addEventListener("resize", apply);
+  window.addEventListener("load", apply);
+})();
