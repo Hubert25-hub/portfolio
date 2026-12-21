@@ -86,7 +86,7 @@ html[data-face="face2"] body{background:#FAFAF7}
 #face2 .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none;box-shadow:0 0 0 4px rgba(255,122,0,.16)}
 
 /* ---------- hero ---------- */
-#face2 .hero{display:grid;grid-template-columns:1.08fr .92fr;border-bottom:var(--mid)}
+#face2 .hero{display:grid;grid-template-columns:1fr;border-bottom:var(--mid)}
 #face2 .hero-left{padding:clamp(56px,6.5vw,104px) var(--gut);display:flex;flex-direction:column;justify-content:center}
 #face2 h1{font-size:clamp(60px,7.6vw,126px);line-height:.96;font-weight:800;letter-spacing:-.032em;text-transform:uppercase;margin-top:30px}
 #face2 h1 .lite{font-weight:500}
