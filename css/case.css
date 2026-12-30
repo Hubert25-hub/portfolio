@@ -1,0 +1,35 @@
+/* ============================================================
+   Hubcreate — Case study pages (work-*.html).
+   Layout pieces for the case pages in both faces; colours and
+   type come from css/tobias.css (Face 1) and css/face2.css
+   (Face 2). Loaded only by the case study pages.
+   ============================================================ */
+
+/* ---------- Face 1 ---------- */
+.case-brief{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.case-media{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#ffffff}
+.case-media img{width:100%;height:auto;display:block}
+.case-brief .cb-text p{color:var(--grey);line-height:1.7;font-size:17px;font-weight:500;margin:14px 0 0}
+.case-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.case-card{border:1px solid var(--line);border-radius:20px;padding:34px 36px;background:#060606}
+.case-card h2{margin:0 0 14px;font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.case-card p{color:var(--grey);line-height:1.65;margin:0;font-size:16px}
+.case-card .case-btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.case-huge{font-size:clamp(40px,7.5vw,104px);font-weight:800;letter-spacing:-.04em;line-height:.95;text-transform:uppercase;margin:0 0 28px}
+.case-cta p{color:var(--grey);font-size:17px;line-height:1.6;max-width:620px;margin:0 0 28px;font-weight:500}
+@media(max-width:860px){.case-brief,.case-cards{grid-template-columns:1fr}}
+
+/* ---------- Face 2 ---------- */
+#face2 .f2-case-sec{padding:clamp(44px,5vw,68px) var(--gut);border-top:var(--hair)}
+#face2 .f2-case-brief{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+#face2 .f2-case-media{border:var(--hair);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow-card)}
+#face2 .f2-case-media img{width:100%;height:auto;display:block}
+#face2 .f2-case-brief p{color:var(--body);line-height:1.7;font-size:17px;font-weight:500;margin-top:14px}
+#face2 .f2-case-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#face2 .f2-case-card{border:var(--hair);border-radius:16px;padding:32px 34px;background:#fff}
+#face2 .f2-case-card h2{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+#face2 .f2-case-card p{color:var(--body);line-height:1.65;font-weight:500;margin:0}
+#face2 .f2-case-card .case-btns{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+#face2 .f2-case-cta{padding:clamp(52px,6vw,84px) var(--gut);border-top:var(--hair)}
+#face2 .f2-case-cta h2{font-size:clamp(32px,4.6vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:18px 0 16px}
+@media(max-width:860px){#face2 .f2-case-brief,#face2 .f2-case-cards{grid-template-columns:1fr}}
