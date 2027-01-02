@@ -218,6 +218,10 @@ const i18nData = {
     "case.ayeprep.brief": "ayePREP, an AYEGROUPE sub-brand (ayeprep.com), needed a full identity for its French-language TCF and TEF Canada exam-prep platform. A logo that signals Canada and education, built to the AYEGROUPE guidelines.",
     "case.ayeprep.done": "Designed a logo combining a red and navy maple leaf inside a navy circle with an open book at its base, plus the ayePREP wordmark in Archivo. Three iterations, then the app icon, iPhone mockups, and a 10-page brand guideline document.",
     "case.ayeprep.result": "A client-approved logo, live on the platform, delivered with a full export package: PNG, JPG, favicons, guidelines and README.",
+    "case.ayeprep.logos.title": "The logo",
+    "case.ayeprep.logos.main": "Main version",
+    "case.ayeprep.logos.wide": "Horizontal version, for navigation bars",
+    "case.ayeprep.logos.emblem": "The emblem, also used as the app icon",
     "case.visit": "Visit live site",
     "case.back": "Back to portfolio",
 
@@ -467,6 +471,10 @@ const i18nData = {
     "case.ayeprep.brief": "ayePREP, sous-marque d\u2019AYEGROUPE (ayeprep.com), avait besoin d\u2019une identit\u00e9 compl\u00e8te pour sa plateforme de pr\u00e9paration au TCF et TEF Canada en fran\u00e7ais. Un logo qui \u00e9voque le Canada et l\u2019\u00e9ducation, construit selon la charte AYEGROUPE.",
     "case.ayeprep.done": "Cr\u00e9ation d\u2019un logo qui combine une feuille d\u2019\u00e9rable bicolore dans un cercle bleu marine avec un livre ouvert \u00e0 sa base, plus le mot-symbole ayePREP en Archivo. Trois versions it\u00e9ratives, suivies de l\u2019ic\u00f4ne d\u2019application, de maquettes iPhone et d\u2019un guide de marque de 10 pages.",
     "case.ayeprep.result": "Un logo approuv\u00e9 par le client, en ligne sur la plateforme, livr\u00e9 avec un package d\u2019export complet : PNG, JPG, favicons, guidelines et README.",
+    "case.ayeprep.logos.title": "Le logo",
+    "case.ayeprep.logos.main": "Version principale",
+    "case.ayeprep.logos.wide": "Version horizontale, pour les barres de navigation",
+    "case.ayeprep.logos.emblem": "L\u2019embl\u00e8me, aussi utilis\u00e9 comme ic\u00f4ne d\u2019application",
     "case.visit": "Voir le site en ligne",
     "case.back": "Retour au portfolio",
 
